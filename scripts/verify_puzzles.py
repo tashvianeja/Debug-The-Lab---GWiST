@@ -181,7 +181,7 @@ PUZZLES = [
         "hint": "Which branch catches a score of 95 before the others even run?",
         "explanation": "Because 95 >= 70 is checked first, Python returns 'C' immediately and never reaches the >= 90 check. Put the strictest threshold first.",
         "fix": "if score >= 90: return 'A'  # check before >= 70",
-        "nearMiss": {"4": "Great instinct — line 4 is never reached because an earlier line already grabbed 95!"},
+        "nearMiss": {"4": "Great instinct — line 4 is never reached because an earlier line already grabbed 95."},
     },
     {
         "level": 1, "id": "cond-4",
@@ -320,9 +320,9 @@ PUZZLES = [
         "input": "remove_evens([2, 4, 6])",
         "expected": "[]", "actual": "[4]",
         "hint": "What happens to the next item's index right after you delete one?",
-        "explanation": "Calling nums.remove(x) while iterating shifts 4 into index 0, so Python jumps straight over it to 6! Build a new filtered list instead.",
+        "explanation": "Calling nums.remove(x) while iterating shifts 4 into index 0, so Python jumps straight over it to 6. Build a new filtered list instead.",
         "fix": "return [x for x in nums if x % 2 != 0]",
-        "nearMiss": {"2": "Super close! Looping over nums is fine — tap the line that mutates nums mid-loop."},
+        "nearMiss": {"2": "Close. Looping over nums is fine — tap the line that mutates nums mid-loop."},
     },
     {
         "level": 2, "id": "loops-5",
@@ -542,7 +542,7 @@ PUZZLES = [
         "input": "factorial(4)",
         "expected": "24", "actual": "0",
         "hint": "Every recursive call multiplies by whatever the base case hands back.",
-        "explanation": "Returning 0 at the bottom multiplies the entire chain by 0! Both 0! and 1! equal 1, so the base case must return 1.",
+        "explanation": "Returning 0 at the bottom multiplies the entire chain by 0. Both 0! and 1! equal 1, so the base case must return 1.",
         "fix": "return 1",
     },
     {
@@ -604,7 +604,7 @@ PUZZLES = [
         "input": "two_smallest([7, 3, 9])",
         "expected": "(3, 7)", "actual": "(3, 3)",
         "hint": "When a new smallest arrives, what should happen to the old first place?",
-        "explanation": "Line 5 sets second to the new value x instead of shifting the previous first into second. Write second = first to save the runner-up!",
+        "explanation": "Line 5 sets second to the new value x instead of shifting the previous first into second. Write second = first to save the runner-up.",
         "fix": "second = first",
     },
 
@@ -641,7 +641,7 @@ PUZZLES = [
         "input": "scale_feature(3, 4)",
         "expected": "0.75", "actual": "0",
         "hint": "Notice which division operator discards the decimal part.",
-        "explanation": "Floor division // chops 0.75 straight down to 0, erasing the signal! Use true float division / instead.",
+        "explanation": "Floor division // chops 0.75 straight down to 0, erasing the signal. Use true float division / instead.",
         "fix": "norm = val / max_val",
     },
     {
@@ -659,7 +659,7 @@ PUZZLES = [
         "input": "gd_step(w=2.0, grad=4.0, lr=0.1)",
         "expected": "1.6", "actual": "2.4",
         "hint": "Does gradient descent move WITH the slope or AGAINST it?",
-        "explanation": "Adding lr * grad climbs uphill (gradient ascent) and increases loss! Subtract step: w_new = w - step.",
+        "explanation": "Adding lr * grad climbs uphill (gradient ascent) and increases loss. Subtract step: w_new = w - step.",
         "fix": "w_new = w - step",
     },
     {
@@ -678,7 +678,7 @@ PUZZLES = [
         "input": "zscore_split([2, 4, 100], split=2)",
         "expected": "([-1.0, 1.0], [97.0])", "actual": "([-33.33, -31.33], [64.67])",
         "hint": "Which subset should be allowed when computing the centering mean?",
-        "explanation": "Computing mean over all data leaks the test outlier (100) into training! Fit statistics on data[:split] (train only).",
+        "explanation": "Computing mean over all data leaks the test outlier (100) into training. Fit statistics on data[:split] (train only).",
         "fix": "mean = sum(data[:split]) / len(data[:split])",
         "roundOutput": True,
     },
@@ -714,7 +714,7 @@ PUZZLES = [
         "input": "precision(tp=6, fp=4, fn=2)",
         "expected": "0.6", "actual": "0.75",
         "hint": "Precision asks: of everything we predicted positive, how many were right?",
-        "explanation": "tp / (tp + fn) is actually Recall! Precision divides true positives by all positive predictions: tp + fp.",
+        "explanation": "tp / (tp + fn) is actually Recall. Precision divides true positives by all positive predictions: tp + fp.",
         "fix": "denom = tp + fp",
     },
 
@@ -734,7 +734,7 @@ PUZZLES = [
         "input": "trimmed_mean([100, 10, 20, 1])",
         "expected": "15.0", "actual": "7.5",
         "hint": "Two issues team up: the extremes aren't at the ends, and the average divides by too many items.",
-        "explanation": "Bug 1 (line 2): nums is never sorted, so [1:-1] trims 100 and 1 only by luck — wait: if unsorted like [10, 100, 1, 20] it trims 10 and 20! Wait let's use [10, 100, 1, 20] so line 2 actually changes the slice! Bug 2 (line 4): it divides by len(nums) (4) instead of len(inner) (2).",
+        "explanation": "Bug 1 (line 2): nums is never sorted, so [1:-1] trims the wrong elements. Bug 2 (line 4): it divides by len(nums) (4) instead of len(inner) (2).",
         "fix": "ordered = sorted(nums)\nreturn round(sum(inner) / len(inner), 2)",
     },
     {
@@ -789,7 +789,7 @@ PUZZLES = [
         "input": "identity_grid(3)",
         "expected": "[[1, 0, 0], [0, 1, 0], [0, 0, 1]]", "actual": "[[1, 1, 0], [1, 1, 0], [1, 1, 0]]",
         "hint": "Why did rows copy each other, AND why is the bottom-right corner still 0?",
-        "explanation": "Bug 1 (line 2): [[0]*n]*n repeats references to ONE row, so editing one edits all three! Bug 2 (line 3): range(n - 1) stops short and misses index 2.",
+        "explanation": "Bug 1 (line 2): [[0]*n]*n repeats references to ONE row, so editing one edits all three. Bug 2 (line 3): range(n - 1) stops short and misses index 2.",
         "fix": "grid = [[0] * n for _ in range(n)]\nfor i in range(n):",
     },
     {
@@ -840,7 +840,7 @@ for p in PUZZLES:
         p["input"] = "trimmed_mean([10, 100, 1, 20])"
         p["expected"] = "15.0"
         p["actual"] = "25.25"
-        p["explanation"] = "Bug 1 (line 2): nums is never sorted, so [1:-1] drops 10 and 20 while keeping the outliers 100 and 1! Bug 2 (line 4): it divides by len(nums) (4) instead of len(inner) (2)."
+        p["explanation"] = "Bug 1 (line 2): nums is never sorted, so [1:-1] drops 10 and 20 while keeping the outliers 100 and 1. Bug 2 (line 4): it divides by len(nums) (4) instead of len(inner) (2)."
 
 def run_snippet(lines, call_expr, round_output=False):
     src = "\n".join(lines)

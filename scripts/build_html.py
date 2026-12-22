@@ -1,11 +1,10 @@
-# Generates the single self-contained index.html for "Debug the Lab — GWiST Plaksha"
-import base64, io, json, os
+# Generates the single self-contained index.html for "Debug the Lab" (GWiST, Plaksha University)
+import base64, io, json
 from PIL import Image
 
 def logo_to_data_uri(path, max_w, max_h, colors=24):
     im = Image.open(path).convert("RGBA")
     im.thumbnail((max_w, max_h), Image.LANCZOS)
-    # Preserve crisp anti-aliased alpha cleanly while keeping file small
     q = im.quantize(colors=colors, method=Image.FASTOCTREE, dither=Image.NONE)
     buf = io.BytesIO()
     q.save(buf, format="PNG", optimize=True)
@@ -22,64 +21,63 @@ with open("scripts/verified_puzzles.json", "r", encoding="utf-8") as f:
 LEVEL_META = [
     {
         "id": "basics",
-        "code": "LAB 01",
+        "code": "Lab 1",
         "name": "Basics",
-        "subtitle": "Off-by-one, operators, init & swaps",
-        "badge": "Warm-Up",
+        "subtitle": "Off-by-one, operators, init, and swaps",
+        "badge": "Warm-up",
         "timeBonusSeconds": 35,
     },
     {
         "id": "conditions",
-        "code": "LAB 02",
+        "code": "Lab 2",
         "name": "Conditions",
-        "subtitle": "and/or traps, edges & branch order",
+        "subtitle": "Boolean traps, edges, and branch order",
         "badge": "Branching",
         "timeBonusSeconds": 40,
     },
     {
         "id": "loops",
-        "code": "LAB 03",
+        "code": "Lab 3",
         "name": "Loops",
-        "subtitle": "Resets, early returns & mutation bugs",
+        "subtitle": "Resets, early returns, and mutation",
         "badge": "Iteration",
         "timeBonusSeconds": 45,
     },
     {
         "id": "strings",
-        "code": "LAB 04",
-        "name": "Strings & Data",
-        "subtitle": "Slices, immutability, lists & dicts",
+        "code": "Lab 4",
+        "name": "Strings and data",
+        "subtitle": "Slices, immutability, lists, and dicts",
         "badge": "Structures",
         "timeBonusSeconds": 45,
     },
     {
         "id": "algorithms",
-        "code": "LAB 05",
+        "code": "Lab 5",
         "name": "Algorithms",
-        "subtitle": "Binary search, sorting, recursion & refs",
+        "subtitle": "Search bounds, sorting, recursion, and refs",
         "badge": "Core CS",
         "timeBonusSeconds": 55,
     },
     {
         "id": "ml",
-        "code": "LAB 06",
-        "name": "Numbers & ML",
-        "subtitle": "Denominators, gradients & data leakage",
+        "code": "Lab 6",
+        "name": "Numbers and ML",
+        "subtitle": "Denominators, gradients, and data leakage",
         "badge": "Applied ML",
         "timeBonusSeconds": 55,
     },
     {
         "id": "boss",
-        "code": "LAB 07",
-        "name": "Boss Lab",
-        "subtitle": "Two interacting bugs per snippet — tap both!",
-        "badge": "2-Bug Boss",
+        "code": "Lab 7",
+        "name": "Boss lab",
+        "subtitle": "Two interacting bugs per snippet",
+        "badge": "2 bugs",
         "bugsPerPuzzle": 2,
         "timeBonusSeconds": 75,
     },
 ]
 
-# Strip verifier-only fields (fixed, call, infiniteGuard, roundOutput)
 for idx, lvl in enumerate(LEVEL_META):
     lvl_puzzles = []
     for p in raw_puzzles:
@@ -106,40 +104,42 @@ for idx, lvl in enumerate(LEVEL_META):
 GAME_DATA = {
     "meta": {
         "title": "Debug the Lab",
-        "subtitle": "Spot the sneaky logic bug in working Python code.",
-        "edition": "Field Edition · Python",
-        "version": "1.0.0",
+        "subtitle": "Each snippet runs with zero syntax errors and still prints the wrong answer. Read the test slip and tap the line that breaks the logic.",
+        "edition": "Python 3 field edition",
+        "version": "1.1.0",
     },
     # ------------------------------------------------------------------
-    # CLUB BRANDING — Update websiteUrl when the GWiST URL is ready!
+    # CLUB BRANDING — Replace websiteUrl once the GWiST link is ready.
     # ------------------------------------------------------------------
     "club": {
         "name": "GWiST",
-        "fullName": "Girls & Women in STEM",
+        "fullName": "Girls and Women in STEM",
         "university": "Plaksha University",
         "websiteUrl": "#",
         "websiteLabel": "Back to GWiST",
-        "placeholderToast": "GWiST website link isn't added yet — update club.websiteUrl in index.html!",
+        "placeholderToast": "GWiST website URL is not set yet. Update club.websiteUrl in index.html.",
     },
     # ------------------------------------------------------------------
     # THEME COLORS — Change any hex here to re-skin the entire game.
-    # Major colors sampled directly from the attached GWiST & Plaksha logos.
+    # Major colors sampled directly from the GWiST and Plaksha logos.
     # ------------------------------------------------------------------
     "theme": {
-        "paper": "#F4E9DA",          # Warm parchment (from GWiST logo #F0E0CD)
-        "paperCard": "#FFFBF4",      # Crisp ivory index card
-        "codeBg": "#F8F1E7",         # Light ledger sheet for code
-        "ink": "#044544",            # Deep pine ink (exact GWiST logo ink)
-        "muted": "#476462",          # Secondary pine-slate ink
-        "lineRule": "#CDBBA5",       # Notebook rule lines
-        "brandTeal": "#027978",      # Plaksha canopy teal (exact logo color)
-        "brandCyan": "#03A2B5",      # Plaksha lagoon cyan (exact logo color)
-        "bugCoral": "#C84B31",       # Warm terracotta for bugs & Boss seal
-        "bugCoralSoft": "#FCEAE5",   # Soft coral wash
-        "okSage": "#1D7A57",         # Botanical emerald for solved state
-        "okSageSoft": "#E3F5ED",     # Soft sage wash
-        "hintOchre": "#B5710A",      # Pencil amber for hints & streak
-        "hintOchreSoft": "#FEF4DC",  # Sticky-note tint
+        "paper": "#F4E9DA",         # Warm parchment (from GWiST logo #F0E0CD)
+        "paperCard": "#FFFDF8",     # Crisp ivory index card
+        "codeBg": "#F7F1E7",        # Quiet ledger paper for code lines
+        "ink": "#044544",           # Exact GWiST logo pine ink
+        "secondary": "#325856",     # Secondary readable ink
+        "muted": "#52706E",         # Captions and line numbers (AA contrast)
+        "rule": "rgba(4, 69, 68, 0.16)",
+        "ruleStrong": "rgba(4, 69, 68, 0.30)",
+        "brandTeal": "#027978",     # Exact Plaksha canopy teal
+        "brandCyan": "#03A2B5",     # Exact Plaksha lagoon cyan
+        "bugInk": "#A63A3A",        # Grading-pen crimson (bugs, actual, boss)
+        "bugSoft": "#F9E9E8",       # Light crimson tint
+        "okInk": "#186F50",         # Botanical green (solved, expected)
+        "okSoft": "#E4F3EC",        # Light sage tint
+        "hintInk": "#925B08",       # Amber ink (hints, partial boss match)
+        "hintSoft": "#FCF2D8",      # Light note tint
     },
     "scoring": {
         "basePoints": 100,
@@ -151,33 +151,32 @@ GAME_DATA = {
     },
     "messages": {
         "correct": [
-            "Clean catch!",
-            "Bug squashed!",
-            "Sharp eye!",
-            "Lab verified!",
-            "Nailed it!",
-            "Textbook debug!",
+            "Clean catch",
+            "That is the line",
+            "Bug found",
+            "Sharp trace",
+            "Verified",
+            "Exact match",
         ],
         "firstOfTwo": [
-            "Halfway there! One more interacting bug to spot.",
-            "Nice catch — now find its partner in crime!",
-            "Bug 1 locked in! Keep hunting for the second.",
+            "First bug locked in. One more interacting line to find.",
+            "Good eye. Find the second line that teams up with it.",
+            "Halfway solved. Trace the rest of the snippet for the second bug.",
         ],
         "wrong": [
-            "Not that line — trace the values step by step.",
-            "That line checks out! Try checking another one.",
-            "Good guess! Re-read how Input becomes Actual.",
-            "So close — look closely at what changes on each step.",
+            "That line holds up. Trace the values one step further.",
+            "Not there. Compare expected output against actual output.",
+            "Good check. Look closely at what changes inside each step.",
+            "That line is fine. Try another line in this function.",
         ],
-        "hintUsed": "Hint unlocked (streak gently stepped back by 1).",
-        "allClearHeadline": "All Labs Cleared!",
-        "partialClearHeadline": "Lab Report Complete",
-        "encouragement": "Every bug you spot trains your engineering instinct. Ready for another pass?",
+        "hintUsed": "Hint shown. Streak stepped back by 1.",
+        "allClearHeadline": "All 7 labs complete",
+        "partialClearHeadline": "Lab report",
+        "encouragement": "Every bug you trace sharpens how you read code. Start a fresh run or jump back into any lab.",
     },
     "levels": LEVEL_META,
 }
 
-# Pretty-print JSON cleanly so a club member can edit content effortlessly
 game_data_json = json.dumps(GAME_DATA, indent=2, ensure_ascii=False)
 
 HTML = f'''<!DOCTYPE html>
@@ -190,20 +189,20 @@ HTML = f'''<!DOCTYPE html>
 
 <!--
   =====================================================================
-  DEBUG THE LAB — GWiST × Plaksha University
+  DEBUG THE LAB — GWiST, Plaksha University
   Single self-contained HTML file (no external libraries, zero CDN calls).
 
   HOW TO CUSTOMIZE:
-  1. Edit `GAME_DATA` right below (colors, club URL, messages, levels, puzzles).
-  2. To wire the GWiST website link, replace `websiteUrl: "#"` with your URL.
-  3. After editing puzzles, run `python scripts/verify_puzzles.py` (optional).
+  1. Edit `GAME_DATA` below (colors, club URL, messages, levels, puzzles).
+  2. Replace `club.websiteUrl: "#"` when the GWiST URL is ready.
+  3. Optional: run `python scripts/verify_puzzles.py` after editing puzzles.
   =====================================================================
 -->
 
 <script>
 const GAME_DATA = {game_data_json};
 
-// Inline brand marks extracted directly from the attached GWiST & Plaksha logos.
+// Inline transparent brand marks extracted from the GWiST and Plaksha logos.
 const BRAND_LOGOS = {{
   gwist: "{gwist_uri}",
   plaksha: "{plaksha_uri}",
@@ -212,37 +211,38 @@ const BRAND_LOGOS = {{
 
 <style>
   /* -------------------------------------------------------------------
-     DESIGN TOKENS (automatically synced from GAME_DATA.theme on boot)
+     Design tokens (synced from GAME_DATA.theme on load)
+     Spacing sits on a 4px grid. Radii nest: 16px outer / 8px inner / 4px tag.
      ------------------------------------------------------------------- */
   :root {{
     --paper: #F4E9DA;
-    --paper-card: #FFFBF4;
-    --code-bg: #F8F1E7;
+    --paper-card: #FFFDF8;
+    --code-bg: #F7F1E7;
     --ink: #044544;
-    --muted: #476462;
-    --line-rule: #CDBBA5;
+    --secondary: #325856;
+    --muted: #52706E;
+    --rule: rgba(4, 69, 68, 0.16);
+    --rule-strong: rgba(4, 69, 68, 0.30);
     --brand-teal: #027978;
     --brand-cyan: #03A2B5;
-    --bug-coral: #C84B31;
-    --bug-coral-soft: #FCEAE5;
-    --ok-sage: #1D7A57;
-    --ok-sage-soft: #E3F5ED;
-    --hint-ochre: #B5710A;
-    --hint-ochre-soft: #FEF4DC;
+    --bug-ink: #A63A3A;
+    --bug-soft: #F9E9E8;
+    --ok-ink: #186F50;
+    --ok-soft: #E4F3EC;
+    --hint-ink: #925B08;
+    --hint-soft: #FCF2D8;
 
-    /* Typography stacks — zero external font downloads */
     --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
     --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", system-ui, -apple-system, sans-serif;
     --font-mono: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 
-    --border: 1.5px solid var(--ink);
-    --shadow-sm: 2px 2px 0 var(--ink);
-    --shadow-md: 4px 4px 0 var(--ink);
-    --radius: 10px;
-    --radius-sm: 7px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --r-sheet: 16px;
+    --r-control: 8px;
+    --r-tag: 4px;
 
-    /* Subtle topographic contour motif inspired by the GWiST logo */
-    --topo-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23C9B295' stroke-width='1.1' stroke-opacity='0.38'%3E%3Cpath d='M-20 70 C60 20, 140 120, 230 68 C310 22, 370 95, 440 55'/%3E%3Cpath d='M-20 112 C75 62, 148 164, 240 110 C320 62, 378 135, 440 96'/%3E%3Cpath d='M-20 156 C86 108, 156 205, 250 152 C330 105, 386 175, 440 138'/%3E%3Cpath d='M-20 245 C65 290, 150 200, 245 252 C328 298, 372 228, 440 268'/%3E%3Cpath d='M-20 288 C75 332, 160 242, 255 295 C335 340, 380 272, 440 310'/%3E%3Cpath d='M-20 332 C85 372, 170 286, 265 338 C342 380, 388 316, 440 352'/%3E%3Cellipse cx='95' cy='198' rx='58' ry='22' transform='rotate(-8 95 198)'/%3E%3Cellipse cx='95' cy='198' rx='32' ry='10' transform='rotate(-8 95 198)'/%3E%3Cellipse cx='338' cy='194' rx='46' ry='18' transform='rotate(10 338 194)'/%3E%3C/g%3E%3C/svg%3E");
+    /* Subtle topographic contour pattern echoing the GWiST logo paper */
+    --topo-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 440 440'%3E%3Cg fill='none' stroke='%23C8B296' stroke-width='1' stroke-opacity='0.30'%3E%3Cpath d='M-20 72 C64 24, 148 124, 240 70 C322 24, 386 98, 460 56'/%3E%3Cpath d='M-20 116 C78 66, 156 168, 252 114 C336 66, 396 140, 460 100'/%3E%3Cpath d='M-20 160 C90 112, 164 210, 260 156 C344 108, 404 180, 460 144'/%3E%3Cpath d='M-20 264 C68 308, 158 216, 256 268 C340 314, 388 242, 460 284'/%3E%3Cpath d='M-20 308 C78 352, 168 260, 268 312 C350 356, 398 286, 460 326'/%3E%3Cpath d='M-20 352 C88 394, 178 304, 276 356 C358 398, 406 330, 460 368'/%3E%3Cellipse cx='100' cy='210' rx='56' ry='20' transform='rotate(-8 100 210)'/%3E%3Cellipse cx='352' cy='204' rx='48' ry='18' transform='rotate(10 352 204)'/%3E%3C/g%3E%3C/svg%3E");
   }}
 
   *, *::before, *::after {{ box-sizing: border-box; }}
@@ -253,9 +253,11 @@ const BRAND_LOGOS = {{
     min-height: 100%;
     background-color: var(--paper);
     background-image: var(--topo-bg);
-    background-size: 420px 420px;
+    background-size: 440px 440px;
     color: var(--ink);
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }}
@@ -264,503 +266,485 @@ const BRAND_LOGOS = {{
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
-    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }}
 
-  /* Keep focus crisp for keyboard accessibility */
   :focus-visible {{
     outline: 2.5px solid var(--brand-cyan);
     outline-offset: 2px;
+  }}
+
+  .sr-only {{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }}
+
+  /* Shared single-set inline icon style (16px, 1.5 stroke) */
+  .ico {{
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: block;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }}
 
   .app-shell {{
     width: 100%;
     max-width: 720px;
     margin: 0 auto;
-    padding: 14px 14px 28px;
+    padding: 16px 16px 32px;
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 20px;
   }}
 
-  /* ---------------- Top Utility Header ---------------- */
+  @media (min-width: 640px) {{
+    .app-shell {{
+      padding: 24px 24px 32px;
+      gap: 24px;
+    }}
+  }}
+
+  /* ---------------- Top bar (quiet chrome) ---------------- */
   .topbar {{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding-bottom: 10px;
-    border-bottom: 1.5px solid var(--ink);
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule-strong);
   }}
 
   .brand-lockup {{
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     background: none;
     border: none;
-    padding: 0;
+    padding: 4px;
+    margin: -4px;
+    border-radius: var(--r-control);
     cursor: pointer;
     color: inherit;
-    text-align: left;
   }}
 
-  .brand-lockup img.logo-gwist {{
-    height: 22px;
-    width: auto;
-    display: block;
-  }}
+  .brand-lockup img.logo-gwist {{ height: 22px; width: auto; display: block; }}
+  .brand-lockup img.logo-plaksha {{ height: 22px; width: auto; display: block; }}
 
   .brand-sep {{
     width: 1px;
-    height: 18px;
-    background: var(--line-rule);
-  }}
-
-  .brand-lockup img.logo-plaksha {{
-    height: 22px;
-    width: auto;
-    display: block;
+    height: 16px;
+    background: var(--rule-strong);
   }}
 
   .topbar-actions {{
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
   }}
 
-  .icon-btn {{
+  .chrome-btn {{
     appearance: none;
-    border: var(--border);
-    background: var(--paper-card);
-    color: var(--ink);
-    border-radius: var(--radius-sm);
     height: 36px;
-    min-width: 36px;
-    padding: 0 10px;
+    padding: 0 12px;
+    border: 1px solid var(--rule-strong);
+    background: transparent;
+    color: var(--ink);
+    border-radius: var(--r-control);
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 5px;
+    gap: 6px;
     font-family: var(--font-sans);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    font-size: 0.85rem;
+    font-weight: 500;
     cursor: pointer;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.09s ease, box-shadow 0.09s ease, background-color 0.12s ease;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 80ms var(--ease);
   }}
 
-  .icon-btn:active {{
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 var(--ink);
-  }}
+  .chrome-btn:hover {{ background: rgba(4, 69, 68, 0.06); border-color: var(--ink); }}
+  .chrome-btn:active {{ transform: scale(0.97); }}
+  .chrome-btn[aria-pressed="true"] {{ color: var(--muted); }}
 
-  .icon-btn[aria-pressed="true"] {{
-    background: var(--code-bg);
-    color: var(--muted);
-  }}
-
-  /* ---------------- Editorial Card Shell ---------------- */
-  .sheet {{
-    background: var(--paper-card);
-    border: var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
-    position: relative;
-    overflow: hidden;
-  }}
-
-  .screen {{
-    display: none;
-    animation: sheetIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-  }}
-
+  /* ---------------- Screens ---------------- */
+  .screen {{ display: none; }}
   .screen.active {{
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 20px;
+    animation: screenEnter 220ms var(--ease);
   }}
 
-  @keyframes sheetIn {{
-    from {{ opacity: 0; transform: translateY(8px); }}
+  @keyframes screenEnter {{
+    from {{ opacity: 0; transform: translateY(6px); }}
     to {{ opacity: 1; transform: translateY(0); }}
+  }}
+
+  /* ---------------- Primary sheet (one physical surface) ---------------- */
+  .sheet {{
+    background: var(--paper-card);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--r-sheet);
+    box-shadow: 0 2px 0 var(--ink);
+    overflow: hidden;
+  }}
+
+  .sheet-quiet {{
+    background: var(--paper-card);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-sheet);
   }}
 
   /* ---------------- Buttons ---------------- */
   .btn {{
     appearance: none;
-    border: var(--border);
-    border-radius: var(--radius-sm);
-    padding: 13px 20px;
+    min-height: 48px;
+    padding: 12px 20px;
+    border-radius: var(--r-control);
+    border: 1.5px solid var(--ink);
     font-family: var(--font-sans);
-    font-size: 0.96rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     text-decoration: none;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.09s ease, box-shadow 0.09s ease, background-color 0.15s ease;
-    min-height: 48px;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), transform 80ms var(--ease), box-shadow 80ms var(--ease);
   }}
 
-  .btn:active:not(:disabled) {{
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 var(--ink);
-  }}
-
-  .btn:disabled {{
-    opacity: 0.48;
-    cursor: not-allowed;
-    box-shadow: none;
-  }}
+  .btn:active:not(:disabled) {{ transform: translateY(1px); }}
+  .btn:disabled {{ opacity: 0.45; cursor: not-allowed; }}
 
   .btn-primary {{
     background: var(--brand-teal);
     color: #FFFDF8;
+    border-color: var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
   }}
 
-  .btn-primary:hover:not(:disabled) {{
-    background: var(--ink);
-  }}
+  .btn-primary:hover:not(:disabled) {{ background: var(--ink); }}
+  .btn-primary:active:not(:disabled) {{ transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }}
 
   .btn-secondary {{
     background: var(--paper-card);
     color: var(--ink);
+    border-color: var(--rule-strong);
   }}
 
-  .btn-secondary:hover:not(:disabled) {{
-    background: var(--code-bg);
-  }}
+  .btn-secondary:hover:not(:disabled) {{ border-color: var(--ink); background: var(--code-bg); }}
 
   .btn-hint {{
-    background: var(--hint-ochre-soft);
+    background: transparent;
     color: var(--ink);
-    border-color: var(--ink);
+    border-color: var(--rule-strong);
   }}
 
   .btn-hint:hover:not(:disabled) {{
-    background: #FDEBC0;
+    background: var(--hint-soft);
+    border-color: var(--hint-ink);
   }}
 
-  /* ---------------- Rubber Stamp Badge ---------------- */
-  .stamp {{
+  .btn-danger {{
+    color: var(--bug-ink);
+    border-color: var(--bug-ink);
+    background: transparent;
+  }}
+
+  .btn-danger.armed {{
+    background: var(--bug-soft);
+  }}
+
+  /* Quiet status tag (never screams) */
+  .tag {{
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 4px 9px;
-    border-radius: 4px;
-    border: 1.5px solid currentColor;
-    line-height: 1.1;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: var(--r-tag);
+    border: 1px solid currentColor;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1;
     white-space: nowrap;
   }}
 
-  .stamp-teal {{ color: var(--brand-teal); background: #E6F4F3; }}
-  .stamp-coral {{ color: var(--bug-coral); background: var(--bug-coral-soft); transform: rotate(-1.5deg); }}
-  .stamp-sage {{ color: var(--ok-sage); background: var(--ok-sage-soft); transform: rotate(1.5deg); }}
-  .stamp-ochre {{ color: var(--hint-ochre); background: var(--hint-ochre-soft); }}
+  .tag-teal {{ color: var(--brand-teal); background: rgba(2, 121, 120, 0.08); border-color: rgba(2, 121, 120, 0.35); }}
+  .tag-bug {{ color: var(--bug-ink); background: var(--bug-soft); border-color: rgba(166, 58, 58, 0.45); }}
+  .tag-ok {{ color: var(--ok-ink); background: var(--ok-soft); border-color: rgba(24, 111, 80, 0.42); }}
 
-  /* ---------------- Start / Cover Screen ---------------- */
+  /* ---------------- Cover screen ---------------- */
   .cover-sheet {{
-    padding: 24px 20px 22px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
   }}
 
-  .cover-ribbon {{
+  @media (min-width: 640px) {{
+    .cover-sheet {{ padding: 28px 28px 24px; }}
+  }}
+
+  .cover-top-row {{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 18px;
-    padding-bottom: 12px;
-    border-bottom: 1px dashed var(--line-rule);
+    font-size: 0.85rem;
+    color: var(--muted);
   }}
 
-  .cover-kicker {{
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--brand-teal);
+  .cover-grid {{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: center;
+  }}
+
+  @media (min-width: 620px) {{
+    .cover-grid {{
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+    }}
   }}
 
   .cover-title {{
     font-family: var(--font-display);
-    font-size: clamp(2.15rem, 8.2vw, 3.25rem);
-    font-weight: 700;
-    line-height: 1.02;
+    font-size: clamp(2.1rem, 7.5vw, 2.9rem);
+    font-weight: 600;
+    line-height: 1.08;
     letter-spacing: -0.02em;
-    margin: 0 0 10px;
+    margin: 0 0 12px;
     color: var(--ink);
-  }}
-
-  .cover-title span.accent-mark {{
-    color: var(--brand-teal);
-    font-style: italic;
   }}
 
   .cover-sub {{
-    font-size: 1rem;
-    line-height: 1.5;
-    color: var(--muted);
-    margin: 0 0 20px;
-    max-width: 50ch;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--secondary);
+    margin: 0;
+    max-width: 46ch;
   }}
 
-  /* Mini interactive teaser snippet on cover */
-  .teaser-slip {{
+  /* Live sample snippet (the signature moment on the cover) */
+  .sample-card {{
     background: var(--code-bg);
-    border: 1.5px solid var(--ink);
-    border-radius: var(--radius-sm);
-    padding: 12px 14px;
-    margin-bottom: 18px;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-control);
+    overflow: hidden;
     font-family: var(--font-mono);
     font-size: 0.8rem;
-    line-height: 1.65;
-    position: relative;
   }}
 
-  .teaser-line {{
+  .sample-head {{
+    padding: 8px 12px;
     display: flex;
-    gap: 10px;
-    padding: 2px 6px;
-    border-radius: 4px;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }}
+
+  .sample-line {{
+    display: flex;
+    gap: 12px;
+    padding: 4px 12px;
     white-space: pre;
     overflow: hidden;
     text-overflow: ellipsis;
+    line-height: 1.55;
+    border-left: 3px solid transparent;
   }}
 
-  .teaser-line .ln {{
-    color: var(--muted);
-    opacity: 0.7;
+  .sample-line .ln {{
     width: 12px;
+    text-align: right;
+    color: var(--muted);
     flex-shrink: 0;
   }}
 
-  .teaser-line.highlight {{
-    background: var(--bug-coral-soft);
-    outline: 1.5px dashed var(--bug-coral);
+  .sample-line.mark {{
+    background: var(--bug-soft);
+    border-left-color: var(--bug-ink);
   }}
 
-  .teaser-tag {{
-    position: absolute;
-    right: 10px;
-    top: -11px;
-    transform: rotate(2deg);
-  }}
-
-  .cover-facts {{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 20px;
-  }}
-
-  .fact-pill {{
-    border: 1px solid var(--line-rule);
-    background: var(--paper);
-    border-radius: var(--radius-sm);
-    padding: 9px 10px;
-    text-align: center;
-  }}
-
-  .fact-num {{
-    display: block;
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1.1;
-  }}
-
-  .fact-lbl {{
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+  .cover-meta {{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
     color: var(--muted);
-    margin-top: 2px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums;
   }}
 
-  .cover-cta-row {{
+  .cover-meta strong {{
+    color: var(--ink);
+    font-weight: 600;
+  }}
+
+  .cover-actions {{
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
+    align-items: center;
   }}
 
-  .cover-cta-row .btn-primary {{
-    flex: 1 1 200px;
-  }}
+  .cover-actions .btn-primary {{ flex: 1 1 200px; max-width: 280px; }}
 
-  .cover-cta-row .btn-secondary {{
-    flex: 0 1 auto;
-  }}
-
-  /* Level Curriculum Grid */
-  .levels-preview {{
-    padding: 16px 18px;
+  /* Lab curriculum list (clean aligned rows) */
+  .track-section {{
+    padding: 20px;
   }}
 
   .section-head {{
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 8px;
+    gap: 12px;
     margin-bottom: 12px;
   }}
 
   .section-head h2 {{
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: 1.2rem;
+    font-weight: 600;
     margin: 0;
   }}
 
   .section-head span {{
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.82rem;
     color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
   }}
 
-  .level-grid {{
+  .level-list {{
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 8px;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--rule);
   }}
 
-  .level-tile {{
+  @media (min-width: 560px) {{
+    .level-list {{
+      grid-template-columns: 1fr 1fr;
+      gap: 0 24px;
+    }}
+  }}
+
+  .level-row {{
     appearance: none;
+    width: 100%;
     text-align: left;
-    border: 1.5px solid var(--ink);
-    background: var(--paper);
-    border-radius: var(--radius-sm);
-    padding: 10px 11px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 4px;
+    display: grid;
+    grid-template-columns: 52px 1fr auto;
+    align-items: center;
+    gap: 12px;
     cursor: pointer;
     color: var(--ink);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    transition: transform 0.1s ease, background-color 0.12s ease, box-shadow 0.1s ease;
+    transition: background-color 140ms var(--ease);
   }}
 
-  .level-tile:hover {{
-    background: #FFFDF8;
-    box-shadow: var(--shadow-sm);
-    transform: translate(-1px, -1px);
-  }}
+  .level-row:hover {{ background: rgba(4, 69, 68, 0.04); }}
 
-  .level-tile:active {{
-    transform: translate(1px, 1px);
-    box-shadow: none;
-  }}
-
-  .level-tile.boss {{
-    background: var(--bug-coral-soft);
-    border-color: var(--bug-coral);
-  }}
-
-  .level-tile.done {{
-    background: var(--ok-sage-soft);
-  }}
-
-  .lt-top {{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .lr-code {{
     font-family: var(--font-mono);
-    font-size: 0.66rem;
-    font-weight: 700;
+    font-size: 0.78rem;
     color: var(--muted);
-    letter-spacing: 0.06em;
-  }}
-
-  .level-tile.boss .lt-top {{ color: var(--bug-coral); }}
-  .level-tile.done .lt-top {{ color: var(--ok-sage); }}
-
-  .lt-name {{
-    font-family: var(--font-display);
-    font-size: 1.02rem;
-    font-weight: 700;
-    line-height: 1.15;
-  }}
-
-  .lt-meta {{
-    font-size: 0.72rem;
-    color: var(--muted);
-    line-height: 1.3;
-  }}
-
-  /* ---------------- HUD / Progress Strip ---------------- */
-  .hud {{
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }}
-
-  .hud-row {{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-  }}
-
-  .hud-stats {{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }}
-
-  .stat-chip {{
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: var(--paper-card);
-    border: 1.5px solid var(--ink);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
     font-variant-numeric: tabular-nums;
   }}
 
-  .stat-chip.streak-hot {{
-    background: var(--hint-ochre-soft);
-    border-color: var(--hint-ochre);
+  .level-row.boss .lr-code {{ color: var(--bug-ink); font-weight: 600; }}
+  .level-row.done .lr-code {{ color: var(--ok-ink); }}
+
+  .lr-main {{ display: flex; flex-direction: column; gap: 2px; min-width: 0; }}
+  .lr-name {{ font-size: 0.96rem; font-weight: 600; line-height: 1.25; }}
+  .lr-sub {{ font-size: 0.8rem; color: var(--muted); line-height: 1.3; }}
+
+  .lr-count {{
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }}
+
+  .level-row.done .lr-count {{ color: var(--ok-ink); font-weight: 500; }}
+
+  /* ---------------- Unframed HUD (anchored to edges) ---------------- */
+  .hud {{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }}
+
+  .hud-bar {{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+  }}
+
+  .hud-left, .hud-right {{
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+  }}
+
+  .hud-metric {{
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+  }}
+
+  .hud-metric .val {{
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 600;
     color: var(--ink);
   }}
 
-  .stat-chip.score-chip {{
-    background: #E6F4F3;
-    border-color: var(--brand-teal);
+  .hud-metric .lbl {{
+    font-size: 0.8rem;
+    color: var(--muted);
   }}
 
+  .hud-metric.hot .val {{ color: var(--hint-ink); }}
+
+  /* 7-lab progress strip with shape/check distinction */
   .progress-track {{
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
+    gap: 4px;
   }}
 
   .level-seg {{
-    height: 9px;
-    border-radius: 999px;
-    border: 1px solid var(--ink);
-    background: var(--paper-card);
+    height: 8px;
+    border-radius: var(--r-tag);
+    border: 1px solid var(--rule-strong);
+    background: rgba(255, 253, 248, 0.7);
     overflow: hidden;
     position: relative;
     cursor: pointer;
@@ -769,128 +753,129 @@ const BRAND_LOGOS = {{
 
   .level-seg-fill {{
     height: 100%;
+    width: 100%;
     background: var(--brand-teal);
-    transition: width 0.3s ease;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 240ms var(--ease);
   }}
 
-  .level-seg.current {{
-    box-shadow: 0 0 0 2px var(--brand-cyan);
-  }}
+  .level-seg.boss .level-seg-fill {{ background: var(--bug-ink); }}
+  .level-seg.current {{ border-color: var(--ink); height: 10px; margin-top: -1px; }}
+  .level-seg.done .level-seg-fill {{ background: var(--ok-ink); }}
 
-  .level-seg.boss .level-seg-fill {{
-    background: var(--bug-coral);
-  }}
-
-  /* Friendly pace bar (speed bonus only, never punishes) */
-  .pace-wrap {{
+  /* Speed-bonus meter (GPU-composited transform, never animated width) */
+  .pace-row {{
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 0.69rem;
+    gap: 12px;
+    font-size: 0.8rem;
     color: var(--muted);
   }}
 
-  .pace-bar {{
+  .pace-track {{
     flex: 1;
-    height: 5px;
-    background: var(--line-rule);
-    border-radius: 999px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--rule);
     overflow: hidden;
-    opacity: 0.85;
   }}
 
   .pace-fill {{
+    width: 100%;
     height: 100%;
     background: var(--brand-cyan);
-    width: 100%;
-    transition: width 0.25s linear, background-color 0.3s ease;
+    transform-origin: left center;
+    transform: scaleX(1);
+    transition: transform 220ms linear, background-color 240ms var(--ease);
   }}
 
-  /* ---------------- Puzzle Sheet ---------------- */
+  .pace-val {{
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    min-width: 32px;
+    text-align: right;
+  }}
+
+  /* ---------------- Active Puzzle Sheet ---------------- */
   .puzzle-head {{
-    padding: 15px 16px 12px;
+    padding: 20px 20px 16px;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 10px;
-    border-bottom: 1.5px solid var(--ink);
-    background: #FFFDF8;
+    gap: 12px;
+    border-bottom: 1px solid var(--rule);
   }}
 
-  .puzzle-meta-line {{
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--brand-teal);
-    margin-bottom: 3px;
+  .puzzle-context {{
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
   }}
 
-  .puzzle-meta-line.boss-text {{
-    color: var(--bug-coral);
-  }}
+  .puzzle-context.boss {{ color: var(--bug-ink); font-weight: 500; }}
 
   .puzzle-title {{
     font-family: var(--font-display);
-    font-size: 1.42rem;
-    font-weight: 700;
+    font-size: clamp(1.35rem, 4.5vw, 1.65rem);
+    font-weight: 600;
+    line-height: 1.2;
     margin: 0;
-    line-height: 1.15;
   }}
 
   .puzzle-badges {{
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 6px;
+    gap: 8px;
     flex-shrink: 0;
   }}
 
-  /* Boss 2-bug counter pips */
   .boss-pips {{
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 700;
-    color: var(--bug-coral);
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--bug-ink);
+    font-variant-numeric: tabular-nums;
   }}
 
   .boss-pip {{
-    width: 11px;
-    height: 11px;
+    width: 12px;
+    height: 12px;
     border-radius: 3px;
-    border: 1.5px solid var(--bug-coral);
+    border: 1.5px solid var(--bug-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: transparent;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease);
   }}
 
   .boss-pip.found {{
-    background: var(--ok-sage);
-    border-color: var(--ok-sage);
-    transform: scale(1.1);
+    background: var(--ok-ink);
+    border-color: var(--ok-ink);
+    color: #FFFDF8;
+    transform: scale(1.08);
   }}
 
-  /* I/O Test Slip */
+  /* Test slip (Input / Expected / Actual) */
   .io-slip {{
     display: grid;
     grid-template-columns: 1fr;
-    border-bottom: 1.5px dashed var(--line-rule);
     background: var(--paper);
+    border-bottom: 1px dashed var(--rule-strong);
   }}
 
   @media (min-width: 560px) {{
-    .io-slip {{
-      grid-template-columns: 1.35fr 1fr 1fr;
-    }}
+    .io-slip {{ grid-template-columns: 1.35fr 1fr 1fr; }}
   }}
 
   .io-cell {{
-    padding: 9px 14px;
-    border-bottom: 1px dashed var(--line-rule);
+    padding: 12px 16px;
+    border-bottom: 1px dashed var(--rule);
   }}
 
   .io-cell:last-child {{ border-bottom: none; }}
@@ -898,7 +883,7 @@ const BRAND_LOGOS = {{
   @media (min-width: 560px) {{
     .io-cell {{
       border-bottom: none;
-      border-right: 1px dashed var(--line-rule);
+      border-right: 1px dashed var(--rule);
     }}
     .io-cell:last-child {{ border-right: none; }}
   }}
@@ -906,64 +891,68 @@ const BRAND_LOGOS = {{
   .io-label {{
     display: flex;
     align-items: center;
-    gap: 5px;
-    font-family: var(--font-mono);
-    font-size: 0.64rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 500;
     color: var(--muted);
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }}
 
-  .io-dot {{
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    display: inline-block;
-  }}
+  .io-label.exp {{ color: var(--ok-ink); }}
+  .io-label.act {{ color: var(--bug-ink); }}
 
   .io-val {{
     font-family: var(--font-mono);
-    font-size: 0.84rem;
-    font-weight: 600;
+    font-size: 0.85rem;
+    font-weight: 500;
     color: var(--ink);
     word-break: break-word;
   }}
 
-  .io-val.expected {{ color: var(--ok-sage); }}
-  .io-val.actual {{ color: var(--bug-coral); }}
+  .io-val.exp {{ color: var(--ok-ink); }}
+  .io-val.act {{ color: var(--bug-ink); }}
 
-  /* Prompt instruction bar */
+  /* Instruction row with device-aware keycaps */
   .prompt-strip {{
-    padding: 8px 14px;
-    background: #FFFBF4;
+    padding: 8px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    border-bottom: 1px solid var(--line-rule);
-    font-size: 0.8rem;
-    color: var(--muted);
+    gap: 12px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.84rem;
+    color: var(--secondary);
   }}
 
-  .prompt-strip strong {{ color: var(--ink); }}
+  .prompt-strip strong {{ color: var(--ink); font-weight: 600; }}
 
-  .kbd-hint {{
+  .keycaps {{
     display: none;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
     color: var(--muted);
-    border: 1px solid var(--line-rule);
-    border-radius: 4px;
-    padding: 2px 6px;
+    white-space: nowrap;
   }}
+
+  body.input-keyboard .keycaps {{ display: inline-flex; }}
 
   @media (hover: hover) and (pointer: fine) {{
-    .kbd-hint {{ display: inline-block; }}
+    .keycaps {{ display: inline-flex; }}
   }}
 
-  /* Interactive Code Lines */
+  kbd {{
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper-card);
+    color: var(--ink);
+    box-shadow: 0 1px 0 var(--rule-strong);
+  }}
+
+  /* Interactive Code Lines (generous 48px tap targets) */
   .code-well {{
     background: var(--code-bg);
     padding: 8px 0;
@@ -979,13 +968,12 @@ const BRAND_LOGOS = {{
     background: transparent;
     display: flex;
     align-items: center;
-    gap: 0;
-    padding: 8px 14px 8px 0;
+    padding: 8px 16px 8px 0;
     text-align: left;
     cursor: pointer;
     position: relative;
-    transition: background-color 0.14s ease;
     border-left: 4px solid transparent;
+    transition: background-color 120ms var(--ease), border-color 120ms var(--ease);
   }}
 
   .code-line:hover:not(:disabled) {{
@@ -993,21 +981,26 @@ const BRAND_LOGOS = {{
     border-left-color: var(--brand-teal);
   }}
 
+  .code-line:focus-visible {{
+    outline: none;
+    background: rgba(3, 162, 181, 0.12);
+    border-left-color: var(--brand-cyan);
+    box-shadow: inset 0 0 0 2px var(--brand-cyan);
+  }}
+
   .code-line:active:not(:disabled) {{
     background: rgba(2, 121, 120, 0.15);
   }}
 
-  .code-line:disabled {{
-    cursor: default;
-  }}
+  .code-line:disabled {{ cursor: default; }}
 
   .code-line .ln {{
-    width: 38px;
+    width: 40px;
     flex-shrink: 0;
     text-align: right;
     padding-right: 12px;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     color: var(--muted);
     user-select: none;
     font-variant-numeric: tabular-nums;
@@ -1015,290 +1008,265 @@ const BRAND_LOGOS = {{
 
   .code-line .src {{
     font-family: var(--font-mono);
-    font-size: 0.87rem;
+    font-size: 0.875rem;
     line-height: 1.45;
     white-space: pre;
     color: var(--ink);
-    padding-right: 44px;
+    padding-right: 16px;
   }}
 
-  .code-line .status-tag {{
+  .code-line .state-chip {{
     position: sticky;
     right: 8px;
     margin-left: auto;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 2px 7px;
-    border-radius: 4px;
     display: none;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: var(--r-tag);
+    white-space: nowrap;
     flex-shrink: 0;
   }}
 
   .code-line.wrong {{
-    background: var(--bug-coral-soft);
-    border-left-color: var(--bug-coral);
-    animation: nudgeShake 0.34s ease;
+    background: var(--bug-soft);
+    border-left: 4px dashed var(--bug-ink);
+    animation: nudgeShake 240ms var(--ease);
   }}
 
-  .code-line.wrong .status-tag {{
-    display: inline-block;
-    color: var(--bug-coral);
-    background: #FFFBF4;
-    border: 1px solid var(--bug-coral);
-  }}
-
-  .code-line.found {{
-    background: var(--ok-sage-soft);
-    border-left-color: var(--ok-sage);
-  }}
-
-  .code-line.found .status-tag {{
-    display: inline-block;
-    color: #FFFDF8;
-    background: var(--ok-sage);
+  .code-line.wrong .state-chip {{
+    display: inline-flex;
+    color: var(--bug-ink);
+    background: var(--paper-card);
+    border: 1px solid var(--bug-ink);
   }}
 
   .code-line.found-partial {{
-    background: var(--hint-ochre-soft);
-    border-left-color: var(--hint-ochre);
+    background: var(--hint-soft);
+    border-left-color: var(--hint-ink);
   }}
 
-  .code-line.found-partial .status-tag {{
-    display: inline-block;
+  .code-line.found-partial .state-chip {{
+    display: inline-flex;
     color: #FFFDF8;
-    background: var(--hint-ochre);
+    background: var(--hint-ink);
+  }}
+
+  .code-line.found {{
+    background: var(--ok-soft);
+    border-left-color: var(--ok-ink);
+  }}
+
+  .code-line.found .state-chip {{
+    display: inline-flex;
+    color: #FFFDF8;
+    background: var(--ok-ink);
   }}
 
   @keyframes nudgeShake {{
     0%, 100% {{ transform: translateX(0); }}
-    22% {{ transform: translateX(-5px); }}
-    48% {{ transform: translateX(5px); }}
-    74% {{ transform: translateX(-3px); }}
+    25% {{ transform: translateX(-4px); }}
+    60% {{ transform: translateX(4px); }}
   }}
 
-  /* Lightweight Python Syntax Highlighting */
-  .tok-kw {{ color: var(--brand-teal); font-weight: 700; }}
-  .tok-fn {{ color: var(--ink); font-weight: 700; }}
-  .tok-str {{ color: #9C4327; }}
-  .tok-num {{ color: #02667D; font-weight: 600; }}
-  .tok-com {{ color: #6B807D; font-style: italic; }}
+  /* Python syntax tokens */
+  .tok-kw {{ color: var(--brand-teal); font-weight: 600; }}
+  .tok-fn {{ color: var(--ink); font-weight: 600; }}
+  .tok-str {{ color: #8B3F2B; }}
+  .tok-num {{ color: #055E74; font-weight: 500; }}
+  .tok-com {{ color: var(--muted); }}
   .tok-bi {{ color: #0B5C72; }}
 
-  /* Feedback / Hint / Explanation Area */
+  /* Feedback and controls */
   .puzzle-footer {{
-    padding: 12px 14px 14px;
-    border-top: 1.5px solid var(--ink);
-    background: #FFFDF8;
+    padding: 16px 20px 20px;
+    border-top: 1px solid var(--rule);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }}
 
   .note-box {{
-    border-radius: var(--radius-sm);
-    padding: 11px 13px;
-    font-size: 0.89rem;
-    line-height: 1.48;
-    border: 1.5px solid var(--ink);
+    border-radius: var(--r-control);
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    border: 1px solid var(--rule-strong);
     display: none;
   }}
 
   .note-box.show {{
     display: block;
-    animation: sheetIn 0.2s ease;
+    animation: screenEnter 180ms var(--ease);
   }}
 
-  .note-box.hint {{
-    background: var(--hint-ochre-soft);
-    border-color: var(--hint-ochre);
+  .note-box.hint, .note-box.partial {{
+    background: var(--hint-soft);
+    border-color: rgba(146, 91, 8, 0.45);
   }}
 
   .note-box.nudge {{
-    background: var(--bug-coral-soft);
-    border-color: var(--bug-coral);
-  }}
-
-  .note-box.partial {{
-    background: var(--hint-ochre-soft);
-    border-color: var(--hint-ochre);
+    background: var(--bug-soft);
+    border-color: rgba(166, 58, 58, 0.45);
   }}
 
   .note-box.solved {{
-    background: var(--ok-sage-soft);
-    border-color: var(--ok-sage);
+    background: var(--ok-soft);
+    border-color: rgba(24, 111, 80, 0.45);
   }}
 
-  .note-title {{
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    margin-bottom: 4px;
+  .note-head {{
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 4px;
   }}
 
-  .note-box.solved .note-title {{ color: var(--ok-sage); }}
-  .note-box.nudge .note-title {{ color: var(--bug-coral); }}
-  .note-box.hint .note-title,
-  .note-box.partial .note-title {{ color: var(--hint-ochre); }}
+  .note-head-left {{ display: inline-flex; align-items: center; gap: 6px; }}
+  .note-box.solved .note-head {{ color: var(--ok-ink); }}
+  .note-box.nudge .note-head {{ color: var(--bug-ink); }}
+  .note-box.hint .note-head, .note-box.partial .note-head {{ color: var(--hint-ink); }}
+
+  .note-pts {{
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }}
 
   .fix-preview {{
-    margin-top: 8px;
-    background: #FFFBF4;
-    border: 1px dashed var(--ok-sage);
-    border-radius: 5px;
-    padding: 7px 10px;
+    margin-top: 12px;
+    background: var(--paper-card);
+    border: 1px dashed rgba(24, 111, 80, 0.55);
+    border-radius: 6px;
+    padding: 8px 12px;
     font-family: var(--font-mono);
-    font-size: 0.79rem;
+    font-size: 0.8rem;
     color: var(--ink);
     white-space: pre-wrap;
     overflow-x: auto;
   }}
 
-  .fix-preview-lbl {{
-    font-size: 0.62rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ok-sage);
-    font-weight: 700;
+  .fix-lbl {{
     display: block;
-    margin-bottom: 2px;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--ok-ink);
+    margin-bottom: 4px;
   }}
 
   .controls-row {{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
   }}
 
-  .controls-row .btn {{
-    min-height: 44px;
-    padding: 10px 16px;
-    font-size: 0.9rem;
-  }}
+  .controls-row .btn {{ min-height: 44px; padding: 10px 16px; font-size: 0.9rem; }}
+  .controls-row .btn-primary {{ margin-left: auto; min-width: 152px; }}
 
-  .controls-row .btn-primary {{
-    margin-left: auto;
-    min-width: 148px;
-  }}
-
-  /* ---------------- Level Clear / End Report Screens ---------------- */
+  /* ---------------- Level Complete and End Report ---------------- */
   .milestone-sheet {{
-    padding: 26px 22px;
-    text-align: center;
+    padding: 28px 24px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 14px;
+    gap: 20px;
   }}
 
   .milestone-title {{
     font-family: var(--font-display);
-    font-size: clamp(1.8rem, 6vw, 2.4rem);
+    font-size: clamp(1.75rem, 5.5vw, 2.25rem);
+    font-weight: 600;
     margin: 0;
-    line-height: 1.08;
+    line-height: 1.12;
   }}
 
   .milestone-sub {{
-    color: var(--muted);
+    color: var(--secondary);
     font-size: 0.96rem;
     line-height: 1.5;
-    max-width: 44ch;
     margin: 0;
+    max-width: 50ch;
   }}
 
-  .stats-grid {{
-    width: 100%;
+  /* Unboxed stat row separated by hairlines */
+  .stats-row {{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
-    margin: 4px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
   }}
 
   @media (min-width: 520px) {{
-    .stats-grid {{
-      grid-template-columns: repeat(4, 1fr);
-    }}
+    .stats-row {{ grid-template-columns: repeat(4, 1fr); }}
   }}
 
-  .stat-card {{
-    background: var(--paper);
-    border: 1.5px solid var(--ink);
-    border-radius: var(--radius-sm);
-    padding: 12px 10px;
+  .stat-item {{
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }}
 
-  .stat-card .big {{
-    display: block;
-    font-family: var(--font-display);
-    font-size: 1.65rem;
-    font-weight: 700;
+  .stat-item .big {{
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 600;
     color: var(--ink);
     line-height: 1.1;
+    font-variant-numeric: tabular-nums;
   }}
 
-  .stat-card .lbl {{
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+  .stat-item .lbl {{
+    font-size: 0.8rem;
     color: var(--muted);
-    margin-top: 3px;
-    display: block;
   }}
 
   .report-levels {{
-    width: 100%;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 7px;
-    text-align: left;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
   }}
 
-  .report-pill {{
-    border: 1px solid var(--line-rule);
+  .report-item {{
+    padding: 8px 12px;
+    border-radius: var(--r-control);
+    border: 1px solid var(--rule);
     background: var(--code-bg);
-    border-radius: 6px;
-    padding: 7px 9px;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.82rem;
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
   }}
 
-  .report-pill.cleared {{
-    border-color: var(--ok-sage);
-    background: var(--ok-sage-soft);
+  .report-item.cleared {{
+    border-color: rgba(24, 111, 80, 0.45);
+    background: var(--ok-soft);
+    color: var(--ok-ink);
   }}
 
   .end-actions {{
-    width: 100%;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    margin-top: 6px;
+    gap: 12px;
   }}
 
-  .end-actions .btn {{
-    flex: 1 1 180px;
-  }}
+  .end-actions .btn {{ flex: 1 1 180px; max-width: 240px; }}
 
-  /* ---------------- Level Drawer Modal ---------------- */
+  /* ---------------- Labs Modal (focus-trapped) ---------------- */
   .modal-backdrop {{
     position: fixed;
     inset: 0;
-    background: rgba(4, 69, 68, 0.45);
+    background: rgba(4, 69, 68, 0.42);
     display: none;
     align-items: flex-end;
     justify-content: center;
@@ -1306,70 +1274,52 @@ const BRAND_LOGOS = {{
     z-index: 40;
   }}
 
-  .modal-backdrop.open {{
-    display: flex;
-  }}
+  .modal-backdrop.open {{ display: flex; }}
 
   @media (min-width: 560px) {{
-    .modal-backdrop {{
-      align-items: center;
-    }}
+    .modal-backdrop {{ align-items: center; }}
   }}
 
   .modal-card {{
     width: 100%;
-    max-width: 580px;
-    max-height: 82dvh;
+    max-width: 600px;
+    max-height: 84dvh;
     overflow-y: auto;
-    padding: 18px;
+    padding: 20px;
+    animation: screenEnter 180ms var(--ease);
   }}
 
-  /* ---------------- Floating Score Pop ---------------- */
-  .score-pop {{
-    position: fixed;
-    top: 72px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--ink);
-    color: #FFFBF4;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 7px 14px;
-    border-radius: 999px;
-    box-shadow: var(--shadow-sm);
-    z-index: 60;
-    pointer-events: none;
-    opacity: 0;
-    animation: popUp 1.35s ease forwards;
+  .modal-footer {{
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
   }}
 
-  @keyframes popUp {{
-    0% {{ opacity: 0; transform: translate(-50%, 10px) scale(0.92); }}
-    15% {{ opacity: 1; transform: translate(-50%, 0) scale(1); }}
-    78% {{ opacity: 1; transform: translate(-50%, -8px) scale(1); }}
-    100% {{ opacity: 0; transform: translate(-50%, -22px) scale(0.95); }}
-  }}
+  .modal-footer-left {{ display: flex; gap: 8px; flex-wrap: wrap; }}
 
-  /* ---------------- Toast for Placeholder GWiST Link ---------------- */
+  /* ---------------- Toast ---------------- */
   .toast {{
     position: fixed;
-    bottom: 20px;
+    bottom: 24px;
     left: 50%;
-    transform: translateX(-50%) translateY(16px);
+    transform: translateX(-50%) translateY(12px);
     background: var(--ink);
-    color: #FFFBF4;
+    color: #FFFDF8;
     padding: 10px 16px;
-    border-radius: var(--radius-sm);
-    font-size: 0.84rem;
-    line-height: 1.35;
-    max-width: calc(100vw - 28px);
+    border-radius: var(--r-control);
+    font-size: 0.86rem;
+    line-height: 1.4;
+    max-width: calc(100vw - 32px);
     text-align: center;
-    box-shadow: var(--shadow-md);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    z-index: 70;
+    transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+    z-index: 60;
   }}
 
   .toast.show {{
@@ -1380,20 +1330,20 @@ const BRAND_LOGOS = {{
   /* ---------------- Footer ---------------- */
   .app-footer {{
     margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px dashed var(--line-rule);
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     color: var(--muted);
   }}
 
   .footer-link {{
     color: var(--brand-teal);
-    font-weight: 700;
+    font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 3px;
     background: none;
@@ -1402,6 +1352,14 @@ const BRAND_LOGOS = {{
     font-family: inherit;
     font-size: inherit;
     cursor: pointer;
+  }}
+
+  /* Reduced motion — both OS preference and in-game toggle */
+  body.reduced-motion *,
+  body.reduced-motion *::before,
+  body.reduced-motion *::after {{
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }}
 
   @media (prefers-reduced-motion: reduce) {{
@@ -1414,7 +1372,7 @@ const BRAND_LOGOS = {{
 </head>
 <body>
 
-<div class="app-shell">
+<div class="app-shell" id="appShell">
 
   <!-- TOP BAR -->
   <header class="topbar">
@@ -1425,226 +1383,247 @@ const BRAND_LOGOS = {{
     </button>
 
     <div class="topbar-actions">
-      <button type="button" class="icon-btn" id="btnLevels" aria-label="Open lab levels map">
-        Labs
+      <button type="button" class="chrome-btn" id="btnLevels" aria-label="Open labs list">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>Labs</span>
       </button>
-      <button type="button" class="icon-btn" id="btnSound" aria-label="Toggle sound effects" aria-pressed="false">
-        Sound
+      <button type="button" class="chrome-btn" id="btnSound" aria-label="Toggle sound effects" aria-pressed="false">
+        <svg class="ico" id="soundIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        <span id="soundLabel">Sound</span>
       </button>
     </div>
   </header>
 
-  <!-- SCREEN 1: START / COVER -->
+  <!-- SCREEN 1: COVER -->
   <main class="screen active" id="screenStart">
     <section class="sheet cover-sheet">
-      <div class="cover-ribbon">
-        <span class="cover-kicker" id="coverEdition">Field Edition · Python</span>
-        <span class="stamp stamp-teal" id="coverBestStamp" hidden>Best 0</span>
+      <div class="cover-top-row">
+        <span id="coverEdition">Python 3 field edition</span>
+        <span class="tag tag-teal" id="coverBestStamp" hidden>Best 0</span>
       </div>
 
-      <h1 class="cover-title">Debug the <span class="accent-mark">Lab</span></h1>
-      <p class="cover-sub" id="coverSubtitle">
-        Every snippet runs cleanly — it just gives the wrong answer. Spot the sneaky logic bug and tap that line.
-      </p>
-
-      <!-- Tiny visual teaser showing the tactile lab-notebook style -->
-      <div class="teaser-slip" aria-hidden="true">
-        <span class="stamp stamp-coral teaser-tag">Tap the bug</span>
-        <div class="teaser-line"><span class="ln">1</span><span><span class="tok-kw">def</span> <span class="tok-fn">sum_to_n</span>(n):</span></div>
-        <div class="teaser-line"><span class="ln">2</span><span>    total = <span class="tok-num">0</span></span></div>
-        <div class="teaser-line highlight"><span class="ln">3</span><span>    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(<span class="tok-num">1</span>, n):  <span class="tok-com"># stops early!</span></span></div>
-        <div class="teaser-line"><span class="ln">4</span><span>        total += i</span></div>
-      </div>
-
-      <div class="cover-facts">
-        <div class="fact-pill">
-          <span class="fact-num" id="statLevelCount">7</span>
-          <span class="fact-lbl">Labs</span>
+      <div class="cover-grid">
+        <div>
+          <h1 class="cover-title">Debug the Lab</h1>
+          <p class="cover-sub" id="coverSubtitle"></p>
         </div>
-        <div class="fact-pill">
-          <span class="fact-num" id="statPuzzleCount">42</span>
-          <span class="fact-lbl">Puzzles</span>
-        </div>
-        <div class="fact-pill">
-          <span class="fact-num">0</span>
-          <span class="fact-lbl">Syntax Errors</span>
+
+        <div class="sample-card" aria-hidden="true">
+          <div class="sample-head">
+            <span>Example snippet</span>
+            <span style="color:var(--bug-ink)">Tap line 3</span>
+          </div>
+          <div class="sample-line"><span class="ln">1</span><span><span class="tok-kw">def</span> <span class="tok-fn">sum_to_n</span>(n):</span></div>
+          <div class="sample-line"><span class="ln">2</span><span>    total = <span class="tok-num">0</span></span></div>
+          <div class="sample-line mark"><span class="ln">3</span><span>    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(<span class="tok-num">1</span>, n):</span></div>
+          <div class="sample-line"><span class="ln">4</span><span>        total += i</span></div>
         </div>
       </div>
 
-      <div class="cover-cta-row">
-        <button type="button" class="btn btn-primary" id="btnStart">Start Lab →</button>
-        <button type="button" class="btn btn-secondary" id="btnResume" hidden>Resume Progress</button>
+      <div class="cover-meta">
+        <span><strong id="statLevelCount">7</strong> labs</span>
+        <span><strong id="statPuzzleCount">42</strong> puzzles</span>
+        <span><strong>2 bugs</strong> per boss snippet</span>
+      </div>
+
+      <div class="cover-actions">
+        <button type="button" class="btn btn-primary" id="btnStart">
+          <span>Start lab</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btnResume" hidden>Resume</button>
       </div>
     </section>
 
-    <section class="sheet levels-preview">
+    <section class="sheet-quiet track-section">
       <div class="section-head">
-        <h2>Lab Track</h2>
-        <span>Jump to any level</span>
+        <h2>Lab track</h2>
+        <span>Choose any starting level</span>
       </div>
-      <div class="level-grid" id="coverLevelGrid"></div>
+      <div class="level-list" id="coverLevelGrid"></div>
     </section>
   </main>
 
   <!-- SCREEN 2: ACTIVE PUZZLE -->
   <main class="screen" id="screenGame">
     <div class="hud">
-      <div class="hud-row">
-        <div class="hud-stats">
-          <span class="stat-chip score-chip" id="hudScore">0 pts</span>
-          <span class="stat-chip" id="hudStreak">Streak 0</span>
-          <span class="stat-chip" id="hudTimer">0:00</span>
+      <div class="hud-bar">
+        <div class="hud-left">
+          <span class="hud-metric"><span class="val" id="hudScore">0</span><span class="lbl">pts</span></span>
+          <span class="hud-metric" id="hudStreakWrap"><span class="val" id="hudStreak">0</span><span class="lbl">streak</span></span>
         </div>
-        <span class="stamp stamp-teal" id="hudProgressText">1 / 42</span>
+        <div class="hud-right">
+          <span class="hud-metric"><span class="val" id="hudTimer">0:00</span><span class="lbl">elapsed</span></span>
+          <span class="hud-metric"><span class="val" id="hudProgressText">1/42</span></span>
+        </div>
       </div>
 
-      <div class="progress-track" id="levelProgressTrack" aria-label="Level progress"></div>
+      <div class="progress-track" id="levelProgressTrack" aria-label="Progress across all labs"></div>
 
-      <div class="pace-wrap">
+      <div class="pace-row">
         <span id="paceLabel">Speed bonus</span>
-        <div class="pace-bar" aria-hidden="true">
+        <div class="pace-track" aria-hidden="true">
           <div class="pace-fill" id="paceFill"></div>
         </div>
-        <span id="paceBonusVal">+40</span>
+        <span class="pace-val" id="paceBonusVal">+40</span>
       </div>
     </div>
 
     <article class="sheet">
       <header class="puzzle-head">
         <div>
-          <div class="puzzle-meta-line" id="puzzleLevelMeta">LAB 01 · BASICS · 1 OF 6</div>
-          <h2 class="puzzle-title" id="puzzleTitle">Puzzle Title</h2>
+          <div class="puzzle-context" id="puzzleLevelMeta">Lab 1, Basics — puzzle 1 of 6</div>
+          <h2 class="puzzle-title" id="puzzleTitle">Puzzle title</h2>
         </div>
         <div class="puzzle-badges">
-          <span class="stamp stamp-teal" id="puzzleConceptStamp">Off-by-one</span>
+          <span class="tag tag-teal" id="puzzleConceptStamp">Warm-up</span>
           <div class="boss-pips" id="bossPips" hidden>
-            <span id="bossPipsText">0/2 bugs</span>
-            <span class="boss-pip" id="pip1"></span>
-            <span class="boss-pip" id="pip2"></span>
+            <span id="bossPipsText">0/2 found</span>
+            <span class="boss-pip" id="pip1" aria-hidden="true"></span>
+            <span class="boss-pip" id="pip2" aria-hidden="true"></span>
           </div>
         </div>
       </header>
 
       <div class="io-slip">
         <div class="io-cell">
-          <span class="io-label"><span class="io-dot" style="background: var(--brand-cyan)"></span>Input</span>
+          <span class="io-label">
+            <svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px;color:var(--brand-cyan)" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg>
+            <span>Input</span>
+          </span>
           <div class="io-val" id="ioInput">-</div>
         </div>
         <div class="io-cell">
-          <span class="io-label"><span class="io-dot" style="background: var(--ok-sage)"></span>Expected</span>
-          <div class="io-val expected" id="ioExpected">-</div>
+          <span class="io-label exp">
+            <svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+            <span>Expected</span>
+          </span>
+          <div class="io-val exp" id="ioExpected">-</div>
         </div>
         <div class="io-cell">
-          <span class="io-label"><span class="io-dot" style="background: var(--bug-coral)"></span>Actual</span>
-          <div class="io-val actual" id="ioActual">-</div>
+          <span class="io-label act">
+            <svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            <span>Actual</span>
+          </span>
+          <div class="io-val act" id="ioActual">-</div>
         </div>
       </div>
 
       <div class="prompt-strip">
-        <span id="promptInstruction">Tap the <strong>1 line</strong> with the logic bug.</span>
-        <span class="kbd-hint">Keys: 1-9 · H hint</span>
+        <span id="promptInstruction">Tap the <strong>1 line</strong> with the logic bug</span>
+        <span class="keycaps" aria-hidden="true">
+          <kbd>↑↓</kbd><span>move</span>
+          <kbd>Enter</kbd><span>select</span>
+          <kbd>H</kbd><span>hint</span>
+        </span>
       </div>
 
-      <div class="code-well" id="codeWell" role="group" aria-label="Code snippet lines"></div>
+      <div class="code-well" id="codeWell" role="group" aria-label="Code lines"></div>
 
       <div class="puzzle-footer">
         <div class="note-box hint" id="hintBox" role="status">
-          <div class="note-title"><span>Hint</span></div>
+          <div class="note-head">
+            <span class="note-head-left">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
+              <span>Hint</span>
+            </span>
+          </div>
           <div id="hintText"></div>
         </div>
 
         <div class="note-box nudge" id="nudgeBox" role="status">
-          <div class="note-title"><span>Keep looking</span></div>
+          <div class="note-head">
+            <span class="note-head-left">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 4h.01"/><circle cx="12" cy="12" r="9"/></svg>
+              <span>Try another line</span>
+            </span>
+          </div>
           <div id="nudgeText"></div>
         </div>
 
         <div class="note-box partial" id="partialBox" role="status">
-          <div class="note-title"><span>Bug 1 of 2 found!</span></div>
+          <div class="note-head">
+            <span class="note-head-left">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+              <span>Bug 1 of 2 found</span>
+            </span>
+          </div>
           <div id="partialText"></div>
         </div>
 
         <div class="note-box solved" id="solvedBox" role="status">
-          <div class="note-title">
-            <span id="solvedHeadline">Bug squashed!</span>
-            <span id="solvedPointsBadge">+100 pts</span>
+          <div class="note-head">
+            <span class="note-head-left">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+              <span id="solvedHeadline">Bug found</span>
+            </span>
+            <span class="note-pts" id="solvedPointsBadge">+100 pts</span>
           </div>
-          <div style="margin-bottom:6px;">
-            <span class="stamp stamp-sage" id="solvedConceptStamp" style="transform:none;font-size:0.64rem;padding:2px 7px;"></span>
+          <div style="margin-bottom:8px;">
+            <span class="tag tag-ok" id="solvedConceptStamp"></span>
           </div>
           <div id="solvedText"></div>
           <div class="fix-preview" id="fixPreviewWrap">
-            <span class="fix-preview-lbl">Clean fix</span>
+            <span class="fix-lbl">Clean fix</span>
             <span id="fixPreviewCode"></span>
           </div>
         </div>
 
         <div class="controls-row">
           <button type="button" class="btn btn-hint" id="btnHint">
-            Hint <span style="opacity:.75;font-weight:600;font-size:.78rem" id="hintCostTag">(-1 streak)</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
+            <span>Hint</span>
+            <span style="color:var(--muted);font-weight:400;font-size:0.8rem" id="hintCostTag">(-1 streak)</span>
           </button>
-          <button type="button" class="btn btn-primary" id="btnNext" hidden>Next Puzzle →</button>
+          <button type="button" class="btn btn-primary" id="btnNext" hidden>
+            <span id="btnNextLabel">Next puzzle</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
         </div>
       </div>
     </article>
   </main>
 
-  <!-- SCREEN 3: LEVEL CLEARED MILESTONE -->
+  <!-- SCREEN 3: LEVEL COMPLETE -->
   <main class="screen" id="screenLevelClear">
     <section class="sheet milestone-sheet">
-      <span class="stamp stamp-sage" id="mcStamp">LAB 01 CLEARED</span>
-      <h2 class="milestone-title" id="mcTitle">Basics Complete!</h2>
-      <p class="milestone-sub" id="mcSub">Nice debugging. Ready to step up the difficulty?</p>
+      <div>
+        <span class="tag tag-ok" id="mcStamp">Lab 1 cleared</span>
+      </div>
+      <h2 class="milestone-title" id="mcTitle">Basics complete</h2>
+      <p class="milestone-sub" id="mcSub"></p>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="big" id="mcScore">0</span>
-          <span class="lbl">Total Score</span>
-        </div>
-        <div class="stat-card">
-          <span class="big" id="mcAccuracy">100%</span>
-          <span class="lbl">First-Tap</span>
-        </div>
-        <div class="stat-card">
-          <span class="big" id="mcStreak">0</span>
-          <span class="lbl">Best Streak</span>
-        </div>
-        <div class="stat-card">
-          <span class="big" id="mcTime">0:00</span>
-          <span class="lbl">Lab Time</span>
-        </div>
+      <div class="stats-row">
+        <div class="stat-item"><span class="big" id="mcScore">0</span><span class="lbl">Total score</span></div>
+        <div class="stat-item"><span class="big" id="mcAccuracy">100%</span><span class="lbl">First try</span></div>
+        <div class="stat-item"><span class="big" id="mcStreak">0</span><span class="lbl">Best streak</span></div>
+        <div class="stat-item"><span class="big" id="mcTime">0:00</span><span class="lbl">Lab time</span></div>
       </div>
 
       <div class="end-actions">
-        <button type="button" class="btn btn-primary" id="btnNextLevel">Next Lab →</button>
-        <button type="button" class="btn btn-secondary" id="btnFinishEarly">View Lab Report</button>
+        <button type="button" class="btn btn-primary" id="btnNextLevel">
+          <span id="btnNextLevelLabel">Next lab</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btnFinishEarly">View report</button>
       </div>
     </section>
   </main>
 
-  <!-- SCREEN 4: FINAL REPORT / END SCREEN -->
+  <!-- SCREEN 4: FINAL REPORT -->
   <main class="screen" id="screenEnd">
     <section class="sheet milestone-sheet">
-      <span class="stamp stamp-teal" id="endStamp">Lab Report</span>
-      <h2 class="milestone-title" id="endTitle">All Labs Cleared!</h2>
+      <div>
+        <span class="tag tag-teal" id="endStamp">Lab report</span>
+      </div>
+      <h2 class="milestone-title" id="endTitle">All 7 labs complete</h2>
       <p class="milestone-sub" id="endSub"></p>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="big" id="endScore">0</span>
-          <span class="lbl">Final Score</span>
-        </div>
-        <div class="stat-card">
-          <span class="big" id="endSolved">0/42</span>
-          <span class="lbl">Bugs Found</span>
-        </div>
-        <div class="stat-card">
-          <span class="big" id="endAccuracy">0%</span>
-          <span class="lbl">First-Tap</span>
-        </div>
-        <div class="stat-card">
-          <span class="big" id="endBestStreak">0</span>
-          <span class="lbl">Best Streak</span>
-        </div>
+      <div class="stats-row">
+        <div class="stat-item"><span class="big" id="endScore">0</span><span class="lbl">Score</span></div>
+        <div class="stat-item"><span class="big" id="endSolved">0/42</span><span class="lbl">Solved</span></div>
+        <div class="stat-item"><span class="big" id="endAccuracy">0%</span><span class="lbl">First try</span></div>
+        <div class="stat-item"><span class="big" id="endBestStreak">0</span><span class="lbl">Best streak</span></div>
       </div>
 
       <div class="report-levels" id="reportLevelsGrid"></div>
@@ -1658,22 +1637,28 @@ const BRAND_LOGOS = {{
 
   <!-- FOOTER -->
   <footer class="app-footer">
-    <span id="footerCredit">GWiST · Plaksha University</span>
-    <a class="footer-link" id="btnBackGwistFooter" href="#">Back to GWiST ↗</a>
+    <span id="footerCredit">GWiST, Plaksha University</span>
+    <a class="footer-link" id="btnBackGwistFooter" href="#">Back to GWiST</a>
   </footer>
 </div>
 
-<!-- LEVEL PICKER MODAL -->
+<!-- LABS MODAL (focus-trapped, restores focus on close) -->
 <div class="modal-backdrop" id="levelsModal" role="dialog" aria-modal="true" aria-labelledby="levelsModalTitle">
   <div class="sheet modal-card">
     <div class="section-head">
-      <h2 id="levelsModalTitle">Choose a Lab</h2>
-      <button type="button" class="icon-btn" id="btnCloseModal" aria-label="Close labs menu">Close</button>
+      <h2 id="levelsModalTitle">Labs</h2>
+      <button type="button" class="chrome-btn" id="btnCloseModal" aria-label="Close labs menu">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        <span>Close</span>
+      </button>
     </div>
-    <div class="level-grid" id="modalLevelGrid"></div>
-    <div style="margin-top:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-      <button type="button" class="btn btn-secondary" id="btnViewReportModal" style="min-height:40px;padding:8px 14px;font-size:0.84rem;">Lab Report</button>
-      <button type="button" class="btn btn-secondary" id="btnResetProgress" style="min-height:40px;padding:8px 14px;font-size:0.84rem;color:var(--bug-coral);">Reset Run</button>
+    <div class="level-list" id="modalLevelGrid"></div>
+    <div class="modal-footer">
+      <div class="modal-footer-left">
+        <button type="button" class="btn btn-secondary" id="btnViewReportModal" style="min-height:40px;padding:8px 12px;font-size:0.84rem;">Report</button>
+        <button type="button" class="btn btn-secondary" id="btnMotionToggle" aria-pressed="false" style="min-height:40px;padding:8px 12px;font-size:0.84rem;">Motion: On</button>
+      </div>
+      <button type="button" class="btn btn-danger" id="btnResetProgress" style="min-height:40px;padding:8px 12px;font-size:0.84rem;">Reset run</button>
     </div>
   </div>
 </div>
@@ -1684,25 +1669,63 @@ const BRAND_LOGOS = {{
 (() => {{
   "use strict";
 
-  const STORAGE_KEY = "gwist_debug_the_lab_v1";
+  const STORAGE_KEY = "gwist_debug_the_lab_v2";
+  const el = (id) => document.getElementById(id);
 
-  // Apply editable theme colors from GAME_DATA.theme
+  // Inline crisp check/x/half icons for code line status chips (color is never alone)
+  const ICO_CHECK = '<svg class="ico" viewBox="0 0 24 24" style="width:12px;height:12px" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+  const ICO_X = '<svg class="ico" viewBox="0 0 24 24" style="width:12px;height:12px" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  const ICO_HALF = '<svg class="ico" viewBox="0 0 24 24" style="width:12px;height:12px" aria-hidden="true"><path d="M12 4v16M4 12h8"/></svg>';
+
+  const state = {{
+    levelIdx: 0,
+    puzzleIdx: 0,
+    score: 0,
+    displayedScore: 0,
+    streak: 0,
+    bestStreak: 0,
+    bestSavedScore: 0,
+    solvedIds: {{}},
+    foundInCurrent: [],
+    hintUsedCurrent: false,
+    hadWrongCurrent: false,
+    puzzleStartMs: 0,
+    levelStartMs: 0,
+    levelFirstTry: 0,
+    levelPuzzleCount: 0,
+    lastDisplayedSec: -1,
+    timerHandle: null,
+    soundMuted: false,
+    reducedMotion: false,
+    audioCtx: null,
+    currentSolved: false,
+    nudgeCounter: 0,
+    modalOpener: null,
+    resetArmedTimer: null,
+    resetArmed: false,
+    lastToastMsg: "",
+    lastToastAt: 0,
+    screenStack: ["screenStart"],
+  }};
+
   function applyTheme() {{
     const map = {{
       paper: "--paper",
       paperCard: "--paper-card",
       codeBg: "--code-bg",
       ink: "--ink",
+      secondary: "--secondary",
       muted: "--muted",
-      lineRule: "--line-rule",
+      rule: "--rule",
+      ruleStrong: "--rule-strong",
       brandTeal: "--brand-teal",
       brandCyan: "--brand-cyan",
-      bugCoral: "--bug-coral",
-      bugCoralSoft: "--bug-coral-soft",
-      okSage: "--ok-sage",
-      okSageSoft: "--ok-sage-soft",
-      hintOchre: "--hint-ochre",
-      hintOchreSoft: "--hint-ochre-soft",
+      bugInk: "--bug-ink",
+      bugSoft: "--bug-soft",
+      okInk: "--ok-ink",
+      okSoft: "--ok-soft",
+      hintInk: "--hint-ink",
+      hintSoft: "--hint-soft",
     }};
     const root = document.documentElement.style;
     for (const [k, cssVar] of Object.entries(map)) {{
@@ -1710,14 +1733,13 @@ const BRAND_LOGOS = {{
     }}
   }}
 
-  // Populate club branding & logos
   function applyBranding() {{
     document.title = `${{GAME_DATA.meta.title}} — ${{GAME_DATA.club.name}} Plaksha`;
     el("hdrLogoGwist").src = BRAND_LOGOS.gwist;
     el("hdrLogoPlaksha").src = BRAND_LOGOS.plaksha;
     el("coverEdition").textContent = GAME_DATA.meta.edition;
     el("coverSubtitle").textContent = GAME_DATA.meta.subtitle;
-    el("footerCredit").textContent = `${{GAME_DATA.club.name}} (${{GAME_DATA.club.fullName}}) · ${{GAME_DATA.club.university}}`;
+    el("footerCredit").textContent = `${{GAME_DATA.club.name}} (${{GAME_DATA.club.fullName}}), ${{GAME_DATA.club.university}}`;
     el("statLevelCount").textContent = GAME_DATA.levels.length;
     el("statPuzzleCount").textContent = totalPuzzlesCount();
     el("hintCostTag").textContent = `(-${{GAME_DATA.scoring.hintStreakCost}} streak)`;
@@ -1741,33 +1763,6 @@ const BRAND_LOGOS = {{
     wireClubLink(el("btnBackGwistFooter"));
   }}
 
-  // Tiny DOM helper
-  const el = (id) => document.getElementById(id);
-
-  // State
-  const state = {{
-    levelIdx: 0,
-    puzzleIdx: 0,
-    score: 0,
-    streak: 0,
-    bestStreak: 0,
-    bestSavedScore: 0,
-    solvedIds: {{}},         // id -> {{ firstTry: bool }}
-    foundInCurrent: [],      // 1-based line numbers found in current puzzle
-    wrongInCurrent: [],      // 1-based line numbers tapped wrong in current puzzle
-    hintUsedCurrent: false,
-    hadWrongCurrent: false,
-    puzzleStartMs: 0,
-    levelStartMs: 0,
-    levelFirstTry: 0,
-    levelPuzzleCount: 0,
-    timerHandle: null,
-    soundMuted: false,
-    audioCtx: null,
-    currentSolved: false,
-    nudgeCounter: 0,
-  }};
-
   function totalPuzzlesCount() {{
     return GAME_DATA.levels.reduce((sum, lvl) => sum + lvl.puzzles.length, 0);
   }}
@@ -1781,10 +1776,9 @@ const BRAND_LOGOS = {{
   function currentLevel() {{ return GAME_DATA.levels[state.levelIdx]; }}
   function currentPuzzle() {{ return currentLevel().puzzles[state.puzzleIdx]; }}
 
-  // Persistence
   function saveProgress() {{
     try {{
-      const payload = {{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({{
         levelIdx: state.levelIdx,
         puzzleIdx: state.puzzleIdx,
         score: state.score,
@@ -1793,21 +1787,24 @@ const BRAND_LOGOS = {{
         bestSavedScore: Math.max(state.bestSavedScore, state.score),
         solvedIds: state.solvedIds,
         soundMuted: state.soundMuted,
-      }};
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        reducedMotion: state.reducedMotion,
+      }}));
     }} catch (_) {{}}
   }}
 
   function loadProgress() {{
     try {{
-      const raw = localStorage.getItem(STORAGE_KEY);
+      // Support seamless load from v1 if present
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("gwist_debug_the_lab_v1");
       if (!raw) return;
       const d = JSON.parse(raw);
       if (typeof d.bestSavedScore === "number") state.bestSavedScore = d.bestSavedScore;
       if (typeof d.soundMuted === "boolean") state.soundMuted = d.soundMuted;
+      if (typeof d.reducedMotion === "boolean") state.reducedMotion = d.reducedMotion;
       if (d.solvedIds && typeof d.solvedIds === "object") {{
         state.solvedIds = d.solvedIds;
         state.score = d.score || 0;
+        state.displayedScore = state.score;
         state.streak = d.streak || 0;
         state.bestStreak = d.bestStreak || 0;
         state.levelIdx = Math.min(d.levelIdx || 0, GAME_DATA.levels.length - 1);
@@ -1816,7 +1813,7 @@ const BRAND_LOGOS = {{
     }} catch (_) {{}}
   }}
 
-  // Synthesized gentle audio cues (zero external sound files)
+  // Synthesized audio feedback (zero external files)
   function playTone(kind) {{
     if (state.soundMuted) return;
     try {{
@@ -1862,7 +1859,6 @@ const BRAND_LOGOS = {{
     }} catch (_) {{}}
   }}
 
-  // Escape HTML safely
   function escHtml(s) {{
     return String(s)
       .replace(/&/g, "&amp;")
@@ -1871,7 +1867,6 @@ const BRAND_LOGOS = {{
       .replace(/"/g, "&quot;");
   }}
 
-  // Clean, single-pass zero-dependency Python tokenizer
   const PY_KEYWORDS = new Set([
     "def", "return", "for", "in", "while", "if", "elif", "else",
     "and", "or", "not", "True", "False", "None", "break", "continue"
@@ -1889,22 +1884,14 @@ const BRAND_LOGOS = {{
     while ((m = re.exec(line)) !== null) {{
       if (m.index > last) out += escHtml(line.slice(last, m.index));
       const [tok, com, str, num, id] = m;
-      if (com) {{
-        out += `<span class="tok-com">${{escHtml(tok)}}</span>`;
-      }} else if (str) {{
-        out += `<span class="tok-str">${{escHtml(tok)}}</span>`;
-      }} else if (num) {{
-        out += `<span class="tok-num">${{escHtml(tok)}}</span>`;
-      }} else if (id) {{
-        if (PY_KEYWORDS.has(id)) {{
-          out += `<span class="tok-kw">${{escHtml(tok)}}</span>`;
-        }} else if (PY_BUILTINS.has(id)) {{
-          out += `<span class="tok-bi">${{escHtml(tok)}}</span>`;
-        }} else if (line.slice(0, m.index).trimEnd().endsWith("def")) {{
-          out += `<span class="tok-fn">${{escHtml(tok)}}</span>`;
-        }} else {{
-          out += escHtml(tok);
-        }}
+      if (com) out += `<span class="tok-com">${{escHtml(tok)}}</span>`;
+      else if (str) out += `<span class="tok-str">${{escHtml(tok)}}</span>`;
+      else if (num) out += `<span class="tok-num">${{escHtml(tok)}}</span>`;
+      else if (id) {{
+        if (PY_KEYWORDS.has(id)) out += `<span class="tok-kw">${{escHtml(tok)}}</span>`;
+        else if (PY_BUILTINS.has(id)) out += `<span class="tok-bi">${{escHtml(tok)}}</span>`;
+        else if (line.slice(0, m.index).trimEnd().endsWith("def")) out += `<span class="tok-fn">${{escHtml(tok)}}</span>`;
+        else out += escHtml(tok);
       }}
       last = re.lastIndex;
     }}
@@ -1919,37 +1906,61 @@ const BRAND_LOGOS = {{
     return `${{m}}:${{r < 10 ? "0" : ""}}${{r}}`;
   }}
 
+  // Toast with 500ms dedupe
   function showToast(msg) {{
+    const now = Date.now();
+    if (msg === state.lastToastMsg && now - state.lastToastAt < 500) return;
+    state.lastToastMsg = msg;
+    state.lastToastAt = now;
     const t = el("toast");
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove("show"), 3200);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2600);
   }}
 
-  function popScore(text) {{
-    const d = document.createElement("div");
-    d.className = "score-pop";
-    d.textContent = text;
-    document.body.appendChild(d);
-    setTimeout(() => d.remove(), 1450);
+  function pick(arr, idxHint) {{ return arr[idxHint % arr.length]; }}
+
+  // Smooth score count-up (skips when reduced motion is enabled)
+  function animateScoreTo(target) {{
+    if (state.reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches || target === state.displayedScore) {{
+      state.displayedScore = target;
+      el("hudScore").textContent = String(target);
+      return;
+    }}
+    const startVal = state.displayedScore;
+    const startAt = performance.now();
+    const dur = 420;
+    function tick(now) {{
+      const t = Math.min(1, (now - startAt) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      state.displayedScore = Math.round(startVal + (target - startVal) * eased);
+      el("hudScore").textContent = String(state.displayedScore);
+      if (t < 1 && state.displayedScore !== state.score) {{
+        requestAnimationFrame(tick);
+      }} else {{
+        state.displayedScore = state.score;
+        el("hudScore").textContent = String(state.score);
+      }}
+    }}
+    requestAnimationFrame(tick);
   }}
 
-  function pick(arr, idxHint) {{
-    return arr[idxHint % arr.length];
-  }}
-
-  // Screen routing
-  function showScreen(id) {{
+  // Screen stack with deterministic focus on open
+  function showScreen(id, focusTargetId) {{
     for (const s of document.querySelectorAll(".screen")) {{
       s.classList.toggle("active", s.id === id);
     }}
+    state.screenStack = [id];
     window.scrollTo({{ top: 0, behavior: "instant" }});
     if (id !== "screenGame") stopTimer();
+    if (focusTargetId) {{
+      const f = el(focusTargetId);
+      if (f) f.focus({{ preventScroll: true }});
+    }}
   }}
 
-  // Render level grids (start screen + modal)
-  function renderLevelGrid(containerId, onPick) {{
+  function renderLevelRows(containerId, onPick) {{
     const wrap = el(containerId);
     wrap.innerHTML = "";
     GAME_DATA.levels.forEach((lvl, idx) => {{
@@ -1957,14 +1968,15 @@ const BRAND_LOGOS = {{
       const allDone = cleared === lvl.puzzles.length;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `level-tile${{lvl.id === "boss" ? " boss" : ""}}${{allDone ? " done" : ""}}`;
+      btn.className = `level-row${{lvl.id === "boss" ? " boss" : ""}}${{allDone ? " done" : ""}}`;
+      btn.dataset.levelIdx = String(idx);
       btn.innerHTML = `
-        <div class="lt-top">
-          <span>${{escHtml(lvl.code)}}</span>
-          <span>${{cleared}}/${{lvl.puzzles.length}}</span>
-        </div>
-        <div class="lt-name">${{escHtml(lvl.name)}}</div>
-        <div class="lt-meta">${{escHtml(lvl.subtitle)}}</div>
+        <span class="lr-code">${{escHtml(lvl.code)}}</span>
+        <span class="lr-main">
+          <span class="lr-name">${{escHtml(lvl.name)}}</span>
+          <span class="lr-sub">${{escHtml(lvl.subtitle)}}</span>
+        </span>
+        <span class="lr-count">${{allDone ? ICO_CHECK : ""}}<span>${{cleared}}/${{lvl.puzzles.length}}</span></span>
       `;
       btn.onclick = () => onPick(idx);
       wrap.appendChild(btn);
@@ -1984,12 +1996,10 @@ const BRAND_LOGOS = {{
     }} else {{
       bestStamp.hidden = true;
     }}
-    renderLevelGrid("coverLevelGrid", (idx) => {{
-      startLevel(idx, true);
-    }});
+    renderLevelRows("coverLevelGrid", (idx) => startLevel(idx, true));
   }}
 
-  // Timer & friendly speed bonus
+  // Timer: DOM text updates only when whole second changes; bar uses scaleX
   function stopTimer() {{
     if (state.timerHandle) {{
       clearInterval(state.timerHandle);
@@ -2006,19 +2016,25 @@ const BRAND_LOGOS = {{
 
   function updateTimerUI() {{
     const elapsed = (Date.now() - state.puzzleStartMs) / 1000;
+    const secInt = Math.floor(elapsed);
     const target = currentLevel().timeBonusSeconds || 45;
-    const pct = Math.max(0, Math.min(100, (1 - elapsed / target) * 100));
+    const ratio = Math.max(0, Math.min(1, 1 - elapsed / target));
     const bonus = currentSpeedBonus();
-    el("hudTimer").textContent = formatTime(elapsed);
+
+    if (secInt !== state.lastDisplayedSec) {{
+      state.lastDisplayedSec = secInt;
+      el("hudTimer").textContent = formatTime(secInt);
+      el("paceBonusVal").textContent = bonus > 0 ? `+${{bonus}}` : "+0";
+      el("paceLabel").textContent = bonus > 0 ? "Speed bonus" : "Take your time";
+    }}
     const fill = el("paceFill");
-    fill.style.width = `${{pct}}%`;
-    fill.style.backgroundColor = pct > 40 ? "var(--brand-cyan)" : pct > 12 ? "var(--hint-ochre)" : "var(--line-rule)";
-    el("paceBonusVal").textContent = bonus > 0 ? `+${{bonus}}` : "+0";
-    el("paceLabel").textContent = bonus > 0 ? "Speed bonus" : "Take your time";
+    fill.style.transform = `scaleX(${{ratio.toFixed(4)}})`;
+    fill.style.backgroundColor = ratio > 0.4 ? "var(--brand-cyan)" : ratio > 0.12 ? "var(--hint-ink)" : "var(--rule-strong)";
   }}
 
   function startTimer() {{
     stopTimer();
+    state.lastDisplayedSec = -1;
     state.puzzleStartMs = Date.now();
     updateTimerUI();
     state.timerHandle = setInterval(() => {{
@@ -2026,29 +2042,28 @@ const BRAND_LOGOS = {{
     }}, 250);
   }}
 
-  // Render progress segments across all 7 labs
   function renderProgressBar() {{
     const track = el("levelProgressTrack");
     track.innerHTML = "";
     GAME_DATA.levels.forEach((lvl, idx) => {{
       const cleared = lvl.puzzles.filter((p) => state.solvedIds[p.id]).length;
-      const pct = Math.round((cleared / lvl.puzzles.length) * 100);
+      const ratio = cleared / lvl.puzzles.length;
       const seg = document.createElement("button");
       seg.type = "button";
-      seg.className = `level-seg${{idx === state.levelIdx ? " current" : ""}}${{lvl.id === "boss" ? " boss" : ""}}`;
+      const allDone = cleared === lvl.puzzles.length;
+      seg.className = `level-seg${{idx === state.levelIdx ? " current" : ""}}${{lvl.id === "boss" ? " boss" : ""}}${{allDone ? " done" : ""}}`;
       seg.setAttribute("aria-label", `${{lvl.name}}: ${{cleared}} of ${{lvl.puzzles.length}} solved`);
-      seg.innerHTML = `<div class="level-seg-fill" style="width:${{pct}}%"></div>`;
+      seg.innerHTML = `<div class="level-seg-fill" style="transform:scaleX(${{ratio.toFixed(3)}})"></div>`;
       seg.onclick = () => openLevelsModal();
       track.appendChild(seg);
     }});
   }}
 
   function updateHUD() {{
-    el("hudScore").textContent = `${{state.score}} pts`;
-    const streakEl = el("hudStreak");
-    streakEl.textContent = state.streak >= 3 ? `Streak ${{state.streak}} ★` : `Streak ${{state.streak}}`;
-    streakEl.classList.toggle("streak-hot", state.streak >= 2);
-    el("hudProgressText").textContent = `${{globalPuzzleNumber(state.levelIdx, state.puzzleIdx)}} / ${{totalPuzzlesCount()}}`;
+    el("hudScore").textContent = String(state.displayedScore);
+    el("hudStreak").textContent = String(state.streak);
+    el("hudStreakWrap").classList.toggle("hot", state.streak >= 2);
+    el("hudProgressText").textContent = `${{globalPuzzleNumber(state.levelIdx, state.puzzleIdx)}}/${{totalPuzzlesCount()}}`;
     renderProgressBar();
   }}
 
@@ -2064,29 +2079,31 @@ const BRAND_LOGOS = {{
     const isBoss = p.bugLines.length === 2;
 
     state.foundInCurrent = [];
-    state.wrongInCurrent = [];
     state.hintUsedCurrent = false;
     state.hadWrongCurrent = false;
     state.currentSolved = false;
+    state.displayedScore = state.score;
 
     updateHUD();
 
     const metaEl = el("puzzleLevelMeta");
-    metaEl.textContent = `${{lvl.code}} · ${{lvl.name.toUpperCase()}} · ${{state.puzzleIdx + 1}} OF ${{lvl.puzzles.length}}`;
-    metaEl.classList.toggle("boss-text", isBoss);
+    metaEl.textContent = `${{lvl.code}}, ${{lvl.name}} — puzzle ${{state.puzzleIdx + 1}} of ${{lvl.puzzles.length}}`;
+    metaEl.classList.toggle("boss", isBoss);
 
     el("puzzleTitle").textContent = p.title;
-    // Keep the bug concept hidden until solved so the badge never spoils the answer!
+    // Keep bug concept hidden until solved so the badge never gives away the answer.
     const conceptStamp = el("puzzleConceptStamp");
-    conceptStamp.textContent = isBoss ? "2 Bugs" : lvl.badge;
-    conceptStamp.className = `stamp ${{isBoss ? "stamp-coral" : "stamp-teal"}}`;
+    conceptStamp.textContent = isBoss ? "2 bugs" : lvl.badge;
+    conceptStamp.className = `tag ${{isBoss ? "tag-bug" : "tag-teal"}}`;
 
     const bossPips = el("bossPips");
     bossPips.hidden = !isBoss;
     if (isBoss) {{
-      el("bossPipsText").textContent = "0/2 bugs";
+      el("bossPipsText").textContent = "0/2 found";
       el("pip1").classList.remove("found");
       el("pip2").classList.remove("found");
+      el("pip1").innerHTML = "";
+      el("pip2").innerHTML = "";
     }}
 
     el("ioInput").textContent = p.input;
@@ -2094,8 +2111,8 @@ const BRAND_LOGOS = {{
     el("ioActual").textContent = p.actual;
 
     el("promptInstruction").innerHTML = isBoss
-      ? "Boss Lab: tap the <strong>2 interacting lines</strong> that cause the bug."
-      : "Tap the <strong>1 line</strong> with the logic bug.";
+      ? "Boss lab: tap the <strong>2 interacting lines</strong> that break the output"
+      : "Tap the <strong>1 line</strong> with the logic bug";
 
     const codeWell = el("codeWell");
     codeWell.innerHTML = "";
@@ -2109,7 +2126,7 @@ const BRAND_LOGOS = {{
       btn.innerHTML = `
         <span class="ln">${{lineNo}}</span>
         <span class="src">${{highlightPython(line)}}</span>
-        <span class="status-tag"></span>
+        <span class="state-chip"></span>
       `;
       btn.onclick = () => onTapLine(lineNo, btn);
       codeWell.appendChild(btn);
@@ -2121,6 +2138,10 @@ const BRAND_LOGOS = {{
     el("btnNext").hidden = true;
 
     showScreen("screenGame");
+    const firstLine = codeWell.querySelector(".code-line");
+    if (firstLine && document.body.classList.contains("input-keyboard")) {{
+      firstLine.focus({{ preventScroll: true }});
+    }}
     startTimer();
   }}
 
@@ -2137,42 +2158,43 @@ const BRAND_LOGOS = {{
       el("nudgeBox").classList.remove("show");
 
       if (state.foundInCurrent.length < needed) {{
-        // Boss: first of two bugs found!
         playTone("partial");
         btnEl.classList.remove("wrong");
         btnEl.classList.add("found-partial");
-        btnEl.querySelector(".status-tag").textContent = "Bug 1/2";
+        btnEl.querySelector(".state-chip").innerHTML = `${{ICO_HALF}}<span>1/2</span>`;
         btnEl.disabled = true;
 
         el("pip1").classList.add("found");
-        el("bossPipsText").textContent = "1/2 bugs";
+        el("pip1").innerHTML = '<svg class="ico" viewBox="0 0 24 24" style="width:9px;height:9px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>';
+        el("bossPipsText").textContent = "1/2 found";
         el("partialText").textContent = pick(GAME_DATA.messages.firstOfTwo, state.puzzleIdx);
         el("partialBox").classList.add("show");
         return;
       }}
 
-      // Puzzle solved!
+      // Solved
       state.currentSolved = true;
       stopTimer();
       playTone("correct");
 
-      // Upgrade any partial highlight to full sage
       for (const b of document.querySelectorAll(".code-line")) {{
         b.disabled = true;
         const ln = Number(b.dataset.line);
         if (p.bugLines.includes(ln)) {{
           b.classList.remove("found-partial", "wrong");
           b.classList.add("found");
-          b.querySelector(".status-tag").textContent = needed === 2 ? `Bug ${{p.bugLines.indexOf(ln) + 1}}` : "Bug";
+          const label = needed === 2 ? `Bug ${{p.bugLines.indexOf(ln) + 1}}` : "Bug";
+          b.querySelector(".state-chip").innerHTML = `${{ICO_CHECK}}<span>${{label}}</span>`;
         }}
       }}
       if (needed === 2) {{
-        el("pip1").classList.add("found");
-        el("pip2").classList.add("found");
-        el("bossPipsText").textContent = "2/2 bugs";
+        ["pip1", "pip2"].forEach((id) => {{
+          el(id).classList.add("found");
+          el(id).innerHTML = '<svg class="ico" viewBox="0 0 24 24" style="width:9px;height:9px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>';
+        }});
+        el("bossPipsText").textContent = "2/2 found";
       }}
 
-      // Calculate score
       const alreadySolved = Boolean(state.solvedIds[p.id]);
       const firstTry = !state.hadWrongCurrent && !state.hintUsedCurrent;
       let earned = 0;
@@ -2192,25 +2214,21 @@ const BRAND_LOGOS = {{
         state.bestSavedScore = Math.max(state.bestSavedScore, state.score);
         state.solvedIds[p.id] = {{ firstTry }};
         if (firstTry) state.levelFirstTry += 1;
-        popScore(`+${{earned}} pts${{state.streak >= 2 ? ` · Streak ${{state.streak}}` : ""}}`);
-      }} else {{
-        popScore("Practice cleared!");
       }}
 
       saveProgress();
       updateHUD();
+      animateScoreTo(state.score);
 
       el("partialBox").classList.remove("show");
       el("hintBox").classList.remove("show");
       el("solvedHeadline").textContent = pick(GAME_DATA.messages.correct, globalPuzzleNumber(state.levelIdx, state.puzzleIdx));
-      el("solvedPointsBadge").textContent = alreadySolved ? "Replayed" : `+${{earned}} pts`;
-      const solvedTag = el("solvedConceptStamp");
-      solvedTag.textContent = `Bug type: ${{p.concept}}`;
-      solvedTag.hidden = !p.concept;
-      // Reveal the concept in the top header stamp now that the puzzle is solved
+      el("solvedPointsBadge").textContent = alreadySolved ? "Practice" : `+${{earned}} pts`;
+      el("solvedConceptStamp").textContent = `Bug type: ${{p.concept}}`;
       const hdrStamp = el("puzzleConceptStamp");
       hdrStamp.textContent = p.concept;
-      hdrStamp.className = "stamp stamp-sage";
+      hdrStamp.className = "tag tag-ok";
+
       el("solvedText").textContent = p.explanation;
       el("fixPreviewCode").textContent = p.fix || "";
       el("fixPreviewWrap").hidden = !p.fix;
@@ -2219,22 +2237,21 @@ const BRAND_LOGOS = {{
       el("btnHint").hidden = true;
       const isLastInLevel = state.puzzleIdx === currentLevel().puzzles.length - 1;
       const isLastLevel = state.levelIdx === GAME_DATA.levels.length - 1;
-      el("btnNext").textContent = isLastInLevel
-        ? (isLastLevel ? "View Lab Report →" : "Finish Lab →")
-        : "Next Puzzle →";
+      el("btnNextLabel").textContent = isLastInLevel
+        ? (isLastLevel ? "View report" : "Finish lab")
+        : "Next puzzle";
       el("btnNext").hidden = false;
       el("btnNext").focus({{ preventScroll: true }});
     }} else {{
-      // Wrong tap — encouraging, never punishing!
       playTone("wrong");
       state.hadWrongCurrent = true;
       state.streak = 0;
       updateHUD();
 
       btnEl.classList.remove("wrong");
-      void btnEl.offsetWidth; // restart shake
+      void btnEl.offsetWidth;
       btnEl.classList.add("wrong");
-      btnEl.querySelector(".status-tag").textContent = "Not here";
+      btnEl.querySelector(".state-chip").innerHTML = `${{ICO_X}}<span>Try again</span>`;
 
       const specificNudge = p.nearMiss && p.nearMiss[String(lineNo)];
       el("nudgeText").textContent = specificNudge || pick(GAME_DATA.messages.wrong, state.nudgeCounter++);
@@ -2271,7 +2288,6 @@ const BRAND_LOGOS = {{
       renderPuzzle();
       return;
     }}
-    // Level complete!
     playTone("level");
     const isLastLevel = state.levelIdx === GAME_DATA.levels.length - 1;
     if (isLastLevel) {{
@@ -2279,21 +2295,21 @@ const BRAND_LOGOS = {{
       return;
     }}
     const labSec = (Date.now() - state.levelStartMs) / 1000;
-    el("mcStamp").textContent = `${{lvl.code}} CLEARED`;
-    el("mcTitle").textContent = `${{lvl.name}} Complete!`;
     const nextLvl = GAME_DATA.levels[state.levelIdx + 1];
+    el("mcStamp").textContent = `${{lvl.code}} cleared`;
+    el("mcTitle").textContent = `${{lvl.name}} complete`;
     el("mcSub").textContent = nextLvl.id === "boss"
-      ? "Next up: Boss Lab — each snippet hides TWO interacting bugs!"
-      : `Up next: ${{nextLvl.name}} — ${{nextLvl.subtitle.toLowerCase()}}.`;
-    el("mcScore").textContent = state.score;
+      ? "Next is Boss lab. Each snippet hides two interacting bugs."
+      : `Next is ${{nextLvl.name}}: ${{nextLvl.subtitle.toLowerCase()}}.`;
+    el("mcScore").textContent = String(state.score);
     const acc = state.levelPuzzleCount > 0
       ? Math.round((state.levelFirstTry / state.levelPuzzleCount) * 100)
       : 100;
     el("mcAccuracy").textContent = `${{acc}}%`;
-    el("mcStreak").textContent = state.bestStreak;
+    el("mcStreak").textContent = String(state.bestStreak);
     el("mcTime").textContent = formatTime(labSec);
-    el("btnNextLevel").textContent = `Start ${{nextLvl.name}} →`;
-    showScreen("screenLevelClear");
+    el("btnNextLevelLabel").textContent = `Start ${{nextLvl.name}}`;
+    showScreen("screenLevelClear", "btnNextLevel");
   }}
 
   function showEndReport() {{
@@ -2303,57 +2319,100 @@ const BRAND_LOGOS = {{
     const firstTryCount = solvedArr.filter((v) => v.firstTry).length;
     const acc = solvedCount > 0 ? Math.round((firstTryCount / solvedCount) * 100) : 0;
 
-    el("endStamp").textContent = solvedCount === total ? "All Clear ★" : "Lab Report";
+    el("endStamp").textContent = solvedCount === total ? "All labs cleared" : "Lab report";
     el("endTitle").textContent = solvedCount === total
       ? GAME_DATA.messages.allClearHeadline
       : GAME_DATA.messages.partialClearHeadline;
     el("endSub").textContent = GAME_DATA.messages.encouragement;
-    el("endScore").textContent = state.score;
+    el("endScore").textContent = String(state.score);
     el("endSolved").textContent = `${{solvedCount}}/${{total}}`;
     el("endAccuracy").textContent = `${{acc}}%`;
-    el("endBestStreak").textContent = state.bestStreak;
+    el("endBestStreak").textContent = String(state.bestStreak);
 
     const grid = el("reportLevelsGrid");
     grid.innerHTML = "";
     GAME_DATA.levels.forEach((lvl) => {{
       const c = lvl.puzzles.filter((p) => state.solvedIds[p.id]).length;
+      const done = c === lvl.puzzles.length;
       const d = document.createElement("div");
-      d.className = `report-pill${{c === lvl.puzzles.length ? " cleared" : ""}}`;
-      d.innerHTML = `<strong>${{escHtml(lvl.name)}}</strong><span>${{c}}/${{lvl.puzzles.length}} solved</span>`;
+      d.className = `report-item${{done ? " cleared" : ""}}`;
+      d.innerHTML = `<span>${{escHtml(lvl.name)}}</span><strong>${{c}}/${{lvl.puzzles.length}}</strong>`;
       grid.appendChild(d);
     }});
 
-    showScreen("screenEnd");
+    showScreen("screenEnd", "btnPlayAgain");
+  }}
+
+  function disarmReset() {{
+    state.resetArmed = false;
+    clearTimeout(state.resetArmedTimer);
+    const btn = el("btnResetProgress");
+    btn.classList.remove("armed");
+    btn.textContent = "Reset run";
   }}
 
   function resetRun(goToStart = false) {{
+    disarmReset();
     state.levelIdx = 0;
     state.puzzleIdx = 0;
     state.score = 0;
+    state.displayedScore = 0;
     state.streak = 0;
     state.bestStreak = 0;
     state.solvedIds = {{}};
     saveProgress();
     if (goToStart) {{
       refreshStartScreen();
-      showScreen("screenStart");
+      showScreen("screenStart", "btnStart");
     }} else {{
       startLevel(0, true);
     }}
   }}
 
+  // Focus-trapped modal with inert background & focus restore
   function openLevelsModal() {{
-    renderLevelGrid("modalLevelGrid", (idx) => {{
-      el("levelsModal").classList.remove("open");
+    state.modalOpener = document.activeElement;
+    disarmReset();
+    renderLevelRows("modalLevelGrid", (idx) => {{
+      closeLevelsModal(false);
       startLevel(idx, true);
     }});
     el("levelsModal").classList.add("open");
+    el("appShell").inert = true;
+    const activeRow = el("modalLevelGrid").querySelector(`.level-row[data-level-idx="${{state.levelIdx}}"]`)
+      || el("modalLevelGrid").querySelector(".level-row");
+    if (activeRow) activeRow.focus();
   }}
 
-  // Wire controls
+  function closeLevelsModal(restoreFocus = true) {{
+    el("levelsModal").classList.remove("open");
+    el("appShell").inert = false;
+    disarmReset();
+    if (restoreFocus && state.modalOpener && typeof state.modalOpener.focus === "function") {{
+      state.modalOpener.focus();
+    }}
+  }}
+
+  function syncSoundBtn() {{
+    const btn = el("btnSound");
+    btn.setAttribute("aria-pressed", String(state.soundMuted));
+    el("soundLabel").textContent = state.soundMuted ? "Muted" : "Sound";
+    el("soundIcon").innerHTML = state.soundMuted
+      ? '<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16 9l5 6m0-6-5 6"/>'
+      : '<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>';
+  }}
+
+  function syncMotionBtn() {{
+    document.body.classList.toggle("reduced-motion", state.reducedMotion);
+    const btn = el("btnMotionToggle");
+    btn.setAttribute("aria-pressed", String(state.reducedMotion));
+    btn.textContent = state.reducedMotion ? "Motion: Reduced" : "Motion: On";
+  }}
+
+  // Wire UI controls
   el("btnHome").onclick = () => {{
     refreshStartScreen();
-    showScreen("screenStart");
+    showScreen("screenStart", "btnStart");
   }};
   el("btnStart").onclick = () => startLevel(0, true);
   el("btnResume").onclick = () => {{
@@ -2368,47 +2427,92 @@ const BRAND_LOGOS = {{
   el("btnFinishEarly").onclick = showEndReport;
   el("btnPlayAgain").onclick = () => resetRun(false);
   el("btnLevels").onclick = openLevelsModal;
-  el("btnCloseModal").onclick = () => el("levelsModal").classList.remove("open");
+  el("btnCloseModal").onclick = () => closeLevelsModal(true);
   el("levelsModal").onclick = (e) => {{
-    if (e.target === el("levelsModal")) el("levelsModal").classList.remove("open");
+    if (e.target === el("levelsModal")) closeLevelsModal(true);
   }};
   el("btnViewReportModal").onclick = () => {{
-    el("levelsModal").classList.remove("open");
+    closeLevelsModal(false);
     showEndReport();
   }};
-  el("btnResetProgress").onclick = () => {{
-    el("levelsModal").classList.remove("open");
-    resetRun(true);
-    showToast("Fresh lab sheet ready!");
+  el("btnMotionToggle").onclick = () => {{
+    state.reducedMotion = !state.reducedMotion;
+    syncMotionBtn();
+    saveProgress();
   }};
-
-  // Sound toggle
-  function syncSoundBtn() {{
-    const btn = el("btnSound");
-    btn.setAttribute("aria-pressed", String(state.soundMuted));
-    btn.textContent = state.soundMuted ? "Muted" : "Sound";
-  }}
+  // 2-step confirmation for destructive reset
+  el("btnResetProgress").onclick = () => {{
+    if (!state.resetArmed) {{
+      state.resetArmed = true;
+      const btn = el("btnResetProgress");
+      btn.classList.add("armed");
+      btn.textContent = "Confirm reset";
+      clearTimeout(state.resetArmedTimer);
+      state.resetArmedTimer = setTimeout(disarmReset, 3000);
+      return;
+    }}
+    closeLevelsModal(false);
+    resetRun(true);
+    showToast("Progress cleared");
+  }};
   el("btnSound").onclick = () => {{
     state.soundMuted = !state.soundMuted;
     syncSoundBtn();
     saveProgress();
   }};
 
-  // Keyboard shortcuts (bonus alongside mobile-first tap UX)
+  // Device-aware input hints + full keyboard navigation
+  document.addEventListener("pointerdown", () => {{
+    document.body.classList.remove("input-keyboard");
+  }}, {{ passive: true }});
+
   document.addEventListener("keydown", (e) => {{
+    document.body.classList.add("input-keyboard");
+
+    // Modal focus trap + Esc close
     if (el("levelsModal").classList.contains("open")) {{
-      if (e.key === "Escape") el("levelsModal").classList.remove("open");
+      if (e.key === "Escape") {{
+        e.preventDefault();
+        closeLevelsModal(true);
+        return;
+      }}
+      if (e.key === "Tab") {{
+        const focusable = Array.from(el("levelsModal").querySelectorAll("button, a[href]"))
+          .filter((n) => !n.disabled && n.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {{
+          e.preventDefault();
+          last.focus();
+        }} else if (!e.shiftKey && document.activeElement === last) {{
+          e.preventDefault();
+          first.focus();
+        }}
+      }}
       return;
     }}
+
     if (!el("screenGame").classList.contains("active")) return;
+
     if (e.key === "h" || e.key === "H") {{
       onUseHint();
+    }} else if (e.key === "Escape") {{
+      openLevelsModal();
+    }} else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !state.currentSolved) {{
+      const lines = Array.from(document.querySelectorAll(".code-line:not(:disabled)"));
+      if (!lines.length) return;
+      e.preventDefault();
+      const idx = lines.indexOf(document.activeElement);
+      const next = e.key === "ArrowDown"
+        ? (idx < 0 ? 0 : (idx + 1) % lines.length)
+        : (idx <= 0 ? lines.length - 1 : idx - 1);
+      lines[next].focus();
     }} else if ((e.key === "Enter" || e.key === " ") && state.currentSolved) {{
       e.preventDefault();
       onNext();
     }} else if (/^[1-9]$/.test(e.key) && !state.currentSolved) {{
-      const idx = Number(e.key);
-      const target = document.querySelector(`.code-line[data-line="${{idx}}"]`);
+      const target = document.querySelector(`.code-line[data-line="${{e.key}}"]`);
       if (target && !target.disabled) target.click();
     }}
   }});
@@ -2418,6 +2522,7 @@ const BRAND_LOGOS = {{
   applyBranding();
   loadProgress();
   syncSoundBtn();
+  syncMotionBtn();
   refreshStartScreen();
 }})();
 </script>
