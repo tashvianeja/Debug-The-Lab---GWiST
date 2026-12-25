@@ -1595,9 +1595,22 @@ const BRAND_LOGOS = {
 
   /* 7-lab progress strip with shape/check distinction */
   .progress-track {
+    flex: 1;
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 4px;
+  }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .progress-caption {
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 500;
   }
 
   .level-seg {
@@ -1692,7 +1705,7 @@ const BRAND_LOGOS = {
     flex-shrink: 0;
   }
 
-  .boss-pips {
+  .bug-progress {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -1702,7 +1715,7 @@ const BRAND_LOGOS = {
     font-variant-numeric: tabular-nums;
   }
 
-  .boss-pip {
+  .bug-pip {
     width: 12px;
     height: 12px;
     border-radius: 3px;
@@ -1714,7 +1727,7 @@ const BRAND_LOGOS = {
     transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease);
   }
 
-  .boss-pip.found {
+  .bug-pip.found {
     background: var(--ok-ink);
     border-color: var(--ok-ink);
     color: #FFFDF8;
@@ -1812,7 +1825,7 @@ const BRAND_LOGOS = {
     box-shadow: 0 1px 0 var(--rule-strong);
   }
 
-  /* Interactive Code Lines (generous 48px tap targets) */
+  /* Interactive Code Lines */
   .code-well {
     background: var(--code-bg);
     padding: 8px 0;
@@ -1822,13 +1835,13 @@ const BRAND_LOGOS = {
 
   .code-line {
     width: 100%;
-    min-height: 48px;
+    min-height: 40px;
     appearance: none;
     border: none;
     background: transparent;
     display: flex;
     align-items: center;
-    padding: 8px 16px 8px 0;
+    padding: 4px 16px 4px 0;
     text-align: left;
     cursor: pointer;
     position: relative;
@@ -1869,7 +1882,7 @@ const BRAND_LOGOS = {
   .code-line .src {
     font-family: var(--font-mono);
     font-size: 0.875rem;
-    line-height: 1.45;
+    line-height: 1.4;
     white-space: pre;
     color: var(--ink);
     padding-right: 16px;
@@ -2318,7 +2331,10 @@ const BRAND_LOGOS = {
         </div>
       </div>
 
-      <div class="progress-track" id="levelProgressTrack" aria-label="Progress across all labs"></div>
+      <div class="progress-row">
+        <span class="progress-caption">Labs</span>
+        <div class="progress-track" id="levelProgressTrack" aria-label="Progress across all labs"></div>
+      </div>
 
       <div class="pace-row">
         <span id="paceLabel">Speed bonus</span>
@@ -2337,11 +2353,7 @@ const BRAND_LOGOS = {
         </div>
         <div class="puzzle-badges">
           <span class="tag tag-teal" id="puzzleConceptStamp">Warm-up</span>
-          <div class="boss-pips" id="bossPips" hidden>
-            <span id="bossPipsText">0/2 found</span>
-            <span class="boss-pip" id="pip1" aria-hidden="true"></span>
-            <span class="boss-pip" id="pip2" aria-hidden="true"></span>
-          </div>
+          <div class="bug-progress" id="bugProgress" role="status" hidden></div>
         </div>
       </header>
 
@@ -2405,7 +2417,7 @@ const BRAND_LOGOS = {
           <div class="note-head">
             <span class="note-head-left">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
-              <span>Bug 1 of 2 found</span>
+              <span id="partialHeadline">Bug 1 of 2 found</span>
             </span>
           </div>
           <div id="partialText"></div>
@@ -2885,7 +2897,7 @@ const BRAND_LOGOS = {
       state.lastDisplayedSec = secInt;
       el("hudTimer").textContent = formatTime(secInt);
       el("paceBonusVal").textContent = bonus > 0 ? `+${bonus}` : "+0";
-      el("paceLabel").textContent = bonus > 0 ? "Speed bonus" : "Take your time";
+      el("paceLabel").textContent = "Speed bonus";
     }
     const fill = el("paceFill");
     fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
@@ -2927,6 +2939,26 @@ const BRAND_LOGOS = {
     renderProgressBar();
   }
 
+  function renderBugProgress(foundCount, total) {
+    const progress = el("bugProgress");
+    progress.hidden = false;
+    progress.replaceChildren();
+
+    const label = document.createElement("span");
+    label.textContent = `${foundCount}/${total} found`;
+    progress.appendChild(label);
+
+    for (let i = 0; i < total; i += 1) {
+      const pip = document.createElement("span");
+      pip.className = `bug-pip${i < foundCount ? " found" : ""}`;
+      pip.setAttribute("aria-hidden", "true");
+      if (i < foundCount) {
+        pip.innerHTML = '<svg class="ico" viewBox="0 0 24 24" style="width:9px;height:9px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>';
+      }
+      progress.appendChild(pip);
+    }
+  }
+
   function hideFeedbackBoxes() {
     for (const id of ["hintBox", "nudgeBox", "partialBox", "solvedBox"]) {
       el(id).classList.remove("show");
@@ -2936,7 +2968,8 @@ const BRAND_LOGOS = {
   function renderPuzzle() {
     const lvl = currentLevel();
     const p = currentPuzzle();
-    const isBoss = p.bugLines.length === 2;
+    const needed = p.bugLines.length;
+    const isBoss = needed === 2;
 
     state.foundInCurrent = [];
     state.hintUsedCurrent = false;
@@ -2956,15 +2989,7 @@ const BRAND_LOGOS = {
     conceptStamp.textContent = isBoss ? "2 bugs" : lvl.badge;
     conceptStamp.className = `tag ${isBoss ? "tag-bug" : "tag-teal"}`;
 
-    const bossPips = el("bossPips");
-    bossPips.hidden = !isBoss;
-    if (isBoss) {
-      el("bossPipsText").textContent = "0/2 found";
-      el("pip1").classList.remove("found");
-      el("pip2").classList.remove("found");
-      el("pip1").innerHTML = "";
-      el("pip2").innerHTML = "";
-    }
+    renderBugProgress(0, needed);
 
     el("ioInput").textContent = p.input;
     el("ioExpected").textContent = p.expected;
@@ -2972,7 +2997,7 @@ const BRAND_LOGOS = {
 
     el("promptInstruction").innerHTML = isBoss
       ? "Boss lab: tap the <strong>2 interacting lines</strong> that break the output"
-      : "Tap the <strong>1 line</strong> with the logic bug";
+      : `Tap the <strong>${needed} line${needed === 1 ? "" : "s"}</strong> with ${needed === 1 ? "the logic bug" : "the logic bugs"}`;
 
     const codeWell = el("codeWell");
     codeWell.innerHTML = "";
@@ -2995,7 +3020,9 @@ const BRAND_LOGOS = {
     hideFeedbackBoxes();
     el("btnHint").disabled = false;
     el("btnHint").hidden = false;
-    el("btnNext").hidden = true;
+    el("btnNextLabel").textContent = "Skip";
+    el("btnNext").hidden = false;
+    el("btnNext").className = "btn btn-secondary";
 
     showScreen("screenGame");
     const firstLine = codeWell.querySelector(".code-line");
@@ -3015,18 +3042,17 @@ const BRAND_LOGOS = {
 
     if (isCorrectLine) {
       state.foundInCurrent.push(lineNo);
+      renderBugProgress(state.foundInCurrent.length, needed);
       el("nudgeBox").classList.remove("show");
 
       if (state.foundInCurrent.length < needed) {
         playTone("partial");
         btnEl.classList.remove("wrong");
         btnEl.classList.add("found-partial");
-        btnEl.querySelector(".state-chip").innerHTML = `${ICO_HALF}<span>1/2</span>`;
+        btnEl.querySelector(".state-chip").innerHTML = `${ICO_HALF}<span>${state.foundInCurrent.length}/${needed}</span>`;
         btnEl.disabled = true;
 
-        el("pip1").classList.add("found");
-        el("pip1").innerHTML = '<svg class="ico" viewBox="0 0 24 24" style="width:9px;height:9px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>';
-        el("bossPipsText").textContent = "1/2 found";
+        el("partialHeadline").textContent = `Bug ${state.foundInCurrent.length} of ${needed} found`;
         el("partialText").textContent = pick(GAME_DATA.messages.firstOfTwo, state.puzzleIdx);
         el("partialBox").classList.add("show");
         return;
@@ -3047,14 +3073,6 @@ const BRAND_LOGOS = {
           b.querySelector(".state-chip").innerHTML = `${ICO_CHECK}<span>${label}</span>`;
         }
       }
-      if (needed === 2) {
-        ["pip1", "pip2"].forEach((id) => {
-          el(id).classList.add("found");
-          el(id).innerHTML = '<svg class="ico" viewBox="0 0 24 24" style="width:9px;height:9px;stroke-width:3"><path d="M5 12l5 5 9-10"/></svg>';
-        });
-        el("bossPipsText").textContent = "2/2 found";
-      }
-
       const alreadySolved = Boolean(state.solvedIds[p.id]);
       const firstTry = !state.hadWrongCurrent && !state.hintUsedCurrent;
       let earned = 0;
@@ -3095,6 +3113,7 @@ const BRAND_LOGOS = {
       el("solvedBox").classList.add("show");
 
       el("btnHint").hidden = true;
+      el("btnNext").className = "btn btn-primary";
       const isLastInLevel = state.puzzleIdx === currentLevel().puzzles.length - 1;
       const isLastLevel = state.levelIdx === GAME_DATA.levels.length - 1;
       el("btnNextLabel").textContent = isLastInLevel
