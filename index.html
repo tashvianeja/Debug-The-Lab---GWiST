@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#F4E9DA" />
+<meta name="theme-color" content="#10100E" />
 <title>Debug the Lab — GWiST Plaksha</title>
 
 <!--
@@ -35,22 +35,22 @@ const GAME_DATA = {
     "placeholderToast": "GWiST website URL is not set yet. Update club.websiteUrl in index.html."
   },
   "theme": {
-    "paper": "#0A1017",
-    "paperCard": "#121B25",
-    "codeBg": "#080D13",
-    "ink": "#E7EEF6",
-    "secondary": "#B5C2D0",
-    "muted": "#8293A5",
-    "rule": "rgba(173, 190, 207, 0.12)",
-    "ruleStrong": "rgba(173, 190, 207, 0.24)",
-    "brandTeal": "#C2F36B",
-    "brandCyan": "#6BCBFF",
-    "bugInk": "#FF7185",
-    "bugSoft": "#351D28",
-    "okInk": "#6EE7B7",
-    "okSoft": "#163329",
-    "hintInk": "#FFC857",
-    "hintSoft": "#342C1B"
+    "paper": "#10100E",
+    "paperCard": "#191916",
+    "codeBg": "#090A08",
+    "ink": "#EEE9DC",
+    "secondary": "#C5BEAE",
+    "muted": "#8F897B",
+    "rule": "rgba(238, 233, 220, 0.13)",
+    "ruleStrong": "rgba(238, 233, 220, 0.27)",
+    "brandTeal": "#D2F45A",
+    "brandCyan": "#F0B654",
+    "bugInk": "#FF765E",
+    "bugSoft": "#351D18",
+    "okInk": "#D2F45A",
+    "okSoft": "#202711",
+    "hintInk": "#F0B654",
+    "hintSoft": "#302516"
   },
   "scoring": {
     "basePoints": 100,
@@ -2969,6 +2969,303 @@ const BRAND_LOGOS = {
     .keycaps { display: none !important; }
   }
 
+  /* Ink-and-paper arcade lab: hard edges, warm marks, no glass or glow. */
+  :root {
+    --lab-bg: #10100E;
+    --lab-panel: #191916;
+    --lab-panel-raised: #201F1A;
+    --lab-code: #090A08;
+    --lab-grid: rgba(238, 233, 220, 0.025);
+    --lab-lime: #D2F45A;
+    --lab-blue: #F0B654;
+    --lab-violet: #D99BFF;
+    --lab-shadow: none;
+    --r-sheet: 5px;
+    --r-control: 4px;
+    --r-tag: 3px;
+    --font-display: "Courier New", "SFMono-Regular", Consolas, monospace;
+  }
+
+  html, body {
+    background-color: var(--lab-bg);
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(238, 233, 220, 0.025) 32px),
+      linear-gradient(90deg, rgba(210, 244, 90, 0.018), transparent 42%, rgba(240, 182, 84, 0.018));
+    color: var(--ink);
+  }
+
+  body { background-attachment: scroll; }
+  .app-shell { max-width: 1220px; }
+  .sheet, .sheet-quiet {
+    background: var(--lab-panel);
+    border: 1px solid var(--rule-strong);
+    border-radius: 5px;
+    box-shadow: none !important;
+  }
+  .sheet { box-shadow: none !important; }
+  .hud {
+    background: #151511;
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    box-shadow: none;
+  }
+  .chrome-btn, .btn, .hud-metric, .io-cell, .level-row, .note-box,
+  .report-item, .pace-row, .sample-card, .code-well, .modal-card {
+    border-radius: 4px;
+    box-shadow: none !important;
+  }
+  .chrome-btn, .hud-metric, .pace-row { background: #171713; }
+  .chrome-btn:hover { background: #24231D; border-color: var(--lab-lime); }
+  .btn-primary, .btn-primary:hover:not(:disabled), .btn-primary:active:not(:disabled) {
+    color: #14170A;
+    background: var(--lab-lime);
+    border-color: var(--lab-lime);
+    box-shadow: none;
+  }
+  .btn-secondary, .btn-hint {
+    background: #1B1A16;
+    border-color: var(--rule-strong);
+  }
+  .cover-sheet {
+    background: #171713;
+    border-top: 3px solid var(--lab-lime);
+  }
+  .cover-title, .milestone-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.07em;
+  }
+  .cover-top-row, .puzzle-context, .progress-caption, .io-label,
+  .note-head, .fix-lbl, .puzzle-file-stamp {
+    font-family: var(--font-mono);
+  }
+  .cover-meta span {
+    border-radius: 3px;
+    background: #11110E;
+  }
+  .level-row {
+    background: #151511;
+    border-left: 2px solid transparent;
+  }
+  .level-row.current {
+    border-color: var(--lab-lime);
+    background: #202216;
+  }
+  .level-row:hover {
+    background: #22221B;
+    border-color: var(--lab-blue);
+  }
+  .hud-metric { border-radius: 3px; }
+  #hudStreakWrap.hot {
+    background: #2A2112;
+    border-color: var(--lab-blue);
+    box-shadow: none;
+  }
+  .level-seg, .level-seg.current {
+    height: 6px;
+    border-radius: 0;
+  }
+  .level-seg.current { height: 8px; }
+  .level-seg-fill { background: var(--lab-lime); }
+  .level-seg.boss .level-seg-fill { background: var(--bug-ink); }
+  .level-seg.done .level-seg-fill { background: var(--lab-blue); }
+  .puzzle-head {
+    align-items: flex-start;
+    background: #171713;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .puzzle-context { color: var(--lab-blue); }
+  .puzzle-title {
+    margin: 4px 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    font-weight: 800;
+    letter-spacing: -0.07em;
+    text-transform: uppercase;
+  }
+  .puzzle-file-stamp {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .puzzle-badges { padding-top: 3px; }
+  .bug-pip { border-radius: 2px; }
+  .io-slip { background: #12120F; }
+  .io-cell, .io-cell:last-child {
+    min-height: 72px;
+    border-color: var(--rule);
+    border-radius: 3px;
+    background: #191915;
+  }
+  .io-label { letter-spacing: 0.08em; }
+  .io-val { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .io-mismatch {
+    padding: 0 1px;
+    color: #171006;
+    background: var(--lab-blue);
+    border-radius: 1px;
+    text-decoration: none;
+  }
+  .io-val.exp .io-mismatch { background: var(--lab-lime); }
+  .io-val.act .io-mismatch { background: var(--bug-ink); }
+  .prompt-strip { color: var(--secondary); }
+  .prompt-strip strong { color: var(--lab-lime); }
+  kbd {
+    border-radius: 2px;
+    background: #28271F;
+    color: var(--lab-blue);
+    box-shadow: none;
+  }
+  .code-well {
+    padding-bottom: 5px;
+    border: 1px solid #625537;
+    border-radius: 3px;
+    background: var(--lab-code);
+  }
+  .code-well::before {
+    min-height: 34px;
+    color: var(--lab-blue);
+    background: #17150F;
+    letter-spacing: 0.07em;
+  }
+  .code-line {
+    min-height: 38px;
+    border-left-width: 2px;
+    transition: background-color 100ms linear, border-color 100ms linear;
+  }
+  .code-line .ln {
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+    color: #777366;
+    border-right-color: rgba(238, 233, 220, 0.16);
+  }
+  .code-line .src {
+    color: #EEE9DC;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(4ch - 1px),
+      rgba(210, 244, 90, 0.07) calc(4ch - 1px),
+      rgba(210, 244, 90, 0.07) 4ch
+    );
+    background-position: 0 0;
+  }
+  .tok-kw { color: var(--lab-lime); }
+  .tok-fn { color: #EEE9DC; }
+  .tok-str { color: var(--lab-blue); }
+  .tok-num { color: #D99BFF; }
+  .tok-com { color: #827D70; }
+  .tok-bi { color: #A8D9FF; }
+  .code-line:hover:not(:disabled) {
+    background: #202117;
+    border-left-color: var(--lab-lime);
+  }
+  .code-line:focus-visible {
+    background: #292B1B;
+    border-left-color: var(--lab-lime);
+    box-shadow: inset 0 0 0 1px var(--lab-lime);
+  }
+  .code-line:active:not(:disabled) { background: #32351F; }
+  .code-line.wrong, .code-line.wrong:hover:not(:disabled) {
+    background: #382719;
+    border-left-color: var(--lab-blue);
+  }
+  .code-line.found-partial { background: #252B16; border-left-color: var(--lab-lime); }
+  .code-line.found { background: #202711; border-left-color: var(--ok-ink); }
+  .code-line .state-chip { border-radius: 2px; }
+  .code-line.found-partial .state-chip,
+  .bug-pip.found { animation: slot-snap 180ms cubic-bezier(.2, 1.5, .5, 1) both; }
+  @keyframes slot-snap {
+    from { transform: scale(0.72); }
+    to { transform: scale(1); }
+  }
+  .puzzle-footer {
+    background: #13130F;
+    border-top-color: var(--rule-strong);
+  }
+  .note-box {
+    border-radius: 3px;
+    background: #1B1A15;
+  }
+  .note-box.hint, .note-box.partial, .note-box.nudge {
+    background: #2B2314;
+    border-color: #775B2B;
+  }
+  .note-box.solved {
+    background: #222714;
+    border-color: #647333;
+  }
+  .note-box.margin-note {
+    background: #211C12;
+    border-color: var(--lab-blue);
+  }
+  .note-box.margin-note .note-head { color: var(--lab-blue); }
+  .fix-preview {
+    border-radius: 2px;
+    background: #0D0E0A;
+  }
+  .file-control-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 7px;
+    margin: -5px 0 2px;
+  }
+  .micro-chip {
+    min-height: 29px;
+    padding: 4px 9px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    color: var(--secondary);
+    background: #171713;
+    font: 700 0.65rem/1 var(--font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .micro-chip:hover, .micro-chip:focus-visible {
+    border-color: var(--lab-blue);
+    color: var(--lab-blue);
+  }
+  .micro-chip[aria-pressed="true"] {
+    color: #171006;
+    border-color: var(--lab-blue);
+    background: var(--lab-blue);
+  }
+  .timer-pause-indicator {
+    padding: 3px 6px;
+    border: 1px solid #775B2B;
+    border-radius: 2px;
+    color: var(--lab-blue);
+    background: #2B2314;
+    font: 700 0.58rem/1.2 var(--font-mono);
+    text-transform: uppercase;
+  }
+  .copy-summary-btn { min-height: 42px; }
+  .modal-backdrop { background: rgba(0, 0, 0, 0.88); backdrop-filter: none; }
+  .modal-card { background: #171713; border-color: var(--rule-strong); }
+  .toast {
+    border: 1px solid var(--lab-blue);
+    border-radius: 3px;
+    background: #201B11;
+    box-shadow: none;
+  }
+  :focus-visible { outline-color: var(--lab-lime); }
+
+  @media (max-width: 759px) {
+    .puzzle-file-stamp { font-size: 0.58rem; }
+    .puzzle-head { padding: 15px 16px; }
+  }
+  @media (max-width: 560px) {
+    .file-control-row { justify-content: space-between; }
+    .micro-chip { min-height: 28px; padding: 4px 7px; font-size: 0.59rem; }
+    .timer-pause-indicator { font-size: 0.52rem; }
+    .code-line { min-height: 39px; }
+  }
+
 </style>
 </head>
 <body>
@@ -3055,9 +3352,14 @@ const BRAND_LOGOS = {
         </div>
         <div class="hud-right">
           <span class="hud-metric"><span class="val" id="hudTimer">0:00</span><span class="lbl">elapsed</span></span>
+          <span class="timer-pause-indicator" id="timerPauseIndicator" hidden>Timer paused on tab switch</span>
           <span class="hud-metric"><span class="val" id="hudProgressText">1/42</span></span>
           <button type="button" class="chrome-btn hud-reset" id="btnResetQuick" aria-label="Reset game progress">Reset</button>
         </div>
+      </div>
+
+      <div class="file-control-row">
+        <button type="button" class="micro-chip" id="btnMissedOnly" aria-pressed="false" title="Focus on puzzles you missed in this lab">Lab Sprint</button>
       </div>
 
       <div class="progress-row">
@@ -3078,6 +3380,7 @@ const BRAND_LOGOS = {
       <header class="puzzle-head">
         <div>
           <div class="puzzle-context" id="puzzleLevelMeta">Lab 1, Basics — puzzle 1 of 6</div>
+          <div class="puzzle-file-stamp" id="puzzleFileStamp">src/lab-01/basics-01.py · Python 3</div>
           <h2 class="puzzle-title" id="puzzleTitle">Puzzle title</h2>
         </div>
         <div class="puzzle-badges">
@@ -3113,8 +3416,9 @@ const BRAND_LOGOS = {
       <div class="prompt-strip">
         <span id="promptInstruction">Tap the <strong>1 line</strong> with the logic bug</span>
         <span class="keycaps" aria-hidden="true">
-          <kbd>↑↓</kbd><span>move</span>
-          <kbd>Enter</kbd><span>select</span>
+          <kbd>↑↓ J/K</kbd><span>move</span>
+          <kbd>Enter/Space</kbd><span>toggle</span>
+          <kbd>U</kbd><span>undo</span>
           <kbd>H</kbd><span>hint</span>
         </span>
       </div>
@@ -3170,6 +3474,17 @@ const BRAND_LOGOS = {
           </div>
         </div>
 
+        <div class="note-box margin-note" id="skipReveal" role="status" hidden>
+          <div class="note-head">
+            <span class="note-head-left"><span>Margin note · why it broke</span></span>
+          </div>
+          <div id="skipExplanation"></div>
+          <div class="fix-preview" id="skipFixWrap">
+            <span class="fix-lbl">Clean fix</span>
+            <span id="skipFixCode"></span>
+          </div>
+        </div>
+
         <div class="controls-row">
           <button type="button" class="btn btn-hint" id="btnHint">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
@@ -3207,6 +3522,7 @@ const BRAND_LOGOS = {
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </button>
         <button type="button" class="btn btn-secondary" id="btnFinishEarly">View report</button>
+        <button type="button" class="btn btn-secondary copy-summary-btn" id="btnCopyLabSummary">Copy lab summary</button>
       </div>
     </section>
   </main>
@@ -3232,6 +3548,7 @@ const BRAND_LOGOS = {
 
       <div class="end-actions">
         <button type="button" class="btn btn-primary" id="btnPlayAgain">Play again</button>
+        <button type="button" class="btn btn-secondary copy-summary-btn" id="btnCopyReportSummary">Copy summary</button>
         <a class="btn btn-secondary" id="btnBackGwistEnd" href="#">Back to GWiST</a>
       </div>
     </section>
@@ -3291,14 +3608,18 @@ const BRAND_LOGOS = {
     puzzleRecords: {},
     foundInCurrent: [],
     selectionPuzzleId: null,
+    currentSkipped: false,
+    missedOnly: false,
     hintUsedCurrent: false,
     hadWrongCurrent: false,
     puzzleStartMs: 0,
+    puzzleElapsedMs: 0,
     levelStartMs: 0,
     levelFirstTry: 0,
     levelPuzzleCount: 0,
     lastDisplayedSec: -1,
     timerHandle: null,
+    pauseBadgeTimer: null,
     soundMuted: false,
     reducedMotion: false,
     audioCtx: null,
@@ -3411,6 +3732,7 @@ const BRAND_LOGOS = {
         puzzleRecords: state.puzzleRecords,
         selectionPuzzleId: state.selectionPuzzleId,
         foundInCurrent: state.foundInCurrent,
+        missedOnly: state.missedOnly,
         soundMuted: state.soundMuted,
         reducedMotion: state.reducedMotion,
       }));
@@ -3448,6 +3770,7 @@ const BRAND_LOGOS = {
     state.bestSavedScore = Math.max(safeCount(d.bestSavedScore), state.score);
     if (typeof d.soundMuted === "boolean") state.soundMuted = d.soundMuted;
     if (typeof d.reducedMotion === "boolean") state.reducedMotion = d.reducedMotion;
+    if (typeof d.missedOnly === "boolean") state.missedOnly = d.missedOnly;
 
     const levelIdx = safeCount(d.levelIdx);
     state.levelIdx = Math.min(levelIdx, GAME_DATA.levels.length - 1);
@@ -3494,6 +3817,7 @@ const BRAND_LOGOS = {
     if (state.foundInCurrent.length) currentRecord.status = "in-progress";
     state.hadWrongCurrent = currentRecord.wrongAttempts > 0;
     state.hintUsedCurrent = currentRecord.hintUsed;
+    state.currentSkipped = currentRecord.status === "skipped" && !state.solvedIds[puzzle.id];
   }
 
   // Synthesized audio feedback (zero external files)
@@ -3668,7 +3992,9 @@ const BRAND_LOGOS = {
 
   function refreshStartScreen() {
     const solvedCount = Object.keys(state.solvedIds).length;
-    const hasAttempts = Object.values(state.puzzleRecords).some((record) => record.attempts > 0);
+    const hasAttempts = Object.values(state.puzzleRecords).some(
+      (record) => record.attempts > 0 || record.status === "in-progress" || record.status === "skipped"
+    );
     const hasProgress = solvedCount > 0 || hasAttempts || state.levelIdx > 0 || state.puzzleIdx > 0;
     el("btnResume").hidden = !hasProgress || solvedCount >= totalPuzzlesCount();
     if (solvedCount > 0) {
@@ -3692,17 +4018,25 @@ const BRAND_LOGOS = {
       clearInterval(state.timerHandle);
       state.timerHandle = null;
     }
+    if (state.puzzleStartMs) {
+      state.puzzleElapsedMs += Date.now() - state.puzzleStartMs;
+      state.puzzleStartMs = 0;
+    }
+  }
+
+  function elapsedPuzzleMs() {
+    return state.puzzleElapsedMs + (state.puzzleStartMs ? Date.now() - state.puzzleStartMs : 0);
   }
 
   function currentSpeedBonus() {
     const target = currentLevel().timeBonusSeconds || 45;
-    const elapsed = (Date.now() - state.puzzleStartMs) / 1000;
+    const elapsed = elapsedPuzzleMs() / 1000;
     const ratio = Math.max(0, 1 - elapsed / target);
     return Math.round(ratio * GAME_DATA.scoring.maxSpeedBonus);
   }
 
   function updateTimerUI() {
-    const elapsed = (Date.now() - state.puzzleStartMs) / 1000;
+    const elapsed = elapsedPuzzleMs() / 1000;
     const secInt = Math.floor(elapsed);
     const target = currentLevel().timeBonusSeconds || 45;
     const ratio = Math.max(0, Math.min(1, 1 - elapsed / target));
@@ -3721,6 +4055,7 @@ const BRAND_LOGOS = {
 
   function startTimer() {
     stopTimer();
+    state.puzzleElapsedMs = 0;
     state.lastDisplayedSec = -1;
     state.puzzleStartMs = Date.now();
     updateTimerUI();
@@ -3728,6 +4063,38 @@ const BRAND_LOGOS = {
       if (!state.currentSolved) updateTimerUI();
     }, 250);
   }
+
+  function showPauseIndicator() {
+    const badge = el("timerPauseIndicator");
+    badge.hidden = false;
+    clearTimeout(state.pauseBadgeTimer);
+    state.pauseBadgeTimer = setTimeout(() => {
+      if (!document.hidden) badge.hidden = true;
+    }, 2400);
+  }
+
+  function handleVisibilityChange() {
+    if (document.hidden) {
+      if (state.timerHandle) {
+        stopTimer();
+        showPauseIndicator();
+      }
+      return;
+    }
+    if (el("screenGame").classList.contains("active") && !state.currentSolved && !state.currentSkipped) {
+      state.puzzleStartMs = Date.now();
+      state.lastDisplayedSec = -1;
+      updateTimerUI();
+      state.timerHandle = setInterval(() => {
+        if (!state.currentSolved) updateTimerUI();
+      }, 250);
+      showPauseIndicator();
+    } else {
+      el("timerPauseIndicator").hidden = true;
+    }
+  }
+
+  document.addEventListener("visibilitychange", handleVisibilityChange);
 
   function renderProgressBar() {
     const track = el("levelProgressTrack");
@@ -3776,9 +4143,86 @@ const BRAND_LOGOS = {
   }
 
   function hideFeedbackBoxes() {
-    for (const id of ["hintBox", "nudgeBox", "partialBox", "solvedBox"]) {
+    for (const id of ["hintBox", "nudgeBox", "partialBox", "solvedBox", "skipReveal"]) {
       el(id).classList.remove("show");
+      if (id === "skipReveal") el(id).hidden = true;
     }
+  }
+
+  function renderComparedOutputs(expected, actual) {
+    let prefix = 0;
+    while (prefix < expected.length && prefix < actual.length && expected[prefix] === actual[prefix]) prefix += 1;
+    let suffix = 0;
+    while (
+      suffix < expected.length - prefix
+      && suffix < actual.length - prefix
+      && expected[expected.length - 1 - suffix] === actual[actual.length - 1 - suffix]
+    ) suffix += 1;
+    const markDifference = (value) => {
+      if (expected === actual) return escHtml(value);
+      const end = value.length - suffix;
+      return `${escHtml(value.slice(0, prefix))}<mark class="io-mismatch">${escHtml(value.slice(prefix, end))}</mark>${escHtml(value.slice(end))}`;
+    };
+    el("ioExpected").innerHTML = markDifference(expected);
+    el("ioActual").innerHTML = markDifference(actual);
+  }
+
+  function syncMissedButton() {
+    const button = el("btnMissedOnly");
+    button.textContent = state.missedOnly ? "Missed Only" : "Lab Sprint";
+    button.setAttribute("aria-pressed", String(state.missedOnly));
+  }
+
+  function isMissedPuzzle(puzzle) {
+    const record = getPuzzleRecord(puzzle.id);
+    return !state.solvedIds[puzzle.id] && (record.wrongAttempts > 0 || record.status === "skipped");
+  }
+
+  function setMissedOnly(enabled) {
+    const puzzles = currentLevel().puzzles;
+    if (enabled && state.foundInCurrent.length && !state.currentSolved) {
+      showToast("Undo or finish this selection before switching to Missed Only.");
+      return;
+    }
+    const missedIndices = puzzles
+      .map((puzzle, index) => isMissedPuzzle(puzzle) ? index : -1)
+      .filter((index) => index >= 0);
+    if (enabled && missedIndices.length === 0) {
+      showToast("No missed puzzles in this lab yet.");
+      return;
+    }
+    state.missedOnly = enabled;
+    syncMissedButton();
+    if (enabled && state.currentSkipped && isMissedPuzzle(currentPuzzle())) {
+      preparePuzzleForReplay(state.puzzleIdx);
+      renderPuzzle();
+      return;
+    }
+    if (enabled && !isMissedPuzzle(currentPuzzle())) {
+      state.puzzleIdx = missedIndices[0];
+      preparePuzzleForReplay(state.puzzleIdx);
+      renderPuzzle();
+      return;
+    }
+    saveProgress();
+  }
+
+  function nextMissedPuzzleIndex() {
+    const puzzles = currentLevel().puzzles;
+    for (let offset = 1; offset < puzzles.length; offset += 1) {
+      const index = (state.puzzleIdx + offset) % puzzles.length;
+      if (isMissedPuzzle(puzzles[index])) return index;
+    }
+    return -1;
+  }
+
+  function preparePuzzleForReplay(index) {
+    const puzzle = currentLevel().puzzles[index];
+    const record = getPuzzleRecord(puzzle.id);
+    if (record.status === "skipped" && !state.solvedIds[puzzle.id]) {
+      record.status = "in-progress";
+    }
+    state.currentSkipped = false;
   }
 
   function renderPuzzle() {
@@ -3792,6 +4236,7 @@ const BRAND_LOGOS = {
       : [];
     state.selectionPuzzleId = p.id;
     const record = getPuzzleRecord(p.id);
+    state.currentSkipped = record.status === "skipped" && !state.solvedIds[p.id];
     record.selectedLines = [...state.foundInCurrent];
     if (state.foundInCurrent.length) record.status = "in-progress";
     state.hintUsedCurrent = record.hintUsed;
@@ -3815,8 +4260,10 @@ const BRAND_LOGOS = {
     renderBugProgress(state.foundInCurrent.length, needed);
 
     el("ioInput").textContent = p.input;
-    el("ioExpected").textContent = p.expected;
-    el("ioActual").textContent = p.actual;
+    renderComparedOutputs(p.expected, p.actual);
+    el("puzzleFileStamp").textContent =
+      `src/${lvl.id}/${p.id}.py · Python 3 · ${String(state.puzzleIdx + 1).padStart(2, "0")}/${String(lvl.puzzles.length).padStart(2, "0")}`;
+    syncMissedButton();
 
     el("promptInstruction").innerHTML = isBoss
       ? "Boss lab: tap the <strong>2 interacting lines</strong> that break the output"
@@ -3831,8 +4278,9 @@ const BRAND_LOGOS = {
       btn.className = "code-line";
       btn.dataset.line = String(lineNo);
       btn.setAttribute("aria-label", `Line ${lineNo}: ${line.trim() || "blank line"}`);
+      btn.disabled = state.currentSkipped;
       btn.innerHTML = `
-        <span class="ln">${lineNo}</span>
+        <span class="ln" aria-hidden="true">${lineNo}</span>
         <span class="src">${highlightPython(line)}</span>
         <span class="state-chip"></span>
       `;
@@ -3859,18 +4307,32 @@ const BRAND_LOGOS = {
       el("partialText").textContent = pick(GAME_DATA.messages.firstOfTwo, state.puzzleIdx);
       el("partialBox").classList.add("show");
     }
+    if (state.currentSkipped) {
+      el("skipExplanation").textContent = p.explanation;
+      el("skipFixCode").textContent = p.fix || "";
+      el("skipFixWrap").hidden = !p.fix;
+      el("skipReveal").hidden = false;
+      el("skipReveal").classList.add("show");
+      el("btnNextLabel").textContent = "Continue";
+      el("btnNext").className = "btn btn-primary";
+    }
 
     showScreen("screenGame");
     const firstLine = codeWell.querySelector(".code-line");
     if (firstLine && document.body.classList.contains("input-keyboard")) {
       firstLine.focus({ preventScroll: true });
     }
-    startTimer();
+    if (state.currentSkipped) {
+      stopTimer();
+      el("timerPauseIndicator").hidden = true;
+    } else {
+      startTimer();
+    }
     saveProgress();
   }
 
   function onTapLine(lineNo, btnEl) {
-    if (state.currentSolved) return;
+    if (state.currentSolved || state.currentSkipped) return;
 
     const p = currentPuzzle();
     const needed = p.bugLines.length;
@@ -4001,7 +4463,9 @@ const BRAND_LOGOS = {
     if (state.currentSolved || state.hintUsedCurrent) return;
     playTone("hint");
     state.hintUsedCurrent = true;
-    getPuzzleRecord(currentPuzzle().id).hintUsed = true;
+    const record = getPuzzleRecord(currentPuzzle().id);
+    record.hintUsed = true;
+    record.status = "in-progress";
     state.streak = Math.max(0, state.streak - GAME_DATA.scoring.hintStreakCost);
     updateHUD();
 
@@ -4015,6 +4479,9 @@ const BRAND_LOGOS = {
   function startLevel(idx, freshTimer = true) {
     state.levelIdx = idx;
     state.puzzleIdx = 0;
+    preparePuzzleForReplay(0);
+    state.missedOnly = false;
+    syncMissedButton();
     state.levelFirstTry = 0;
     state.levelPuzzleCount = GAME_DATA.levels[idx].puzzles.length;
     if (freshTimer) state.levelStartMs = Date.now();
@@ -4023,12 +4490,49 @@ const BRAND_LOGOS = {
 
   function onNext() {
     const lvl = currentLevel();
-    if (!state.currentSolved) {
-      getPuzzleRecord(currentPuzzle().id).status = "skipped";
+    const puzzle = currentPuzzle();
+    const record = getPuzzleRecord(puzzle.id);
+    if (!state.currentSolved && !state.solvedIds[puzzle.id] && !state.currentSkipped) {
+      record.status = "skipped";
+      state.currentSkipped = true;
+      state.foundInCurrent = [];
+      record.selectedLines = [];
+      stopTimer();
+      for (const line of document.querySelectorAll(".code-line")) {
+        line.disabled = true;
+        line.classList.remove("found-partial", "wrong");
+        line.querySelector(".state-chip").replaceChildren();
+      }
+      renderBugProgress(0, puzzle.bugLines.length);
+      el("skipExplanation").textContent = puzzle.explanation;
+      el("skipFixCode").textContent = puzzle.fix || "";
+      el("skipFixWrap").hidden = !puzzle.fix;
+      el("skipReveal").hidden = false;
+      el("skipReveal").classList.add("show");
+      el("partialBox").classList.remove("show");
+      el("hintBox").classList.remove("show");
+      el("btnNextLabel").textContent = "Continue";
+      el("btnNext").className = "btn btn-primary";
+      saveProgress();
+      return;
+    }
+
+    if (state.missedOnly) {
+      const missedIndex = nextMissedPuzzleIndex();
+      if (missedIndex >= 0) {
+        state.puzzleIdx = missedIndex;
+        preparePuzzleForReplay(missedIndex);
+        renderPuzzle();
+        return;
+      }
+      state.missedOnly = false;
+      syncMissedButton();
+      showToast("Missed-only sprint complete.");
       saveProgress();
     }
     if (state.puzzleIdx < lvl.puzzles.length - 1) {
       state.puzzleIdx += 1;
+      preparePuzzleForReplay(state.puzzleIdx);
       renderPuzzle();
       return;
     }
@@ -4090,6 +4594,53 @@ const BRAND_LOGOS = {
     showScreen("screenEnd", "btnPlayAgain");
   }
 
+  function makeLabSummary(levelIdx) {
+    const lvl = GAME_DATA.levels[levelIdx];
+    const solved = lvl.puzzles.filter((puzzle) => state.solvedIds[puzzle.id]).length;
+    const firstTry = lvl.puzzles.filter((puzzle) => state.solvedIds[puzzle.id]?.firstTry).length;
+    const wrongAttempts = lvl.puzzles.reduce(
+      (sum, puzzle) => sum + getPuzzleRecord(puzzle.id).wrongAttempts,
+      0
+    );
+    return `${lvl.code} — ${lvl.name}: ${solved}/${lvl.puzzles.length} solved; ${firstTry} first-try; ${wrongAttempts} wrong-line attempts; ${state.score} points; best streak ${state.bestStreak}.`;
+  }
+
+  function makeReportSummary() {
+    const solved = Object.keys(state.solvedIds).length;
+    const firstTry = Object.values(state.solvedIds).filter((result) => result.firstTry).length;
+    const wrongAttempts = Object.values(state.puzzleRecords)
+      .reduce((sum, record) => sum + record.wrongAttempts, 0);
+    return `Debug the Lab — ${solved}/${totalPuzzlesCount()} solved; ${firstTry} first-try; ${wrongAttempts} wrong-line attempts; ${state.score} points; best streak ${state.bestStreak}.`;
+  }
+
+  async function copySummary(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        showToast("Summary copied.");
+        return;
+      }
+    } catch (_) {
+      // Fall back to the selection-based copy path if clipboard permission is unavailable.
+    }
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    let copied = false;
+    try {
+      document.body.appendChild(field);
+      field.select();
+      copied = document.execCommand("copy");
+    } catch (_) {
+      copied = false;
+    } finally {
+      field.remove();
+    }
+    showToast(copied ? "Summary copied." : "Could not copy summary on this device.");
+  }
+
   function disarmReset() {
     state.resetArmed = false;
     clearTimeout(state.resetArmedTimer);
@@ -4128,6 +4679,8 @@ const BRAND_LOGOS = {
 
   function resetRun(goToStart = false, clearAll = false) {
     disarmReset();
+    clearTimeout(state.pauseBadgeTimer);
+    el("timerPauseIndicator").hidden = true;
     state.levelIdx = 0;
     state.puzzleIdx = 0;
     state.score = 0;
@@ -4138,11 +4691,15 @@ const BRAND_LOGOS = {
     state.puzzleRecords = {};
     state.foundInCurrent = [];
     state.selectionPuzzleId = null;
+    state.currentSkipped = false;
+    state.missedOnly = false;
     state.currentSolved = false;
     state.hadWrongCurrent = false;
     state.hintUsedCurrent = false;
     state.levelFirstTry = 0;
     state.levelPuzzleCount = 0;
+    state.puzzleElapsedMs = 0;
+    state.puzzleStartMs = 0;
     state.nudgeCounter = 0;
     state.bestSavedScore = clearAll ? 0 : state.bestSavedScore;
     if (clearAll) clearSavedProgress();
@@ -4209,9 +4766,12 @@ const BRAND_LOGOS = {
   };
   el("btnHint").onclick = onUseHint;
   el("btnNext").onclick = onNext;
+  el("btnMissedOnly").onclick = () => setMissedOnly(!state.missedOnly);
   el("btnNextLevel").onclick = () => startLevel(state.levelIdx + 1, true);
   el("btnFinishEarly").onclick = showEndReport;
   el("btnPlayAgain").onclick = () => resetRun(false);
+  el("btnCopyLabSummary").onclick = () => copySummary(makeLabSummary(state.levelIdx));
+  el("btnCopyReportSummary").onclick = () => copySummary(makeReportSummary());
   el("btnLevels").onclick = openLevelsModal;
   el("btnCloseModal").onclick = () => closeLevelsModal(true);
   el("levelsModal").onclick = (e) => {
@@ -4273,15 +4833,26 @@ const BRAND_LOGOS = {
       onUseHint();
     } else if (e.key === "Escape") {
       openLevelsModal();
-    } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !state.currentSolved) {
+    } else if (
+      (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key.toLowerCase() === "j" || e.key.toLowerCase() === "k")
+      && !state.currentSolved
+      && !state.currentSkipped
+    ) {
       const lines = Array.from(document.querySelectorAll(".code-line:not(:disabled)"));
       if (!lines.length) return;
       e.preventDefault();
       const idx = lines.indexOf(document.activeElement);
-      const next = e.key === "ArrowDown"
+      const moveDown = e.key === "ArrowDown" || e.key.toLowerCase() === "j";
+      const next = moveDown
         ? (idx < 0 ? 0 : (idx + 1) % lines.length)
         : (idx <= 0 ? lines.length - 1 : idx - 1);
       lines[next].focus();
+    } else if ((e.key === "u" || e.key === "U") && !state.currentSolved && !state.currentSkipped) {
+      const lastSelected = state.foundInCurrent[state.foundInCurrent.length - 1];
+      if (lastSelected !== undefined) {
+        e.preventDefault();
+        document.querySelector(`.code-line[data-line="${lastSelected}"]`)?.click();
+      }
     } else if ((e.key === "Enter" || e.key === " ") && state.currentSolved) {
       e.preventDefault();
       onNext();
