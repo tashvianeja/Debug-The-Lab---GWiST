@@ -1905,16 +1905,16 @@ const BRAND_LOGOS = {
   }
 
   .code-line.wrong {
-    background: var(--bug-soft);
-    border-left: 4px dashed var(--bug-ink);
-    animation: nudgeShake 240ms var(--ease);
+    background: var(--hint-soft);
+    border-left-color: var(--hint-ink);
+    animation: nudgeShake 280ms var(--ease);
   }
 
   .code-line.wrong .state-chip {
     display: inline-flex;
-    color: var(--bug-ink);
+    color: var(--hint-ink);
     background: var(--paper-card);
-    border: 1px solid var(--bug-ink);
+    border: 1px solid var(--hint-ink);
   }
 
   .code-line.found-partial {
@@ -2079,6 +2079,7 @@ const BRAND_LOGOS = {
 
   @media (min-width: 520px) {
     .stats-row { grid-template-columns: repeat(4, 1fr); }
+    .report-stats-row { grid-template-columns: repeat(5, 1fr); }
   }
 
   .stat-item {
@@ -2240,6 +2241,11 @@ const BRAND_LOGOS = {
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+    .code-line.wrong { animation: none !important; }
+  }
+
+  body.reduced-motion .code-line.wrong {
+    animation: none !important;
   }
 </style>
 </head>
@@ -2491,11 +2497,12 @@ const BRAND_LOGOS = {
       <h2 class="milestone-title" id="endTitle">All 7 labs complete</h2>
       <p class="milestone-sub" id="endSub"></p>
 
-      <div class="stats-row">
+      <div class="stats-row report-stats-row">
         <div class="stat-item"><span class="big" id="endScore">0</span><span class="lbl">Score</span></div>
         <div class="stat-item"><span class="big" id="endSolved">0/42</span><span class="lbl">Solved</span></div>
         <div class="stat-item"><span class="big" id="endAccuracy">0%</span><span class="lbl">First try</span></div>
         <div class="stat-item"><span class="big" id="endBestStreak">0</span><span class="lbl">Best streak</span></div>
+        <div class="stat-item"><span class="big" id="endWrongAttempts">0</span><span class="lbl">Wrong attempts</span></div>
       </div>
 
       <div class="report-levels" id="reportLevelsGrid"></div>
@@ -2530,7 +2537,7 @@ const BRAND_LOGOS = {
         <button type="button" class="btn btn-secondary" id="btnViewReportModal" style="min-height:40px;padding:8px 12px;font-size:0.84rem;">Report</button>
         <button type="button" class="btn btn-secondary" id="btnMotionToggle" aria-pressed="false" style="min-height:40px;padding:8px 12px;font-size:0.84rem;">Motion: On</button>
       </div>
-      <button type="button" class="btn btn-danger" id="btnResetProgress" style="min-height:40px;padding:8px 12px;font-size:0.84rem;">Reset run</button>
+      <button type="button" class="btn btn-danger" id="btnResetProgress" style="min-height:40px;padding:8px 12px;font-size:0.84rem;">Reset progress</button>
     </div>
   </div>
 </div>
@@ -2541,7 +2548,7 @@ const BRAND_LOGOS = {
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "gwist_debug_the_lab_v2";
+  const STORAGE_KEY = "gwist_debug_the_lab_v3";
   const el = (id) => document.getElementById(id);
 
   // Inline crisp check/x/half icons for code line status chips (color is never alone)
@@ -2558,7 +2565,9 @@ const BRAND_LOGOS = {
     bestStreak: 0,
     bestSavedScore: 0,
     solvedIds: {},
+    puzzleRecords: {},
     foundInCurrent: [],
+    selectionPuzzleId: null,
     hintUsedCurrent: false,
     hadWrongCurrent: false,
     puzzleStartMs: 0,
@@ -2648,9 +2657,27 @@ const BRAND_LOGOS = {
   function currentLevel() { return GAME_DATA.levels[state.levelIdx]; }
   function currentPuzzle() { return currentLevel().puzzles[state.puzzleIdx]; }
 
+  function safeCount(value) {
+    return Number.isSafeInteger(value) && value >= 0 ? Math.min(value, 1000000) : 0;
+  }
+
+  function getPuzzleRecord(puzzleId) {
+    if (!state.puzzleRecords[puzzleId]) {
+      state.puzzleRecords[puzzleId] = {
+        attempts: 0,
+        wrongAttempts: 0,
+        status: "unstarted",
+        hintUsed: false,
+        selectedLines: [],
+      };
+    }
+    return state.puzzleRecords[puzzleId];
+  }
+
   function saveProgress() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        schemaVersion: 3,
         levelIdx: state.levelIdx,
         puzzleIdx: state.puzzleIdx,
         score: state.score,
@@ -2658,6 +2685,9 @@ const BRAND_LOGOS = {
         bestStreak: state.bestStreak,
         bestSavedScore: Math.max(state.bestSavedScore, state.score),
         solvedIds: state.solvedIds,
+        puzzleRecords: state.puzzleRecords,
+        selectionPuzzleId: state.selectionPuzzleId,
+        foundInCurrent: state.foundInCurrent,
         soundMuted: state.soundMuted,
         reducedMotion: state.reducedMotion,
       }));
@@ -2665,24 +2695,82 @@ const BRAND_LOGOS = {
   }
 
   function loadProgress() {
+    let d = null;
     try {
-      // Support seamless load from v1 if present
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("gwist_debug_the_lab_v1");
-      if (!raw) return;
-      const d = JSON.parse(raw);
-      if (typeof d.bestSavedScore === "number") state.bestSavedScore = d.bestSavedScore;
-      if (typeof d.soundMuted === "boolean") state.soundMuted = d.soundMuted;
-      if (typeof d.reducedMotion === "boolean") state.reducedMotion = d.reducedMotion;
-      if (d.solvedIds && typeof d.solvedIds === "object") {
-        state.solvedIds = d.solvedIds;
-        state.score = d.score || 0;
-        state.displayedScore = state.score;
-        state.streak = d.streak || 0;
-        state.bestStreak = d.bestStreak || 0;
-        state.levelIdx = Math.min(d.levelIdx || 0, GAME_DATA.levels.length - 1);
-        state.puzzleIdx = Math.min(d.puzzleIdx || 0, GAME_DATA.levels[state.levelIdx].puzzles.length - 1);
+      for (const key of [STORAGE_KEY, "gwist_debug_the_lab_v2", "gwist_debug_the_lab_v1"]) {
+        const raw = localStorage.getItem(key);
+        if (!raw) continue;
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            d = parsed;
+            break;
+          }
+        } catch (_) {}
       }
     } catch (_) {}
+    if (!d) return;
+
+    const puzzleIds = new Set(GAME_DATA.levels.flatMap((lvl) => lvl.puzzles.map((p) => p.id)));
+    if (d.solvedIds && typeof d.solvedIds === "object" && !Array.isArray(d.solvedIds)) {
+      for (const [id, result] of Object.entries(d.solvedIds)) {
+        if (!puzzleIds.has(id) || !result || typeof result !== "object") continue;
+        state.solvedIds[id] = { firstTry: result.firstTry === true };
+      }
+    }
+    state.score = safeCount(d.score);
+    state.displayedScore = state.score;
+    state.streak = safeCount(d.streak);
+    state.bestStreak = safeCount(d.bestStreak);
+    state.bestSavedScore = Math.max(safeCount(d.bestSavedScore), state.score);
+    if (typeof d.soundMuted === "boolean") state.soundMuted = d.soundMuted;
+    if (typeof d.reducedMotion === "boolean") state.reducedMotion = d.reducedMotion;
+
+    const levelIdx = safeCount(d.levelIdx);
+    state.levelIdx = Math.min(levelIdx, GAME_DATA.levels.length - 1);
+    const puzzleIdx = safeCount(d.puzzleIdx);
+    state.puzzleIdx = Math.min(puzzleIdx, GAME_DATA.levels[state.levelIdx].puzzles.length - 1);
+
+    const records = d.puzzleRecords;
+    if (records && typeof records === "object" && !Array.isArray(records)) {
+      for (const [id, record] of Object.entries(records)) {
+        if (!puzzleIds.has(id) || !record || typeof record !== "object" || Array.isArray(record)) continue;
+        const status = ["unstarted", "in-progress", "solved", "skipped"].includes(record.status)
+          ? record.status
+          : "unstarted";
+        const solved = Boolean(state.solvedIds[id]);
+        const attempts = safeCount(record.attempts);
+        const wrongAttempts = Math.min(safeCount(record.wrongAttempts), attempts);
+        state.puzzleRecords[id] = {
+          attempts: solved ? Math.max(attempts, 1) : attempts,
+          wrongAttempts: solved ? Math.max(wrongAttempts, state.solvedIds[id].firstTry ? 0 : 1) : wrongAttempts,
+          status: solved ? "solved" : status,
+          hintUsed: record.hintUsed === true,
+          selectedLines: [],
+        };
+      }
+    }
+
+    for (const [id, result] of Object.entries(state.solvedIds)) {
+      const record = getPuzzleRecord(id);
+      record.attempts = Math.max(record.attempts, 1);
+      record.wrongAttempts = Math.max(record.wrongAttempts, result.firstTry ? 0 : 1);
+      record.status = "solved";
+    }
+
+    const puzzle = currentPuzzle();
+    const selected = !state.solvedIds[puzzle.id]
+      && d.selectionPuzzleId === puzzle.id
+      && Array.isArray(d.foundInCurrent)
+      ? d.foundInCurrent.filter((line) => Number.isInteger(line) && puzzle.bugLines.includes(line))
+      : [];
+    state.selectionPuzzleId = puzzle.id;
+    state.foundInCurrent = [...new Set(selected)];
+    const currentRecord = getPuzzleRecord(puzzle.id);
+    currentRecord.selectedLines = [...state.foundInCurrent];
+    if (state.foundInCurrent.length) currentRecord.status = "in-progress";
+    state.hadWrongCurrent = currentRecord.wrongAttempts > 0;
+    state.hintUsedCurrent = currentRecord.hintUsed;
   }
 
   // Synthesized audio feedback (zero external files)
@@ -2857,9 +2945,13 @@ const BRAND_LOGOS = {
 
   function refreshStartScreen() {
     const solvedCount = Object.keys(state.solvedIds).length;
-    el("btnResume").hidden = solvedCount === 0 || solvedCount >= totalPuzzlesCount();
+    const hasAttempts = Object.values(state.puzzleRecords).some((record) => record.attempts > 0);
+    const hasProgress = solvedCount > 0 || hasAttempts || state.levelIdx > 0 || state.puzzleIdx > 0;
+    el("btnResume").hidden = !hasProgress || solvedCount >= totalPuzzlesCount();
     if (solvedCount > 0) {
       el("btnResume").textContent = `Resume (${solvedCount}/${totalPuzzlesCount()})`;
+    } else {
+      el("btnResume").textContent = "Resume";
     }
     const bestStamp = el("coverBestStamp");
     if (state.bestSavedScore > 0) {
@@ -2942,6 +3034,7 @@ const BRAND_LOGOS = {
   function renderBugProgress(foundCount, total) {
     const progress = el("bugProgress");
     progress.hidden = false;
+    progress.setAttribute("aria-label", `${foundCount} of ${total} bugs found; ${total - foundCount} remaining`);
     progress.replaceChildren();
 
     const label = document.createElement("span");
@@ -2971,9 +3064,15 @@ const BRAND_LOGOS = {
     const needed = p.bugLines.length;
     const isBoss = needed === 2;
 
-    state.foundInCurrent = [];
-    state.hintUsedCurrent = false;
-    state.hadWrongCurrent = false;
+    state.foundInCurrent = state.selectionPuzzleId === p.id && !state.solvedIds[p.id]
+      ? [...new Set(state.foundInCurrent.filter((line) => p.bugLines.includes(line)))]
+      : [];
+    state.selectionPuzzleId = p.id;
+    const record = getPuzzleRecord(p.id);
+    record.selectedLines = [...state.foundInCurrent];
+    if (state.foundInCurrent.length) record.status = "in-progress";
+    state.hintUsedCurrent = record.hintUsed;
+    state.hadWrongCurrent = record.wrongAttempts > 0;
     state.currentSolved = false;
     state.displayedScore = state.score;
 
@@ -2989,7 +3088,7 @@ const BRAND_LOGOS = {
     conceptStamp.textContent = isBoss ? "2 bugs" : lvl.badge;
     conceptStamp.className = `tag ${isBoss ? "tag-bug" : "tag-teal"}`;
 
-    renderBugProgress(0, needed);
+    renderBugProgress(state.foundInCurrent.length, needed);
 
     el("ioInput").textContent = p.input;
     el("ioExpected").textContent = p.expected;
@@ -3013,16 +3112,29 @@ const BRAND_LOGOS = {
         <span class="src">${highlightPython(line)}</span>
         <span class="state-chip"></span>
       `;
+      if (state.foundInCurrent.includes(lineNo)) {
+        btn.classList.add("found-partial");
+        btn.querySelector(".state-chip").innerHTML = `${ICO_HALF}<span>${state.foundInCurrent.length}/${needed}</span>`;
+      }
       btn.onclick = () => onTapLine(lineNo, btn);
       codeWell.appendChild(btn);
     });
 
     hideFeedbackBoxes();
-    el("btnHint").disabled = false;
+    el("btnHint").disabled = state.hintUsedCurrent;
     el("btnHint").hidden = false;
     el("btnNextLabel").textContent = "Skip";
     el("btnNext").hidden = false;
     el("btnNext").className = "btn btn-secondary";
+    if (state.hintUsedCurrent) {
+      el("hintText").textContent = p.hint;
+      el("hintBox").classList.add("show");
+    }
+    if (state.foundInCurrent.length) {
+      el("partialHeadline").textContent = `Bug ${state.foundInCurrent.length} of ${needed} found`;
+      el("partialText").textContent = pick(GAME_DATA.messages.firstOfTwo, state.puzzleIdx);
+      el("partialBox").classList.add("show");
+    }
 
     showScreen("screenGame");
     const firstLine = codeWell.querySelector(".code-line");
@@ -3030,18 +3142,36 @@ const BRAND_LOGOS = {
       firstLine.focus({ preventScroll: true });
     }
     startTimer();
+    saveProgress();
   }
 
   function onTapLine(lineNo, btnEl) {
     if (state.currentSolved) return;
-    if (state.foundInCurrent.includes(lineNo)) return;
 
     const p = currentPuzzle();
     const needed = p.bugLines.length;
+    const record = getPuzzleRecord(p.id);
+    if (state.foundInCurrent.includes(lineNo)) {
+      if (needed === 1) return;
+      state.foundInCurrent = state.foundInCurrent.filter((line) => line !== lineNo);
+      btnEl.classList.remove("found-partial", "wrong");
+      btnEl.querySelector(".state-chip").innerHTML = "";
+      record.selectedLines = [...state.foundInCurrent];
+      record.status = "in-progress";
+      renderBugProgress(state.foundInCurrent.length, needed);
+      el("partialBox").classList.remove("show");
+      el("nudgeBox").classList.remove("show");
+      saveProgress();
+      return;
+    }
+
+    record.attempts += 1;
     const isCorrectLine = p.bugLines.includes(lineNo);
 
     if (isCorrectLine) {
       state.foundInCurrent.push(lineNo);
+      record.selectedLines = [...state.foundInCurrent];
+      record.status = "in-progress";
       renderBugProgress(state.foundInCurrent.length, needed);
       el("nudgeBox").classList.remove("show");
 
@@ -3050,16 +3180,18 @@ const BRAND_LOGOS = {
         btnEl.classList.remove("wrong");
         btnEl.classList.add("found-partial");
         btnEl.querySelector(".state-chip").innerHTML = `${ICO_HALF}<span>${state.foundInCurrent.length}/${needed}</span>`;
-        btnEl.disabled = true;
 
         el("partialHeadline").textContent = `Bug ${state.foundInCurrent.length} of ${needed} found`;
         el("partialText").textContent = pick(GAME_DATA.messages.firstOfTwo, state.puzzleIdx);
         el("partialBox").classList.add("show");
+        saveProgress();
         return;
       }
 
       // Solved
       state.currentSolved = true;
+      record.status = "solved";
+      record.selectedLines = [...state.foundInCurrent];
       stopTimer();
       playTone("correct");
 
@@ -3124,17 +3256,20 @@ const BRAND_LOGOS = {
     } else {
       playTone("wrong");
       state.hadWrongCurrent = true;
+      record.wrongAttempts += 1;
+      record.status = "in-progress";
       state.streak = 0;
       updateHUD();
 
       btnEl.classList.remove("wrong");
       void btnEl.offsetWidth;
       btnEl.classList.add("wrong");
-      btnEl.querySelector(".state-chip").innerHTML = `${ICO_X}<span>Try again</span>`;
+      btnEl.querySelector(".state-chip").innerHTML = `${ICO_X}<span>Not a bug</span>`;
+      setTimeout(() => btnEl.classList.remove("wrong"), 700);
 
-      const specificNudge = p.nearMiss && p.nearMiss[String(lineNo)];
-      el("nudgeText").textContent = specificNudge || pick(GAME_DATA.messages.wrong, state.nudgeCounter++);
+      el("nudgeText").textContent = "Not a bug — this line is behaving as written.";
       el("nudgeBox").classList.add("show");
+      saveProgress();
     }
   }
 
@@ -3142,12 +3277,14 @@ const BRAND_LOGOS = {
     if (state.currentSolved || state.hintUsedCurrent) return;
     playTone("hint");
     state.hintUsedCurrent = true;
+    getPuzzleRecord(currentPuzzle().id).hintUsed = true;
     state.streak = Math.max(0, state.streak - GAME_DATA.scoring.hintStreakCost);
     updateHUD();
 
     el("hintText").textContent = currentPuzzle().hint;
     el("hintBox").classList.add("show");
     el("btnHint").disabled = true;
+    saveProgress();
     showToast(GAME_DATA.messages.hintUsed);
   }
 
@@ -3162,6 +3299,10 @@ const BRAND_LOGOS = {
 
   function onNext() {
     const lvl = currentLevel();
+    if (!state.currentSolved) {
+      getPuzzleRecord(currentPuzzle().id).status = "skipped";
+      saveProgress();
+    }
     if (state.puzzleIdx < lvl.puzzles.length - 1) {
       state.puzzleIdx += 1;
       renderPuzzle();
@@ -3207,6 +3348,9 @@ const BRAND_LOGOS = {
     el("endSolved").textContent = `${solvedCount}/${total}`;
     el("endAccuracy").textContent = `${acc}%`;
     el("endBestStreak").textContent = String(state.bestStreak);
+    el("endWrongAttempts").textContent = String(
+      Object.values(state.puzzleRecords).reduce((sum, record) => sum + record.wrongAttempts, 0)
+    );
 
     const grid = el("reportLevelsGrid");
     grid.innerHTML = "";
@@ -3227,10 +3371,18 @@ const BRAND_LOGOS = {
     clearTimeout(state.resetArmedTimer);
     const btn = el("btnResetProgress");
     btn.classList.remove("armed");
-    btn.textContent = "Reset run";
+    btn.textContent = "Reset progress";
   }
 
-  function resetRun(goToStart = false) {
+  function clearSavedProgress() {
+    try {
+      for (const key of [STORAGE_KEY, "gwist_debug_the_lab_v2", "gwist_debug_the_lab_v1"]) {
+        localStorage.removeItem(key);
+      }
+    } catch (_) {}
+  }
+
+  function resetRun(goToStart = false, clearAll = false) {
     disarmReset();
     state.levelIdx = 0;
     state.puzzleIdx = 0;
@@ -3239,7 +3391,18 @@ const BRAND_LOGOS = {
     state.streak = 0;
     state.bestStreak = 0;
     state.solvedIds = {};
-    saveProgress();
+    state.puzzleRecords = {};
+    state.foundInCurrent = [];
+    state.selectionPuzzleId = null;
+    state.currentSolved = false;
+    state.hadWrongCurrent = false;
+    state.hintUsedCurrent = false;
+    state.levelFirstTry = 0;
+    state.levelPuzzleCount = 0;
+    state.nudgeCounter = 0;
+    state.bestSavedScore = clearAll ? 0 : state.bestSavedScore;
+    if (clearAll) clearSavedProgress();
+    else saveProgress();
     if (goToStart) {
       refreshStartScreen();
       showScreen("screenStart", "btnStart");
@@ -3296,7 +3459,7 @@ const BRAND_LOGOS = {
   el("btnStart").onclick = () => startLevel(0, true);
   el("btnResume").onclick = () => {
     state.levelStartMs = Date.now();
-    state.levelFirstTry = 0;
+    state.levelFirstTry = currentLevel().puzzles.filter((p) => state.solvedIds[p.id]?.firstTry).length;
     state.levelPuzzleCount = currentLevel().puzzles.length;
     renderPuzzle();
   };
@@ -3331,7 +3494,7 @@ const BRAND_LOGOS = {
       return;
     }
     closeLevelsModal(false);
-    resetRun(true);
+    resetRun(true, true);
     showToast("Progress cleared");
   };
   el("btnSound").onclick = () => {
