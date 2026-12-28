@@ -3281,23 +3281,21 @@ const BRAND_LOGOS = {
   }
   :focus-visible { outline-color: var(--lab-lime); }
 
-  .timer-metric { gap: 5px; }
-  .timer-metric .lbl { font-size: 0.65rem; }
   .timer-progress-track {
-    display: inline-flex;
-    width: 42px;
-    height: 3px;
-    overflow: hidden;
-    border-radius: 2px;
-    background: rgba(194, 207, 226, 0.18);
-  }
-  .timer-progress-fill {
-    width: 100%;
-    height: 100%;
-    background: var(--lab-blue);
-    transform: scaleX(1);
-    transform-origin: left center;
-    transition: transform 180ms linear, background-color 180ms linear;
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    border-radius: 50%;
+    background: conic-gradient(
+      var(--clock-accent, var(--lab-blue)) 0deg var(--timer-angle, 360deg),
+      rgba(194, 207, 226, 0.18) var(--timer-angle, 360deg) 360deg
+    );
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+    transition: background 180ms linear;
   }
   .pace-fill { background: var(--lab-blue); }
   .pace-val { color: var(--lab-blue); }
@@ -3323,9 +3321,170 @@ const BRAND_LOGOS = {
     .file-control-row { justify-content: space-between; }
     .micro-chip { min-height: 28px; padding: 4px 7px; font-size: 0.59rem; }
     .timer-pause-indicator { font-size: 0.52rem; }
-    .timer-progress-track { width: 30px; }
     .code-line { min-height: 39px; }
   }
+
+  .hud-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+  }
+  .hud-left, .hud-right { align-items: center; gap: 7px; min-width: 0; }
+  .hud-left { grid-column: 1; justify-self: start; }
+  .hud-right { grid-column: 3; justify-self: end; margin-left: 0; flex-wrap: nowrap; }
+  .clock-column {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    min-width: 116px;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+  }
+  .clock-badge {
+    --clock-accent: var(--lab-blue);
+    --timer-angle: 360deg;
+    position: relative;
+    display: grid;
+    width: 96px;
+    height: 96px;
+    place-items: center;
+    color: var(--ink);
+    isolation: isolate;
+  }
+  .clock-face {
+    position: absolute;
+    inset: 7px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 3px;
+    padding: 8px;
+    border: 1px solid rgba(112, 198, 255, 0.28);
+    border-radius: 50%;
+    background: #171A21;
+    text-align: center;
+  }
+  .clock-icon {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: var(--clock-accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
+  .clock-time {
+    color: var(--clock-accent);
+    font: 800 1.5rem/1 var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.07em;
+  }
+  .clock-label {
+    color: var(--secondary);
+    font: 700 0.5rem/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .clock-badge[data-urgency="warning"] { --clock-accent: var(--hint-ink); }
+  .clock-badge[data-urgency="critical"],
+  .clock-badge[data-state="timeout"] { --clock-accent: var(--bug-ink); }
+  .clock-badge[data-state="timeout"] .clock-face {
+    border-color: var(--bug-ink);
+    background: #351820;
+  }
+  .clock-badge[data-state="timeout"] .clock-label { color: #FFD6DC; }
+  .clock-badge.tick .clock-face { animation: clock-tick 220ms ease-out; }
+  .clock-badge.urgent-tick .clock-face { animation: clock-tick 120ms ease-out; }
+  .clock-badge.time-up { animation: clock-buzzer-dance 720ms ease-in-out; }
+  .clock-badge.time-up::after {
+    position: absolute;
+    inset: -5px;
+    border: 2px solid var(--bug-ink);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+    animation: clock-ring-burst 680ms ease-out both;
+  }
+  @keyframes clock-tick {
+    45% { transform: scale(1.055); }
+    100% { transform: scale(1); }
+  }
+  @keyframes clock-buzzer-dance {
+    0%, 100% { transform: rotate(0) scale(1); }
+    18% { transform: rotate(-5deg) scale(1.04); }
+    38% { transform: rotate(5deg) scale(1.04); }
+    58% { transform: rotate(-3deg) scale(1.02); }
+    78% { transform: rotate(3deg) scale(1.01); }
+  }
+  @keyframes clock-ring-burst {
+    from { opacity: 0.95; transform: scale(0.94); }
+    to { opacity: 0; transform: scale(1.55); }
+  }
+  .clock-timeout-banner {
+    width: min(330px, calc(100vw - 36px));
+    padding: 9px 10px;
+    border-color: rgba(255, 104, 122, 0.75);
+    background: rgba(255, 72, 96, 0.12);
+    color: #F3CED4;
+  }
+  .clock-timeout-message {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    text-align: center;
+  }
+  .clock-timeout-message strong {
+    color: var(--bug-ink);
+    font: 800 0.78rem/1 var(--font-mono);
+    letter-spacing: 0.13em;
+  }
+  .clock-timeout-message span { font-size: 0.72rem; }
+  .clock-timeout-actions { display: flex; justify-content: center; gap: 7px; margin-top: 6px; }
+  .clock-action { min-height: 34px; padding: 6px 12px; font-size: 0.76rem; }
+  .clock-timeout-actions .btn-danger {
+    color: #FFD6DC;
+    border-color: var(--bug-ink);
+    background: rgba(255, 104, 122, 0.16);
+  }
+  @media (max-width: 759px) {
+    .hud-bar {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "clock" "left" "right";
+      gap: 9px;
+    }
+    .hud-left { grid-area: left; grid-column: 1; justify-self: center; }
+    .clock-column { grid-area: clock; grid-column: 1; min-width: 0; }
+    .clock-badge { width: 88px; height: 88px; }
+    .clock-face { inset: 6px; }
+    .clock-time { font-size: 1.36rem; }
+    .hud-right { grid-area: right; grid-column: 1; justify-self: center; }
+    .clock-timeout-banner { width: min(330px, calc(100vw - 32px)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .clock-badge.tick .clock-face,
+    .clock-badge.urgent-tick .clock-face,
+    .clock-badge.time-up,
+    .clock-badge.time-up::after {
+      animation: none !important;
+    }
+    .clock-badge.time-up .clock-face { border: 2px solid var(--bug-ink); }
+    .clock-badge.time-up .clock-label {
+      color: #FFF;
+      font-size: 0.54rem;
+      letter-spacing: 0.04em;
+    }
+  }
+  body.reduced-motion .clock-badge.tick .clock-face,
+  body.reduced-motion .clock-badge.urgent-tick .clock-face,
+  body.reduced-motion .clock-badge.time-up,
+  body.reduced-motion .clock-badge.time-up::after { animation: none !important; }
+  body.reduced-motion .clock-badge.time-up .clock-face { border: 2px solid var(--bug-ink); }
+  body.reduced-motion .clock-badge.time-up .clock-label { color: #FFF; }
 
 </style>
 </head>
@@ -3346,7 +3505,7 @@ const BRAND_LOGOS = {
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
         <span id="labSwitcherLabel">Labs</span>
       </button>
-      <button type="button" class="chrome-btn" id="btnSound" aria-label="Toggle sound effects" aria-pressed="false">
+      <button type="button" class="chrome-btn" id="btnSound" aria-label="Toggle game sounds, countdown ticks, and timeout buzzer" title="Mutes game sounds, countdown ticks, and the timeout buzzer" aria-pressed="false">
         <svg class="ico" id="soundIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
         <span id="soundLabel">Sound</span>
       </button>
@@ -3411,15 +3570,28 @@ const BRAND_LOGOS = {
           <span class="hud-metric"><span class="val" id="hudScore">0</span><span class="lbl">pts</span></span>
           <span class="hud-metric" id="hudStreakWrap"><span class="val" id="hudStreak">0</span><span class="lbl">streak</span></span>
         </div>
-        <div class="hud-right">
-          <span class="hud-metric timer-metric" aria-label="Puzzle time remaining">
-            <span class="val" id="hudTimer" role="timer" aria-live="off">0:30</span>
-            <span class="lbl" id="hudTimerLabel">left</span>
-            <span class="timer-progress-track" id="timerProgressTrack" role="progressbar" aria-label="Puzzle time remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
-              <span class="timer-progress-fill" id="timerProgressFill"></span>
-            </span>
-          </span>
+        <div class="clock-column">
+          <div class="clock-badge" id="clockBadge" data-urgency="normal" data-state="running" aria-label="Puzzle time remaining">
+            <span class="clock-ring timer-progress-track" id="timerProgressTrack" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></span>
+            <div class="clock-face">
+              <svg class="clock-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
+              <span class="clock-time" id="hudTimer" role="timer" aria-live="off">0:30</span>
+              <span class="clock-label" id="hudTimerLabel">LEFT</span>
+            </div>
+          </div>
           <span class="timer-pause-indicator" id="timerPauseIndicator" hidden>Timer paused on tab switch</span>
+          <div class="note-box timeout clock-timeout-banner" id="timeoutBox" role="alert" aria-live="assertive" hidden>
+            <div class="clock-timeout-message">
+              <strong>TIME'S UP</strong>
+              <span>Streak reset. Retry or skip to the margin note.</span>
+            </div>
+            <div class="clock-timeout-actions">
+              <button type="button" class="btn btn-secondary clock-action" id="btnRetryTop">Retry</button>
+              <button type="button" class="btn btn-danger clock-action" id="btnSkipTop">Skip</button>
+            </div>
+          </div>
+        </div>
+        <div class="hud-right">
           <span class="hud-metric"><span class="val" id="hudProgressText">1/42</span></span>
           <button type="button" class="chrome-btn hud-reset" id="btnResetQuick" aria-label="Reset game progress">Reset</button>
         </div>
@@ -3511,16 +3683,6 @@ const BRAND_LOGOS = {
             </span>
           </div>
           <div id="nudgeText"></div>
-        </div>
-
-        <div class="note-box timeout" id="timeoutBox" role="status" hidden>
-          <div class="note-head">
-            <span class="note-head-left">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 4h.01"/><path d="M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13a2 2 0 0 0-3.4-.1z"/></svg>
-              <span>Time's up</span>
-            </span>
-          </div>
-          <div>Streak reset. Retry this puzzle or skip to its margin note.</div>
         </div>
 
         <div class="note-box partial" id="partialBox" role="status">
@@ -3699,6 +3861,7 @@ const BRAND_LOGOS = {
     levelPuzzleCount: 0,
     lastDisplayedSec: -1,
     timerHandle: null,
+    urgencyTickerHandle: null,
     pauseBadgeTimer: null,
     soundMuted: false,
     reducedMotion: false,
@@ -3923,8 +4086,7 @@ const BRAND_LOGOS = {
       && (d.timedOut === true || state.puzzleElapsedMs >= questionTimeLimitSeconds() * 1000);
   }
 
-  // Synthesized audio feedback (zero external files)
-  function playTone(kind) {
+  function prepareAudio() {
     if (state.soundMuted) return;
     try {
       if (!state.audioCtx) {
@@ -3932,8 +4094,20 @@ const BRAND_LOGOS = {
         if (!Ctx) return;
         state.audioCtx = new Ctx();
       }
+      if (state.audioCtx.state === "suspended") {
+        state.audioCtx.resume().catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  // Synthesized audio feedback (zero external files)
+  function playTone(kind) {
+    if (state.soundMuted) return;
+    try {
+      prepareAudio();
       const ctx = state.audioCtx;
-      if (ctx.state === "suspended") ctx.resume();
+      if (!ctx) return;
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
       const now = ctx.currentTime;
       const beep = (freq, dur, delay = 0, type = "triangle", gainAmt = 0.08) => {
         const osc = ctx.createOscillator();
@@ -3960,6 +4134,22 @@ const BRAND_LOGOS = {
         beep(175, 0.15, 0.06, "sine", 0.06);
       } else if (kind === "hint") {
         beep(440, 0.12, 0, "sine", 0.05);
+      } else if (kind === "tick") {
+        const urgent = el("clockBadge").dataset.urgency !== "normal";
+        beep(urgent ? 880 : 620, 0.045, 0, "sine", 0.018);
+      } else if (kind === "timeout") {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(105, now + 0.32);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.055, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
       } else if (kind === "level") {
         beep(523.25, 0.14, 0, "triangle", 0.08);
         beep(659.25, 0.14, 0.09, "triangle", 0.08);
@@ -4098,7 +4288,11 @@ const BRAND_LOGOS = {
     const hasAttempts = Object.values(state.puzzleRecords).some(
       (record) => record.attempts > 0 || record.status === "in-progress" || record.status === "skipped"
     );
-    const hasProgress = solvedCount > 0 || hasAttempts || state.levelIdx > 0 || state.puzzleIdx > 0;
+    const hasProgress = solvedCount > 0
+      || hasAttempts
+      || state.levelIdx > 0
+      || state.puzzleIdx > 0
+      || state.timerPuzzleId === currentPuzzle().id;
     el("btnResume").hidden = !hasProgress || solvedCount >= totalPuzzlesCount();
     if (solvedCount > 0) {
       el("btnResume").textContent = `Resume (${solvedCount}/${totalPuzzlesCount()})`;
@@ -4115,12 +4309,50 @@ const BRAND_LOGOS = {
     renderLevelRows("coverLevelGrid", (idx) => startLevel(idx, true));
   }
 
-  // Timer: DOM text updates only when whole second changes; bar uses scaleX
+  function stopUrgencyTicker() {
+    if (state.urgencyTickerHandle) {
+      clearInterval(state.urgencyTickerHandle);
+      state.urgencyTickerHandle = null;
+    }
+  }
+
+  function pulseClock(urgent = false) {
+    const clock = el("clockBadge");
+    clock.classList.remove("tick", "urgent-tick");
+    void clock.offsetWidth;
+    clock.classList.add(urgent ? "urgent-tick" : "tick");
+  }
+
+  function syncUrgencyTicker(urgent) {
+    if (
+      !urgent
+      || document.hidden
+      || state.currentSolved
+      || state.currentSkipped
+      || state.timedOut
+      || !el("screenGame").classList.contains("active")
+    ) {
+      stopUrgencyTicker();
+      return;
+    }
+    if (state.urgencyTickerHandle) return;
+    state.urgencyTickerHandle = setInterval(() => {
+      if (remainingPuzzleMs() <= 0 || remainingPuzzleMs() > 5000) {
+        stopUrgencyTicker();
+        return;
+      }
+      pulseClock(true);
+      playTone("tick");
+    }, 500);
+  }
+
+  // Timer: DOM text updates only when whole seconds change; ring tracks remaining time.
   function stopTimer() {
     if (state.timerHandle) {
       clearInterval(state.timerHandle);
       state.timerHandle = null;
     }
+    stopUrgencyTicker();
     if (state.puzzleStartMs) {
       state.puzzleElapsedMs += Date.now() - state.puzzleStartMs;
       state.puzzleStartMs = 0;
@@ -4150,21 +4382,35 @@ const BRAND_LOGOS = {
     const remainingSeconds = Math.ceil(remaining / 1000);
     const ratio = Math.max(0, Math.min(1, remaining / (questionTimeLimitSeconds() * 1000)));
     const bonus = currentSpeedBonus();
+    const previousSecond = state.lastDisplayedSec;
+    const urgent = remaining > 0 && remaining <= 5000 && !state.currentSolved && !state.currentSkipped;
+    const clock = el("clockBadge");
+    clock.dataset.urgency = state.timedOut || (urgent && remaining <= 3000)
+      ? "critical"
+      : urgent ? "warning" : "normal";
+    clock.dataset.state = state.timedOut
+      ? "timeout"
+      : state.currentSolved || state.currentSkipped ? "paused" : "running";
+    clock.style.setProperty("--timer-angle", `${(ratio * 360).toFixed(2)}deg`);
+    el("hudTimerLabel").textContent = state.timedOut
+      ? "TIME'S UP"
+      : state.currentSolved || state.currentSkipped ? "PAUSED"
+      : urgent ? "HURRY" : "LEFT";
 
     if (remainingSeconds !== state.lastDisplayedSec) {
       state.lastDisplayedSec = remainingSeconds;
       el("hudTimer").textContent = formatTime(remainingSeconds);
-      el("hudTimerLabel").textContent = "left";
       el("paceBonusVal").textContent = bonus > 0 ? `+${bonus}` : "+0";
       el("paceLabel").textContent = "Speed bonus";
       el("timerProgressTrack").setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
       saveProgress();
+      if (previousSecond >= 0 && remainingSeconds < previousSecond && remaining > 0 && !state.timedOut) {
+        pulseClock(urgent);
+        if (urgent) playTone("tick");
+      }
     }
-    const fill = el("paceFill");
-    fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
-    el("timerProgressFill").style.transform = `scaleX(${ratio.toFixed(4)})`;
-    el("timerProgressFill").style.backgroundColor =
-      ratio > 0.25 ? "var(--brand-cyan)" : "var(--hint-ink)";
+    el("paceFill").style.transform = `scaleX(${ratio.toFixed(4)})`;
+    syncUrgencyTicker(urgent);
   }
 
   function startTimer() {
@@ -4213,13 +4459,15 @@ const BRAND_LOGOS = {
     el("timeoutBox").hidden = false;
     el("timeoutBox").classList.add("show");
     el("btnHint").hidden = true;
-    el("btnRetry").hidden = false;
-    el("btnNextLabel").textContent = "Skip";
-    el("btnNext").className = "btn btn-secondary";
-    el("btnNext").hidden = false;
+    el("btnRetry").hidden = true;
+    el("btnNext").hidden = true;
+    el("btnRetryTop").hidden = false;
+    el("btnSkipTop").hidden = false;
+    el("clockBadge").classList.add("time-up");
     updateHUD();
     updateTimerUI();
     saveProgress();
+    playTone("timeout");
     showToast("Time's up — streak reset. Retry or skip.");
   }
 
@@ -4314,6 +4562,8 @@ const BRAND_LOGOS = {
       el(id).classList.remove("show");
       if (id === "skipReveal" || id === "timeoutBox") el(id).hidden = true;
     }
+    el("btnRetryTop").hidden = true;
+    el("btnSkipTop").hidden = true;
   }
 
   function renderComparedOutputs(expected, actual) {
@@ -4418,6 +4668,8 @@ const BRAND_LOGOS = {
       && !state.currentSolved
       && state.timerPuzzleId === p.id
       && state.timedOut;
+    el("clockBadge").classList.remove("tick", "urgent-tick");
+    el("clockBadge").classList.toggle("time-up", state.timedOut);
     record.selectedLines = [...state.foundInCurrent];
     if (state.foundInCurrent.length) record.status = "in-progress";
     state.hintUsedCurrent = record.hintUsed;
@@ -4481,6 +4733,8 @@ const BRAND_LOGOS = {
     el("btnHint").disabled = state.hintUsedCurrent;
     el("btnHint").hidden = false;
     el("btnRetry").hidden = true;
+    el("btnRetryTop").hidden = true;
+    el("btnSkipTop").hidden = true;
     el("btnNextLabel").textContent = "Skip";
     el("btnNext").hidden = false;
     el("btnNext").className = "btn btn-secondary";
@@ -4489,8 +4743,10 @@ const BRAND_LOGOS = {
     } else if (state.timedOut) {
       el("timeoutBox").hidden = false;
       el("timeoutBox").classList.add("show");
-      el("btnRetry").hidden = false;
+      el("btnRetryTop").hidden = false;
+      el("btnSkipTop").hidden = false;
       el("btnHint").hidden = true;
+      el("btnNext").hidden = true;
       el("btnNextLabel").textContent = "Skip";
       el("btnNext").className = "btn btn-secondary";
     } else if (state.hintUsedCurrent) {
@@ -4699,6 +4955,7 @@ const BRAND_LOGOS = {
   }
 
   function startLevel(idx, freshTimer = true) {
+    prepareAudio();
     state.levelIdx = idx;
     state.puzzleIdx = 0;
     preparePuzzleForReplay(0);
@@ -4730,6 +4987,8 @@ const BRAND_LOGOS = {
       state.foundInCurrent = [];
       record.selectedLines = [];
       stopTimer();
+      el("clockBadge").classList.remove("time-up", "tick", "urgent-tick");
+      updateTimerUI();
       hideFeedbackBoxes();
       for (const line of document.querySelectorAll(".code-line")) {
         line.disabled = true;
@@ -4743,6 +5002,7 @@ const BRAND_LOGOS = {
       el("skipReveal").hidden = false;
       el("skipReveal").classList.add("show");
       el("btnRetry").hidden = true;
+      el("btnNext").hidden = false;
       el("btnNextLabel").textContent = "Continue";
       el("btnNext").className = "btn btn-primary";
       saveProgress();
@@ -4936,6 +5196,13 @@ const BRAND_LOGOS = {
     state.puzzleElapsedMs = 0;
     state.puzzleStartMs = 0;
     state.nudgeCounter = 0;
+    el("clockBadge").classList.remove("time-up", "tick", "urgent-tick");
+    el("clockBadge").dataset.urgency = "normal";
+    el("clockBadge").dataset.state = "running";
+    el("clockBadge").style.setProperty("--timer-angle", "360deg");
+    hideFeedbackBoxes();
+    el("btnRetry").hidden = true;
+    el("btnNext").hidden = false;
     state.bestSavedScore = clearAll ? 0 : state.bestSavedScore;
     if (clearAll) clearSavedProgress();
     else saveProgress();
@@ -4944,8 +5211,6 @@ const BRAND_LOGOS = {
     el("hudTimer").textContent = formatTime(resetTime);
     el("hudTimerLabel").textContent = "left";
     el("timerProgressTrack").setAttribute("aria-valuenow", "100");
-    el("timerProgressFill").style.transform = "scaleX(1)";
-    el("timerProgressFill").style.backgroundColor = "var(--brand-cyan)";
     el("paceFill").style.transform = "scaleX(1)";
     el("paceBonusVal").textContent = `+${GAME_DATA.scoring.maxSpeedBonus}`;
     el("paceLabel").textContent = "Speed bonus";
@@ -5004,6 +5269,7 @@ const BRAND_LOGOS = {
   };
   el("btnStart").onclick = () => startLevel(0, true);
   el("btnResume").onclick = () => {
+    prepareAudio();
     state.levelStartMs = Date.now();
     state.levelFirstTry = currentLevel().puzzles.filter((p) => state.solvedIds[p.id]?.firstTry).length;
     state.levelPuzzleCount = currentLevel().puzzles.length;
@@ -5011,6 +5277,8 @@ const BRAND_LOGOS = {
   };
   el("btnHint").onclick = onUseHint;
   el("btnRetry").onclick = onRetryPuzzle;
+  el("btnRetryTop").onclick = onRetryPuzzle;
+  el("btnSkipTop").onclick = onNext;
   el("btnNext").onclick = onNext;
   el("btnMissedOnly").onclick = () => setMissedOnly(!state.missedOnly);
   el("btnNextLevel").onclick = () => startLevel(state.levelIdx + 1, true);
@@ -5038,6 +5306,7 @@ const BRAND_LOGOS = {
   el("btnSound").onclick = () => {
     state.soundMuted = !state.soundMuted;
     syncSoundBtn();
+    prepareAudio();
     saveProgress();
   };
 
