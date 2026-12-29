@@ -24,7 +24,7 @@ const GAME_DATA = {
     "title": "Debug the Lab",
     "subtitle": "Each snippet runs with zero syntax errors and still prints the wrong answer. Read the test slip and tap the line that breaks the logic.",
     "edition": "Python 3 field edition",
-    "version": "1.2.0"
+    "version": "1.3.0"
   },
   "club": {
     "name": "GWiST",
@@ -590,6 +590,236 @@ const GAME_DATA = {
             "explanation": "price - tax subtracts the tax like a discount. Add it with price + tax.",
             "fix": "return round(price + tax, 2)"
           }
+        ],
+        "set-d": [
+          {
+            "id": "d-basics-1",
+            "title": "Off by One Slice",
+            "concept": "Off-by-one",
+            "lines": [
+              "def first_k(nums, k):",
+              "    return nums[:k - 1]"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "first_k([10, 20, 30, 40], k=3)",
+            "expected": "[10, 20, 30]",
+            "actual": "[10, 20]",
+            "hint": "Remember that Python slices exclude the stop index.",
+            "explanation": "nums[:k - 1] returns only k - 1 items. Use nums[:k] to take exactly k items.",
+            "fix": "return nums[:k]"
+          },
+          {
+            "id": "d-basics-2",
+            "title": "Extra Dollar Start",
+            "concept": "Wrong initialisation",
+            "lines": [
+              "def total_bill(items):",
+              "    bill = 10",
+              "    for price in items:",
+              "        bill += price",
+              "    return bill"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "total_bill([15, 25])",
+            "expected": "40",
+            "actual": "50",
+            "hint": "Check the starting balance before any items are added.",
+            "explanation": "bill starts at 10 instead of 0, adding an extra 10 to every order. Initialize bill = 0.",
+            "fix": "bill = 0"
+          },
+          {
+            "id": "d-basics-3",
+            "title": "Remainder Mix-up",
+            "concept": "Wrong operator",
+            "lines": [
+              "def is_multiple_of_5(n):",
+              "    return (n // 5) == 0"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "is_multiple_of_5(15)",
+            "expected": "True",
+            "actual": "False",
+            "hint": "Which operator checks what is left over after dividing?",
+            "explanation": "n // 5 is 3 (the quotient), not 0. Use modulo % to check n % 5 == 0.",
+            "fix": "return (n % 5) == 0"
+          },
+          {
+            "id": "d-basics-4",
+            "title": "Inverted Ratio",
+            "concept": "Swapped variables",
+            "lines": [
+              "def density(mass, volume):",
+              "    return round(volume / mass, 2)"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "density(mass=20, volume=4)",
+            "expected": "5.0",
+            "actual": "0.2",
+            "hint": "Density is mass divided by volume.",
+            "explanation": "The numerator and denominator are swapped. Compute mass / volume.",
+            "fix": "return round(mass / volume, 2)"
+          },
+          {
+            "id": "d-basics-5",
+            "title": "Unbracketed Mean",
+            "concept": "Operator precedence",
+            "lines": [
+              "def mean_three(a, b, c):",
+              "    return round(a + b + c / 3, 2)"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "mean_three(3, 6, 9)",
+            "expected": "6.0",
+            "actual": "12.0",
+            "hint": "Only one variable is currently being divided by 3.",
+            "explanation": "Division runs before addition, so only c is divided by 3. Wrap (a + b + c) in parentheses.",
+            "fix": "return round((a + b + c) / 3, 2)"
+          },
+          {
+            "id": "d-basics-6",
+            "title": "Losing Score",
+            "concept": "Wrong operator",
+            "lines": [
+              "def bonus_points(base, extra):",
+              "    return base * extra"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "bonus_points(base=10, extra=5)",
+            "expected": "15",
+            "actual": "50",
+            "hint": "Should bonus points be added or multiplied?",
+            "explanation": "base * extra multiplies instead of adding. Use base + extra.",
+            "fix": "return base + extra"
+          }
+        ],
+        "set-e": [
+          {
+            "id": "e-basics-1",
+            "title": "Short Countdown",
+            "concept": "Off-by-one",
+            "lines": [
+              "def first_evens(n):",
+              "    return [2 * i for i in range(1, n)]"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "first_evens(4)  # 2, 4, 6, 8",
+            "expected": "[2, 4, 6, 8]",
+            "actual": "[2, 4, 6]",
+            "hint": "Check whether range(1, n) includes n.",
+            "explanation": "range(1, 4) stops at 3, giving only three even numbers. Use range(1, n + 1).",
+            "fix": "return [2 * i for i in range(1, n + 1)]"
+          },
+          {
+            "id": "e-basics-2",
+            "title": "Zero Factor",
+            "concept": "Wrong initialisation",
+            "lines": [
+              "def pow_int(base, exp):",
+              "    ans = 0",
+              "    for _ in range(exp):",
+              "        ans *= base",
+              "    return ans"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "pow_int(3, 3)",
+            "expected": "27",
+            "actual": "0",
+            "hint": "What happens when you repeatedly multiply starting from 0?",
+            "explanation": "0 multiplied by anything stays 0. Initialize ans = 1.",
+            "fix": "ans = 1"
+          },
+          {
+            "id": "e-basics-3",
+            "title": "Divisible by 3 Check",
+            "concept": "Wrong operator",
+            "lines": [
+              "def is_div3(n):",
+              "    return (n / 3) == 0"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "is_div3(9)",
+            "expected": "True",
+            "actual": "False",
+            "hint": "Use the operator that computes remainder.",
+            "explanation": "9 / 3 is 3.0, not 0. Use modulo %: n % 3 == 0.",
+            "fix": "return (n % 3) == 0"
+          },
+          {
+            "id": "e-basics-4",
+            "title": "Wrong Tip Order",
+            "concept": "Swapped variables",
+            "lines": [
+              "def percent_of(part, whole):",
+              "    return round(whole * 100 / part, 1)"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "percent_of(part=25, whole=200)",
+            "expected": "12.5",
+            "actual": "800.0",
+            "hint": "Check which value belongs in the numerator.",
+            "explanation": "part and whole are swapped. Compute part * 100 / whole.",
+            "fix": "return round(part * 100 / whole, 1)"
+          },
+          {
+            "id": "e-basics-5",
+            "title": "Mixed Order Math",
+            "concept": "Operator precedence",
+            "lines": [
+              "def c_to_f(c):",
+              "    return round(c + 32 * 9 / 5, 1)"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "c_to_f(0)",
+            "expected": "32.0",
+            "actual": "57.6",
+            "hint": "Only c should be multiplied by 9 / 5.",
+            "explanation": "32 was multiplied by 9 / 5 instead of c. Compute c * 9 / 5 + 32.",
+            "fix": "return round(c * 9 / 5 + 32, 1)"
+          },
+          {
+            "id": "e-basics-6",
+            "title": "Last One Wins",
+            "concept": "Wrong assignment",
+            "lines": [
+              "def sum_positive(nums):",
+              "    s = 0",
+              "    for x in nums:",
+              "        if x > 0:",
+              "            s = x",
+              "    return s"
+            ],
+            "bugLines": [
+              5
+            ],
+            "input": "sum_positive([3, -1, 4])",
+            "expected": "7",
+            "actual": "4",
+            "hint": "Look at whether s accumulates or gets replaced.",
+            "explanation": "s = x overwrites the sum with 4 instead of adding it. Use s += x.",
+            "fix": "s += x"
+          }
         ]
       }
     },
@@ -1131,6 +1361,260 @@ const GAME_DATA = {
             "hint": "Look at whether line 5 runs even after line 4 matched.",
             "explanation": "Line 5 is a separate 'if' rather than 'elif', so 38 >= 15 overwrites 'hot' with 'mild'.",
             "fix": "elif c >= 15:"
+          }
+        ],
+        "set-d": [
+          {
+            "id": "d-cond-1",
+            "title": "Weekend Check",
+            "concept": "and / or mix-up",
+            "lines": [
+              "def is_weekend(day):",
+              "    if day == 'Sat' and day == 'Sun':",
+              "        return True",
+              "    return False"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "is_weekend('Sun')",
+            "expected": "True",
+            "actual": "False",
+            "hint": "Can a single day string equal two different values at once?",
+            "explanation": "A day cannot be both 'Sat' and 'Sun' simultaneously. Use 'or'.",
+            "fix": "if day == 'Sat' or day == 'Sun':"
+          },
+          {
+            "id": "d-cond-2",
+            "title": "Reversed Lock",
+            "concept": "Inverted condition",
+            "lines": [
+              "def can_edit(is_locked):",
+              "    if is_locked:",
+              "        return True",
+              "    return False"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "can_edit(is_locked=True)",
+            "expected": "False",
+            "actual": "True",
+            "hint": "Should editing be allowed when the file is locked?",
+            "explanation": "The condition allows editing when locked. Check 'if not is_locked:'.",
+            "fix": "if not is_locked:"
+          },
+          {
+            "id": "d-cond-3",
+            "title": "Hidden Premium",
+            "concept": "Branch ordering",
+            "lines": [
+              "def plan_name(months):",
+              "    if months >= 1:",
+              "        return 'starter'",
+              "    elif months >= 12:",
+              "        return 'annual'",
+              "    return 'trial'"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "plan_name(12)",
+            "expected": "'annual'",
+            "actual": "'starter'",
+            "hint": "Which branch intercepts 12 before the annual check?",
+            "explanation": "12 >= 1 matches first and returns 'starter'. Put the higher threshold (>= 12) before >= 1.",
+            "fix": "if months >= 12: return 'annual'  # check before >= 1"
+          },
+          {
+            "id": "d-cond-4",
+            "title": "Free Age Limit",
+            "concept": "Missing edge case",
+            "lines": [
+              "def museum_fee(age):",
+              "    if age < 5:",
+              "        return 0",
+              "    return 150"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "museum_fee(5)  # ages 5 and under are free",
+            "expected": "0",
+            "actual": "150",
+            "hint": "Check the exact boundary at age 5.",
+            "explanation": "age < 5 excludes 5-year-olds. Use age <= 5 to include the boundary.",
+            "fix": "if age <= 5:"
+          },
+          {
+            "id": "d-cond-5",
+            "title": "Always Positive",
+            "concept": "Zero edge case",
+            "lines": [
+              "def sign_label(n):",
+              "    if n >= 0:",
+              "        return 'positive'",
+              "    return 'negative'"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "sign_label(0)",
+            "expected": "'zero'",
+            "actual": "'positive'",
+            "hint": "What happens when n is neither positive nor negative?",
+            "explanation": "n >= 0 lumps 0 in with positive numbers. Check n > 0 and add an explicit branch for n == 0.",
+            "fix": "if n > 0: return 'positive'\nelif n == 0: return 'zero'"
+          },
+          {
+            "id": "d-cond-6",
+            "title": "Clobbered Status",
+            "concept": "if vs elif",
+            "lines": [
+              "def battery_status(pct):",
+              "    msg = 'low'",
+              "    if pct >= 80:",
+              "        msg = 'full'",
+              "    if pct >= 20:",
+              "        msg = 'ok'",
+              "    return msg"
+            ],
+            "bugLines": [
+              5
+            ],
+            "input": "battery_status(95)",
+            "expected": "'full'",
+            "actual": "'ok'",
+            "hint": "Watch whether line 5 overwrites line 4.",
+            "explanation": "Because line 5 is a separate 'if', 95 >= 20 overwrites 'full' with 'ok'. Use 'elif'.",
+            "fix": "elif pct >= 20:"
+          }
+        ],
+        "set-e": [
+          {
+            "id": "e-cond-1",
+            "title": "Out of Bounds Gate",
+            "concept": "and / or mix-up",
+            "lines": [
+              "def out_of_range(x):",
+              "    if x < 0 and x > 100:",
+              "        return True",
+              "    return False"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "out_of_range(150)",
+            "expected": "True",
+            "actual": "False",
+            "hint": "Can a single number be both negative and greater than 100?",
+            "explanation": "No number satisfies both at once. Use 'or' to catch either side outside [0, 100].",
+            "fix": "if x < 0 or x > 100:"
+          },
+          {
+            "id": "e-cond-2",
+            "title": "Backward Alert",
+            "concept": "Inverted condition",
+            "lines": [
+              "def needs_charge(pct):",
+              "    if pct > 20:",
+              "        return True",
+              "    return False"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "needs_charge(15)  # alert at 20% or below",
+            "expected": "True",
+            "actual": "False",
+            "hint": "Check the direction of the comparison operator.",
+            "explanation": "pct > 20 alerts when the battery is full instead of low. Use pct <= 20.",
+            "fix": "if pct <= 20:"
+          },
+          {
+            "id": "e-cond-3",
+            "title": "Blocked Gold",
+            "concept": "Branch ordering",
+            "lines": [
+              "def medal(rank):",
+              "    if rank <= 3:",
+              "        return 'bronze'",
+              "    elif rank == 1:",
+              "        return 'gold'",
+              "    return 'none'"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "medal(1)",
+            "expected": "'gold'",
+            "actual": "'bronze'",
+            "hint": "Which branch catches rank 1 before the gold check runs?",
+            "explanation": "1 <= 3 is True first, so it returns 'bronze' and skips rank == 1. Check rank == 1 first.",
+            "fix": "if rank == 1: return 'gold'  # check before <= 3"
+          },
+          {
+            "id": "e-cond-4",
+            "title": "Adult Cutoff",
+            "concept": "Missing edge case",
+            "lines": [
+              "def can_vote(age):",
+              "    if age > 18:",
+              "        return True",
+              "    return False"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "can_vote(18)",
+            "expected": "True",
+            "actual": "False",
+            "hint": "Look at what happens at the exact voting age.",
+            "explanation": "age > 18 excludes 18-year-olds. Use age >= 18.",
+            "fix": "if age >= 18:"
+          },
+          {
+            "id": "e-cond-5",
+            "title": "Always Rejected",
+            "concept": "De Morgan's trap",
+            "lines": [
+              "def not_admin(role):",
+              "    if role != 'admin' or role != 'owner':",
+              "        return True",
+              "    return False"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "not_admin('admin')",
+            "expected": "False",
+            "actual": "True",
+            "hint": "If role is 'admin', is it still not equal to 'owner'?",
+            "explanation": "'!= admin or != owner' is always True. Change 'or' to 'and'.",
+            "fix": "if role != 'admin' and role != 'owner':"
+          },
+          {
+            "id": "e-cond-6",
+            "title": "Lost Tier",
+            "concept": "if vs elif",
+            "lines": [
+              "def level_tag(xp):",
+              "    tag = 'new'",
+              "    if xp >= 1000:",
+              "        tag = 'pro'",
+              "    if xp >= 200:",
+              "        tag = 'mid'",
+              "    return tag"
+            ],
+            "bugLines": [
+              5
+            ],
+            "input": "level_tag(1500)",
+            "expected": "'pro'",
+            "actual": "'mid'",
+            "hint": "Check if line 5 overwrites tag after line 4 matched.",
+            "explanation": "Because line 5 is 'if' instead of 'elif', 1500 >= 200 overwrites 'pro' with 'mid'.",
+            "fix": "elif xp >= 200:"
           }
         ]
       }
@@ -1687,6 +2171,274 @@ const GAME_DATA = {
             "explanation": "n = 0 sits outside the outer loop, so 'dog' adds onto 'cat's count. Reset n = 0 inside 'for w in words:'.",
             "fix": "for w in words:\n    n = 0"
           }
+        ],
+        "set-d": [
+          {
+            "id": "d-loops-1",
+            "title": "Wiped Tally",
+            "concept": "Accumulator reset",
+            "lines": [
+              "def count_spaces(text):",
+              "    for ch in text:",
+              "        spaces = 0",
+              "        if ch == ' ':",
+              "            spaces += 1",
+              "    return spaces"
+            ],
+            "bugLines": [
+              3
+            ],
+            "input": "count_spaces('a b c ')",
+            "expected": "3",
+            "actual": "1",
+            "hint": "Check whether spaces keeps its count between letters.",
+            "explanation": "spaces = 0 resets every iteration, so only the trailing space is counted. Move spaces = 0 above the loop.",
+            "fix": "spaces = 0  # before the loop"
+          },
+          {
+            "id": "d-loops-2",
+            "title": "First Item Only",
+            "concept": "Early return",
+            "lines": [
+              "def any_even(nums):",
+              "    for x in nums:",
+              "        if x % 2 == 0:",
+              "            return True",
+              "        return False"
+            ],
+            "bugLines": [
+              5
+            ],
+            "input": "any_even([3, 8, 5])",
+            "expected": "True",
+            "actual": "False",
+            "hint": "Check the indentation of return False.",
+            "explanation": "return False is inside the loop, stopping after checking 3 before ever reaching 8. Unindent it.",
+            "fix": "    return False  # after the loop"
+          },
+          {
+            "id": "d-loops-3",
+            "title": "Frozen Counter",
+            "concept": "Infinite loop",
+            "lines": [
+              "def count_up(limit):",
+              "    i = 0",
+              "    while i < limit:",
+              "        i -= 1",
+              "    return i"
+            ],
+            "bugLines": [
+              4
+            ],
+            "input": "count_up(4)",
+            "expected": "4",
+            "actual": "Infinite loop (i goes negative)",
+            "hint": "Is i moving toward limit or away from it?",
+            "explanation": "i -= 1 moves downward forever so i < limit stays True. Use i += 1.",
+            "fix": "i += 1"
+          },
+          {
+            "id": "d-loops-4",
+            "title": "Skipped Odds",
+            "concept": "Mutating while looping",
+            "lines": [
+              "def remove_odds(nums):",
+              "    for x in nums:",
+              "        if x % 2 == 1:",
+              "            nums.remove(x)",
+              "    return nums"
+            ],
+            "bugLines": [
+              4
+            ],
+            "input": "remove_odds([1, 3, 2])",
+            "expected": "[2]",
+            "actual": "[3, 2]",
+            "hint": "Deleting an element shifts the remaining elements left during iteration.",
+            "explanation": "Removing 1 shifts 3 into index 0, so the loop skips straight to 2. Filter into a new list instead.",
+            "fix": "return [x for x in nums if x % 2 == 0]"
+          },
+          {
+            "id": "d-loops-5",
+            "title": "Stopped Too Soon",
+            "concept": "Premature break",
+            "lines": [
+              "def collect_big(nums):",
+              "    out = []",
+              "    for x in nums:",
+              "        if x >= 10:",
+              "            out.append(x)",
+              "            break",
+              "    return out"
+            ],
+            "bugLines": [
+              6
+            ],
+            "input": "collect_big([5, 12, 20])",
+            "expected": "[12, 20]",
+            "actual": "[12]",
+            "hint": "Should the loop exit after the first match?",
+            "explanation": "break halts after appending 12, missing 20. Remove break.",
+            "fix": "# remove break"
+          },
+          {
+            "id": "d-loops-6",
+            "title": "Running Group Sum",
+            "concept": "Stale outer accumulator",
+            "lines": [
+              "def group_totals(groups):",
+              "    totals = []",
+              "    s = 0",
+              "    for g in groups:",
+              "        for x in g:",
+              "            s += x",
+              "        totals.append(s)",
+              "    return totals"
+            ],
+            "bugLines": [
+              3
+            ],
+            "input": "group_totals([[2, 3], [4]])",
+            "expected": "[5, 4]",
+            "actual": "[5, 9]",
+            "hint": "Should s reset at the start of every group?",
+            "explanation": "s = 0 is outside the outer loop, so the second group keeps adding onto 5. Reset s = 0 inside 'for g in groups:'.",
+            "fix": "for g in groups:\n    s = 0"
+          }
+        ],
+        "set-e": [
+          {
+            "id": "e-loops-1",
+            "title": "Forgotten Matches",
+            "concept": "Accumulator reset",
+            "lines": [
+              "def count_digits(s):",
+              "    for ch in s:",
+              "        digits = 0",
+              "        if ch.isdigit():",
+              "            digits += 1",
+              "    return digits"
+            ],
+            "bugLines": [
+              3
+            ],
+            "input": "count_digits('a1b2')",
+            "expected": "2",
+            "actual": "1",
+            "hint": "Where is digits reset?",
+            "explanation": "digits = 0 runs on every character, so only the last character counts. Move it above the loop.",
+            "fix": "digits = 0  # before the for loop"
+          },
+          {
+            "id": "e-loops-2",
+            "title": "Quits on First Pass",
+            "concept": "Early return",
+            "lines": [
+              "def all_even(nums):",
+              "    for x in nums:",
+              "        if x % 2 != 0:",
+              "            return False",
+              "        return True"
+            ],
+            "bugLines": [
+              5
+            ],
+            "input": "all_even([2, 3, 4])",
+            "expected": "False",
+            "actual": "True",
+            "hint": "Watch the indentation of return True.",
+            "explanation": "return True is inside the loop, returning after checking only 2. Unindent it.",
+            "fix": "    return True  # aligned with 'for'"
+          },
+          {
+            "id": "e-loops-3",
+            "title": "Stuck on Ten",
+            "concept": "Infinite loop",
+            "lines": [
+              "def shrink(n):",
+              "    while n > 1:",
+              "        n = n + 2",
+              "    return n"
+            ],
+            "bugLines": [
+              3
+            ],
+            "input": "shrink(5)",
+            "expected": "1",
+            "actual": "Infinite loop (n keeps growing)",
+            "hint": "Is n getting closer to <= 1?",
+            "explanation": "n + 2 increases n forever. Subtract instead: n = n - 2.",
+            "fix": "n = n - 2"
+          },
+          {
+            "id": "e-loops-4",
+            "title": "Missed Short Words",
+            "concept": "Mutating while looping",
+            "lines": [
+              "def drop_short(words):",
+              "    for w in words:",
+              "        if len(w) < 3:",
+              "            words.remove(w)",
+              "    return words"
+            ],
+            "bugLines": [
+              4
+            ],
+            "input": "drop_short(['a', 'hi', 'lab'])",
+            "expected": "['lab']",
+            "actual": "['hi', 'lab']",
+            "hint": "Deleting during iteration skips the next shifted item.",
+            "explanation": "Removing 'a' shifts 'hi' into index 0, so the loop skips 'hi'. Filter into a new list instead.",
+            "fix": "return [w for w in words if len(w) >= 3]"
+          },
+          {
+            "id": "e-loops-5",
+            "title": "Stopped at First Hit",
+            "concept": "Premature break",
+            "lines": [
+              "def last_even(nums):",
+              "    ans = None",
+              "    for x in nums:",
+              "        if x % 2 == 0:",
+              "            ans = x",
+              "            break",
+              "    return ans"
+            ],
+            "bugLines": [
+              6
+            ],
+            "input": "last_even([2, 3, 8])",
+            "expected": "8",
+            "actual": "2",
+            "hint": "Should the loop exit as soon as it sees the first even number?",
+            "explanation": "break stops at 2 instead of continuing to 8. Remove break.",
+            "fix": "# remove break"
+          },
+          {
+            "id": "e-loops-6",
+            "title": "Growing Max",
+            "concept": "Stale outer variable",
+            "lines": [
+              "def row_maxes(grid):",
+              "    out = []",
+              "    best = 0",
+              "    for row in grid:",
+              "        for x in row:",
+              "            if x > best:",
+              "                best = x",
+              "        out.append(best)",
+              "    return out"
+            ],
+            "bugLines": [
+              3
+            ],
+            "input": "row_maxes([[9, 2], [3, 4]])",
+            "expected": "[9, 4]",
+            "actual": "[9, 9]",
+            "hint": "Should best carry over from row 1 into row 2?",
+            "explanation": "best stays 9 from the first row. Reset best = 0 inside 'for row in grid:'.",
+            "fix": "for row in grid:\n    best = 0"
+          }
         ]
       }
     },
@@ -2184,6 +2936,238 @@ const GAME_DATA = {
             "hint": "What does looping directly over a dict yield?",
             "explanation": "Iterating over a dict loops over its keys (1 and 2), not its values (10 and 20). Use d.values().",
             "fix": "for v in d.values():"
+          }
+        ],
+        "set-d": [
+          {
+            "id": "d-str-1",
+            "title": "Every Other Missed",
+            "concept": "Slice step",
+            "lines": [
+              "def every_second(word):",
+              "    return word[::1]"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "every_second('abcdef')",
+            "expected": "'ace'",
+            "actual": "'abcdef'",
+            "hint": "Check the step size in the slice.",
+            "explanation": "A step of 1 takes every character. Use word[::2] to skip every other character.",
+            "fix": "return word[::2]"
+          },
+          {
+            "id": "d-str-2",
+            "title": "Capitalized Check",
+            "concept": "Case sensitivity",
+            "lines": [
+              "def starts_with_p(name):",
+              "    return name.startswith('p')"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "starts_with_p('Plaksha')  # case-insensitive",
+            "expected": "True",
+            "actual": "False",
+            "hint": "Compare uppercase 'P' with lowercase 'p'.",
+            "explanation": "startswith('p') fails on 'Plaksha' because of casing. Lowercase first: name.lower().startswith('p').",
+            "fix": "return name.lower().startswith('p')"
+          },
+          {
+            "id": "d-str-3",
+            "title": "Overwritten Count",
+            "concept": "Dict overwrite",
+            "lines": [
+              "def word_freq(words):",
+              "    freq = {}",
+              "    for w in words:",
+              "        freq[w] = 1",
+              "    return freq"
+            ],
+            "bugLines": [
+              4
+            ],
+            "input": "word_freq(['lab', 'lab', 'bug'])",
+            "expected": "{'lab': 2, 'bug': 1}",
+            "actual": "{'lab': 1, 'bug': 1}",
+            "hint": "What happens the second time 'lab' appears?",
+            "explanation": "freq[w] = 1 resets the count every time. Increment with freq.get(w, 0) + 1.",
+            "fix": "freq[w] = freq.get(w, 0) + 1"
+          },
+          {
+            "id": "d-str-4",
+            "title": "Nested Tag List",
+            "concept": "append vs extend",
+            "lines": [
+              "def add_tags(tags, extra):",
+              "    out = list(tags)",
+              "    out.append(extra)",
+              "    return out"
+            ],
+            "bugLines": [
+              3
+            ],
+            "input": "add_tags(['py'], ['ml', 'ai'])",
+            "expected": "['py', 'ml', 'ai']",
+            "actual": "['py', ['ml', 'ai']]",
+            "hint": "Compare adding a list as one element vs adding its items.",
+            "explanation": "append() inserts the list itself as a nested element. Use extend(extra) to flatten its elements in.",
+            "fix": "out.extend(extra)"
+          },
+          {
+            "id": "d-str-5",
+            "title": "Untrimmed Email",
+            "concept": "String immutability",
+            "lines": [
+              "def norm_email(addr):",
+              "    addr.strip().lower()",
+              "    return addr"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "norm_email('  A@B.EDU  ')",
+            "expected": "'a@b.edu'",
+            "actual": "'  A@B.EDU  '",
+            "hint": "Strings never mutate in place in Python.",
+            "explanation": "The cleaned string returned by strip().lower() was discarded. Assign it back to addr.",
+            "fix": "addr = addr.strip().lower()"
+          },
+          {
+            "id": "d-str-6",
+            "title": "Split on Wrong Char",
+            "concept": "Wrong delimiter",
+            "lines": [
+              "def csv_parts(line):",
+              "    return line.split(' ')"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "csv_parts('a,b,c')",
+            "expected": "['a', 'b', 'c']",
+            "actual": "['a,b,c']",
+            "hint": "What character separates values in 'a,b,c'?",
+            "explanation": "Splitting on space finds no spaces and returns the whole string. Split on ','.",
+            "fix": "return line.split(',')"
+          }
+        ],
+        "set-e": [
+          {
+            "id": "e-str-1",
+            "title": "One Char Short",
+            "concept": "Slice bound",
+            "lines": [
+              "def initials_two(word):",
+              "    return word[:1]"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "initials_two('GWiST')",
+            "expected": "'GW'",
+            "actual": "'G'",
+            "hint": "Check the stop index of the slice.",
+            "explanation": "word[:1] only returns index 0. Use word[:2] to take the first two letters.",
+            "fix": "return word[:2]"
+          },
+          {
+            "id": "e-str-2",
+            "title": "Upper Vowel Miss",
+            "concept": "Case sensitivity",
+            "lines": [
+              "def has_e(word):",
+              "    return 'e' in word"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "has_e('STEM')  # case-insensitive",
+            "expected": "True",
+            "actual": "False",
+            "hint": "Does 'e' match uppercase 'E'?",
+            "explanation": "Membership checks on strings are case-sensitive. Use 'e' in word.lower().",
+            "fix": "return 'e' in word.lower()"
+          },
+          {
+            "id": "e-str-3",
+            "title": "Flat Count",
+            "concept": "Dict overwrite",
+            "lines": [
+              "def vote_count(votes):",
+              "    tally = {}",
+              "    for v in votes:",
+              "        tally[v] = 1",
+              "    return tally"
+            ],
+            "bugLines": [
+              4
+            ],
+            "input": "vote_count(['A', 'B', 'A'])",
+            "expected": "{'A': 2, 'B': 1}",
+            "actual": "{'A': 1, 'B': 1}",
+            "hint": "Look at what happens on the second vote for 'A'.",
+            "explanation": "tally[v] = 1 overwrites instead of incrementing. Use tally.get(v, 0) + 1.",
+            "fix": "tally[v] = tally.get(v, 0) + 1"
+          },
+          {
+            "id": "e-str-4",
+            "title": "Exploded String",
+            "concept": "extend vs append",
+            "lines": [
+              "def push_item(bag, item):",
+              "    out = list(bag)",
+              "    out.extend(item)",
+              "    return out"
+            ],
+            "bugLines": [
+              3
+            ],
+            "input": "push_item(['bag'], 'cap')",
+            "expected": "['bag', 'cap']",
+            "actual": "['bag', 'c', 'a', 'p']",
+            "hint": "What happens when extend() receives a string?",
+            "explanation": "extend() iterates over characters in 'cap'. Use append(item).",
+            "fix": "out.append(item)"
+          },
+          {
+            "id": "e-str-5",
+            "title": "Discarded Strip",
+            "concept": "String immutability",
+            "lines": [
+              "def clean_tag(tag):",
+              "    tag.strip('#')",
+              "    return tag"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "clean_tag('#stem')",
+            "expected": "'stem'",
+            "actual": "'#stem'",
+            "hint": "Check if the return value of strip() is saved.",
+            "explanation": "Strings are immutable, so tag.strip('#') must be reassigned: tag = tag.strip('#').",
+            "fix": "tag = tag.strip('#')"
+          },
+          {
+            "id": "e-str-6",
+            "title": "Joined With Dash",
+            "concept": "join separator",
+            "lines": [
+              "def make_path(parts):",
+              "    return '-'.join(parts)"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "make_path(['lab', 'set-e'])  # slash path",
+            "expected": "'lab/set-e'",
+            "actual": "'lab-set-e'",
+            "hint": "Check the separator string passed to join().",
+            "explanation": "A dash is used instead of a forward slash. Use '/'.join(parts).",
+            "fix": "return '/'.join(parts)"
           }
         ]
       }
@@ -2736,6 +3720,274 @@ const GAME_DATA = {
             "explanation": "Line 5 assigns the value x (9) into best_i, causing an out-of-range lookup next step. Assign the index i.",
             "fix": "best_i = i"
           }
+        ],
+        "set-d": [
+          {
+            "id": "d-algo-1",
+            "title": "Skipped Index Zero",
+            "concept": "Binary search bound",
+            "lines": [
+              "def bsearch(nums, target):",
+              "    lo, hi = 1, len(nums) - 1",
+              "    while lo <= hi:",
+              "        mid = (lo + hi) // 2",
+              "        if nums[mid] == target:",
+              "            return mid",
+              "        elif nums[mid] < target:",
+              "            lo = mid + 1",
+              "        else:",
+              "            hi = mid - 1",
+              "    return -1"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "bsearch([2, 5, 8], 2)",
+            "expected": "0",
+            "actual": "-1",
+            "hint": "Check the initial search range.",
+            "explanation": "lo starts at 1, completely ignoring index 0 where 2 lives. Initialize lo = 0.",
+            "fix": "lo, hi = 0, len(nums) - 1"
+          },
+          {
+            "id": "d-algo-2",
+            "title": "Reversed Median",
+            "concept": "Sorting missing",
+            "lines": [
+              "def median_three(nums):",
+              "    return nums[1]"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "median_three([9, 1, 5])",
+            "expected": "5",
+            "actual": "1",
+            "hint": "Is the middle position guaranteed to be the median?",
+            "explanation": "The input is unsorted, so nums[1] is 1 instead of the median 5. Sort first with sorted(nums)[1].",
+            "fix": "return sorted(nums)[1]"
+          },
+          {
+            "id": "d-algo-3",
+            "title": "Bad List Sum Base",
+            "concept": "Recursion base case",
+            "lines": [
+              "def rec_len(items):",
+              "    if not items:",
+              "        return 1",
+              "    return 1 + rec_len(items[1:])"
+            ],
+            "bugLines": [
+              3
+            ],
+            "input": "rec_len(['a', 'b'])",
+            "expected": "2",
+            "actual": "3",
+            "hint": "What is the length of an empty list?",
+            "explanation": "An empty list has length 0, not 1. Returning 1 inflates every answer by 1.",
+            "fix": "return 0"
+          },
+          {
+            "id": "d-algo-4",
+            "title": "Leaked Backup",
+            "concept": "Copy vs reference",
+            "lines": [
+              "def edit_copy(data):",
+              "    backup = data",
+              "    backup.pop()",
+              "    return data, backup"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "edit_copy([1, 2, 3])",
+            "expected": "([1, 2, 3], [1, 2])",
+            "actual": "([1, 2], [1, 2])",
+            "hint": "Are data and backup two separate lists?",
+            "explanation": "backup = data creates an alias to the same list, so pop() alters both. Use data.copy().",
+            "fix": "backup = data.copy()"
+          },
+          {
+            "id": "d-algo-5",
+            "title": "Missing First Check",
+            "concept": "Scan range",
+            "lines": [
+              "def count_target(nums, target):",
+              "    c = 0",
+              "    for i in range(1, len(nums)):",
+              "        if nums[i] == target:",
+              "            c += 1",
+              "    return c"
+            ],
+            "bugLines": [
+              3
+            ],
+            "input": "count_target([7, 1, 7], 7)",
+            "expected": "2",
+            "actual": "1",
+            "hint": "Which index does range(1, len(nums)) skip?",
+            "explanation": "Starting at index 1 skips the first 7 at index 0. Use range(len(nums)).",
+            "fix": "for i in range(len(nums)):"
+          },
+          {
+            "id": "d-algo-6",
+            "title": "Lost Max Key",
+            "concept": "Comparison direction",
+            "lines": [
+              "def longest_word(words):",
+              "    best = words[0]",
+              "    for w in words[1:]:",
+              "        if len(w) < len(best):",
+              "            best = w",
+              "    return best"
+            ],
+            "bugLines": [
+              4
+            ],
+            "input": "longest_word(['ai', 'robotics', 'lab'])",
+            "expected": "'robotics'",
+            "actual": "'ai'",
+            "hint": "Check whether the comparison keeps longer or shorter words.",
+            "explanation": "len(w) < len(best) keeps the shortest word. Flip it to len(w) > len(best).",
+            "fix": "if len(w) > len(best):"
+          }
+        ],
+        "set-e": [
+          {
+            "id": "e-algo-1",
+            "title": "Off-by-One High",
+            "concept": "Binary search bound",
+            "lines": [
+              "def bsearch(nums, target):",
+              "    lo, hi = 0, len(nums) - 2",
+              "    while lo <= hi:",
+              "        mid = (lo + hi) // 2",
+              "        if nums[mid] == target:",
+              "            return mid",
+              "        elif nums[mid] < target:",
+              "            lo = mid + 1",
+              "        else:",
+              "            hi = mid - 1",
+              "    return -1"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "bsearch([1, 4, 7, 9], 9)",
+            "expected": "3",
+            "actual": "-1",
+            "hint": "Check the upper index of the initial search window.",
+            "explanation": "hi starts at len(nums) - 2, skipping the final element 9. Use len(nums) - 1.",
+            "fix": "lo, hi = 0, len(nums) - 1"
+          },
+          {
+            "id": "e-algo-2",
+            "title": "Lowest Returned",
+            "concept": "Sort direction",
+            "lines": [
+              "def second_highest(scores):",
+              "    s = sorted(scores)",
+              "    return s[1]"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "second_highest([10, 50, 30, 20])",
+            "expected": "30",
+            "actual": "20",
+            "hint": "Which end of the sorted list holds the highest scores?",
+            "explanation": "sorted() defaults to ascending order. Use reverse=True so index 1 is the second highest.",
+            "fix": "s = sorted(scores, reverse=True)"
+          },
+          {
+            "id": "e-algo-3",
+            "title": "Extra Step Base",
+            "concept": "Recursion base case",
+            "lines": [
+              "def count_down(n):",
+              "    if n <= 0:",
+              "        return [0]",
+              "    return [n] + count_down(n - 1)"
+            ],
+            "bugLines": [
+              3
+            ],
+            "input": "count_down(2)",
+            "expected": "[2, 1]",
+            "actual": "[2, 1, 0]",
+            "hint": "Check what gets appended when n reaches 0.",
+            "explanation": "Returning [0] adds an unwanted 0 to the end. Return an empty list [].",
+            "fix": "return []"
+          },
+          {
+            "id": "e-algo-4",
+            "title": "Twin Dictionaries",
+            "concept": "Copy vs reference",
+            "lines": [
+              "def bump_age(person):",
+              "    other = person",
+              "    other['age'] += 1",
+              "    return person['age'], other['age']"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "bump_age({'age': 20})",
+            "expected": "(20, 21)",
+            "actual": "(21, 21)",
+            "hint": "Does assigning person to other copy the dictionary?",
+            "explanation": "other = person aliases the same dict, so changing other alters person. Use person.copy().",
+            "fix": "other = person.copy()"
+          },
+          {
+            "id": "e-algo-5",
+            "title": "Wrong Pointer Stop",
+            "concept": "Two-pointer check",
+            "lines": [
+              "def pair_sum_exists(sorted_nums, target):",
+              "    l, r = 0, len(sorted_nums) - 1",
+              "    while l <= r:",
+              "        s = sorted_nums[l] + sorted_nums[r]",
+              "        if s == target:",
+              "            return True",
+              "        elif s < target:",
+              "            l += 1",
+              "        else:",
+              "            r -= 1",
+              "    return False"
+            ],
+            "bugLines": [
+              3
+            ],
+            "input": "pair_sum_exists([3, 8], target=6)  # 2 distinct items",
+            "expected": "False",
+            "actual": "True",
+            "hint": "Can the same element be paired with itself?",
+            "explanation": "while l <= r allows l == r, pairing 3 with itself to equal 6. Use while l < r.",
+            "fix": "while l < r:"
+          },
+          {
+            "id": "e-algo-6",
+            "title": "Unupdated Best",
+            "concept": "Comparison direction",
+            "lines": [
+              "def min_val(nums):",
+              "    low = nums[0]",
+              "    for x in nums[1:]:",
+              "        if x > low:",
+              "            low = x",
+              "    return low"
+            ],
+            "bugLines": [
+              4
+            ],
+            "input": "min_val([8, 2, 5])",
+            "expected": "2",
+            "actual": "8",
+            "hint": "Check which values replace low.",
+            "explanation": "x > low keeps the largest value instead of the smallest. Use x < low.",
+            "fix": "if x < low:"
+          }
         ]
       }
     },
@@ -3220,6 +4472,230 @@ const GAME_DATA = {
             "hint": "What must probabilities sum to after normalization?",
             "explanation": "Dividing by max(scores) forces the largest value to 1.0 instead of making the values sum to 1.0. Divide by sum(scores).",
             "fix": "denom = sum(scores)"
+          }
+        ],
+        "set-d": [
+          {
+            "id": "d-ml-1",
+            "title": "Wrong Class Mean",
+            "concept": "Wrong denominator",
+            "lines": [
+              "def mean_nonzero(xs):",
+              "    nz = [x for x in xs if x != 0]",
+              "    return round(sum(nz) / len(xs), 2)"
+            ],
+            "bugLines": [
+              3
+            ],
+            "input": "mean_nonzero([0, 0, 6, 4])",
+            "expected": "5.0",
+            "actual": "2.5",
+            "hint": "Should the zeros count in the denominator?",
+            "explanation": "It divides the sum of 2 non-zero values by all 4 elements. Divide by len(nz).",
+            "fix": "return round(sum(nz) / len(nz), 2)"
+          },
+          {
+            "id": "d-ml-2",
+            "title": "Zeroed Learning Rate",
+            "concept": "Integer division",
+            "lines": [
+              "def decay_lr(lr, epoch):",
+              "    return lr // (epoch + 1)"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "decay_lr(lr=0.5, epoch=1)",
+            "expected": "0.25",
+            "actual": "0.0",
+            "hint": "Check the division operator used for scaling.",
+            "explanation": "Floor division // collapses 0.5 / 2 down to 0.0, freezing training. Use /.",
+            "fix": "return round(lr / (epoch + 1), 3)"
+          },
+          {
+            "id": "d-ml-3",
+            "title": "Overshot Weight",
+            "concept": "Wrong sign",
+            "lines": [
+              "def l2_step(w, grad, lr):",
+              "    w = w + lr * grad",
+              "    return round(w, 2)"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "l2_step(w=3.0, grad=2.0, lr=0.25)",
+            "expected": "2.5",
+            "actual": "3.5",
+            "hint": "Should gradient descent add or subtract the gradient step?",
+            "explanation": "Adding lr * grad climbs uphill. Subtract it: w = w - lr * grad.",
+            "fix": "w = w - lr * grad"
+          },
+          {
+            "id": "d-ml-4",
+            "title": "Test Outlier Leak",
+            "concept": "Data leakage",
+            "lines": [
+              "def center_train(vals, cut):",
+              "    mu = max(vals)",
+              "    return [v - mu for v in vals[:cut]]"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "center_train([2, 4, 100], cut=2)",
+            "expected": "[-2, 0]",
+            "actual": "[-98, -96]",
+            "hint": "Check which slice is used to compute mu.",
+            "explanation": "max(vals) leaks the test outlier 100 into the training transform. Use max(vals[:cut]).",
+            "fix": "mu = max(vals[:cut])"
+          },
+          {
+            "id": "d-ml-5",
+            "title": "Unnormalized Dot",
+            "concept": "Missing divisor",
+            "lines": [
+              "def avg_error(preds, targets):",
+              "    errs = [abs(p - t) for p, t in zip(preds, targets)]",
+              "    return sum(errs)"
+            ],
+            "bugLines": [
+              3
+            ],
+            "input": "avg_error([4, 6], [2, 2])",
+            "expected": "3.0",
+            "actual": "6",
+            "hint": "Is this returning the total error or the average error?",
+            "explanation": "sum(errs) returns the total instead of the mean. Divide by len(errs).",
+            "fix": "return sum(errs) / len(errs)"
+          },
+          {
+            "id": "d-ml-6",
+            "title": "Flipped F1 Weight",
+            "concept": "Formula factor",
+            "lines": [
+              "def f1(prec, rec):",
+              "    return round((prec * rec) / (prec + rec), 2)"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "f1(prec=0.8, rec=0.8)",
+            "expected": "0.8",
+            "actual": "0.4",
+            "hint": "When precision and recall are both 0.8, F1 should also be 0.8.",
+            "explanation": "The harmonic mean F1 score requires multiplying by 2: 2 * prec * rec / (prec + rec).",
+            "fix": "return round(2 * (prec * rec) / (prec + rec), 2)"
+          }
+        ],
+        "set-e": [
+          {
+            "id": "e-ml-1",
+            "title": "Diluted Recall",
+            "concept": "Wrong denominator",
+            "lines": [
+              "def precision_score(tp, fp):",
+              "    return round(tp / fp, 2)"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "precision_score(tp=4, fp=1)",
+            "expected": "0.8",
+            "actual": "4.0",
+            "hint": "Precision divides true positives by all predicted positives.",
+            "explanation": "Dividing by fp alone skips tp in the denominator. Divide by (tp + fp).",
+            "fix": "return round(tp / (tp + fp), 2)"
+          },
+          {
+            "id": "e-ml-2",
+            "title": "Rounded Loss Weight",
+            "concept": "Integer division",
+            "lines": [
+              "def batch_mean(total_loss, batch_size):",
+              "    return total_loss // batch_size"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "batch_mean(total_loss=5, batch_size=4)",
+            "expected": "1.25",
+            "actual": "1",
+            "hint": "Check which division operator truncates the decimal.",
+            "explanation": "// drops the .25 remainder. Use / for floating-point division.",
+            "fix": "return round(total_loss / batch_size, 2)"
+          },
+          {
+            "id": "e-ml-3",
+            "title": "Added Gradient",
+            "concept": "Gradient descent sign",
+            "lines": [
+              "def update_theta(theta, g, lr):",
+              "    return round(theta + lr * g, 2)"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "update_theta(theta=1.0, g=2.0, lr=0.2)",
+            "expected": "0.6",
+            "actual": "1.4",
+            "hint": "To lower loss, step opposite the gradient.",
+            "explanation": "+ lr * g climbs uphill. Use theta - lr * g.",
+            "fix": "return round(theta - lr * g, 2)"
+          },
+          {
+            "id": "e-ml-4",
+            "title": "Full-Dataset Mean",
+            "concept": "Data leakage",
+            "lines": [
+              "def train_avg(data, split):",
+              "    return round(sum(data) / len(data), 2)"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "train_avg([2, 4, 90], split=2)",
+            "expected": "3.0",
+            "actual": "32.0",
+            "hint": "Notice which parameter is never used.",
+            "explanation": "It averages the full dataset including the test value 90. Use data[:split].",
+            "fix": "return round(sum(data[:split]) / len(data[:split]), 2)"
+          },
+          {
+            "id": "e-ml-5",
+            "title": "Squared Missing",
+            "concept": "SSE missing square",
+            "lines": [
+              "def sse(preds, ys):",
+              "    return sum(p - y for p, y in zip(preds, ys))"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "sse(preds=[5, 1], ys=[3, 3])",
+            "expected": "8",
+            "actual": "0",
+            "hint": "Why did errors of +2 and -2 cancel out?",
+            "explanation": "Sum of Squared Errors requires squaring each residual: (p - y) ** 2.",
+            "fix": "return sum((p - y) ** 2 for p, y in zip(preds, ys))"
+          },
+          {
+            "id": "e-ml-6",
+            "title": "Odds Instead of Prob",
+            "concept": "Wrong denominator",
+            "lines": [
+              "def error_rate(wrong, right):",
+              "    return round(wrong / right, 2)"
+            ],
+            "bugLines": [
+              2
+            ],
+            "input": "error_rate(wrong=2, right=8)",
+            "expected": "0.2",
+            "actual": "0.25",
+            "hint": "Error rate divides wrong predictions by total predictions.",
+            "explanation": "Dividing by right skips the wrong count in the denominator. Divide by (wrong + right).",
+            "fix": "return round(wrong / (wrong + right), 2)"
           }
         ]
       }
@@ -3760,11 +5236,272 @@ const GAME_DATA = {
             "explanation": "Bug 1 (line 2): computes min/max on all data including the test outlier 100. Bug 2 (line 3): divides by hi instead of (hi - lo).",
             "fix": "lo, hi = min(data[:k]), max(data[:k])\ntr = [round((x - lo) / (hi - lo), 2) for x in data[:k]]"
           }
+        ],
+        "set-d": [
+          {
+            "id": "d-boss-1",
+            "title": "Offset Positive Mean",
+            "concept": "2 bugs: filter + denom",
+            "lines": [
+              "def mean_strict_pos(nums):",
+              "    pos = [x for x in nums if x >= 0]",
+              "    return round(sum(pos) / len(nums), 2)"
+            ],
+            "bugLines": [
+              2,
+              3
+            ],
+            "input": "mean_strict_pos([-2, 0, 4, 6])  # strictly > 0",
+            "expected": "5.0",
+            "actual": "2.5",
+            "hint": "Zero snuck into pos, and the denominator includes negatives too.",
+            "explanation": "Bug 1 (line 2): x >= 0 includes 0 instead of x > 0. Bug 2 (line 3): divides by len(nums) instead of len(pos).",
+            "fix": "pos = [x for x in nums if x > 0]\nreturn round(sum(pos) / len(pos), 2)"
+          },
+          {
+            "id": "d-boss-2",
+            "title": "Broken Reverse Slice",
+            "concept": "2 bugs: step + bound",
+            "lines": [
+              "def rev_first_two(word):",
+              "    chunk = word[:1]",
+              "    return chunk[::1]"
+            ],
+            "bugLines": [
+              2,
+              3
+            ],
+            "input": "rev_first_two('lab')",
+            "expected": "'al'",
+            "actual": "'l'",
+            "hint": "Check both how many letters are sliced and the slice direction.",
+            "explanation": "Bug 1 (line 2): word[:1] grabs only 1 character instead of 2. Bug 2 (line 3): step 1 does not reverse (use -1).",
+            "fix": "chunk = word[:2]\nreturn chunk[::-1]"
+          },
+          {
+            "id": "d-boss-3",
+            "title": "Reversed Discount",
+            "concept": "2 bugs: op + boundary",
+            "lines": [
+              "def apply_coupon(amt):",
+              "    if amt > 50:",
+              "        amt = amt + amt * 0.1",
+              "    return round(amt, 2)"
+            ],
+            "bugLines": [
+              2,
+              3
+            ],
+            "input": "apply_coupon(50)  # 10% off orders >= 50",
+            "expected": "45.0",
+            "actual": "50",
+            "hint": "Check the cutoff at 50 and whether the coupon subtracts or adds.",
+            "explanation": "Bug 1 (line 2): amt > 50 misses exactly 50 (use >=). Bug 2 (line 3): + adds 10% instead of subtracting it.",
+            "fix": "if amt >= 50:\n    amt = amt - amt * 0.1"
+          },
+          {
+            "id": "d-boss-4",
+            "title": "Double-Skewed MAE",
+            "concept": "2 bugs: missing abs + denom",
+            "lines": [
+              "def mae_scaled(preds, ys):",
+              "    diffs = [p - y for p, y in zip(preds, ys)]",
+              "    return round(sum(diffs) / (len(diffs) + 1), 2)"
+            ],
+            "bugLines": [
+              2,
+              3
+            ],
+            "input": "mae_scaled([8, 4], [6, 6])",
+            "expected": "2.0",
+            "actual": "0.0",
+            "hint": "Check how signed errors behave and what the sum is divided by.",
+            "explanation": "Bug 1 (line 2): without abs(), +2 and -2 cancel out. Bug 2 (line 3): divides by len(diffs) + 1 instead of len(diffs).",
+            "fix": "diffs = [abs(p - y) for p, y in zip(preds, ys)]\nreturn round(sum(diffs) / len(diffs), 2)"
+          },
+          {
+            "id": "d-boss-5",
+            "title": "Corrupt Word Tally",
+            "concept": "2 bugs: immutability + overwrite",
+            "lines": [
+              "def tally_words(words):",
+              "    out = {}",
+              "    for w in words:",
+              "        w.lower()",
+              "        out[w] = 1",
+              "    return out"
+            ],
+            "bugLines": [
+              4,
+              5
+            ],
+            "input": "tally_words(['Py', 'py'])  # case-insensitive",
+            "expected": "{'py': 2}",
+            "actual": "{'Py': 1, 'py': 1}",
+            "hint": "Check both the unsaved lowercase call and the dict assignment.",
+            "explanation": "Bug 1 (line 4): w.lower() is not assigned back to w. Bug 2 (line 5): out[w] = 1 resets instead of incrementing.",
+            "fix": "w = w.lower()\nout[w] = out.get(w, 0) + 1"
+          },
+          {
+            "id": "d-boss-6",
+            "title": "Runaway Step",
+            "concept": "2 bugs: int div + sign",
+            "lines": [
+              "def step_norm(w, grad, denom):",
+              "    lr = 1 // denom",
+              "    return round(w + lr * grad, 2)"
+            ],
+            "bugLines": [
+              2,
+              3
+            ],
+            "input": "step_norm(w=2.0, grad=2.0, denom=4)",
+            "expected": "1.5",
+            "actual": "2.0",
+            "hint": "One bug truncates the learning rate to 0; the other adds instead of subtracting.",
+            "explanation": "Bug 1 (line 2): 1 // 4 evaluates to 0 instead of 0.25. Bug 2 (line 3): + performs ascent instead of descent (-).",
+            "fix": "lr = 1 / denom\nreturn round(w - lr * grad, 2)"
+          }
+        ],
+        "set-e": [
+          {
+            "id": "e-boss-1",
+            "title": "Twisted Top Score",
+            "concept": "2 bugs: sort + slice",
+            "lines": [
+              "def top_n(nums, n):",
+              "    ordered = sorted(nums)",
+              "    return ordered[:n - 1]"
+            ],
+            "bugLines": [
+              2,
+              3
+            ],
+            "input": "top_n([10, 40, 30, 20], n=2)",
+            "expected": "[40, 30]",
+            "actual": "[10]",
+            "hint": "Both the sort order and the slice stop are wrong.",
+            "explanation": "Bug 1 (line 2): missing reverse=True puts lowest first. Bug 2 (line 3): [:n - 1] drops one item.",
+            "fix": "ordered = sorted(nums, reverse=True)\nreturn ordered[:n]"
+          },
+          {
+            "id": "e-boss-2",
+            "title": "Stuck Min-Max",
+            "concept": "2 bugs: int div + formula",
+            "lines": [
+              "def scale_one(x, lo, hi):",
+              "    num = x - lo",
+              "    den = hi",
+              "    return num // den"
+            ],
+            "bugLines": [
+              3,
+              4
+            ],
+            "input": "scale_one(x=15, lo=10, hi=20)",
+            "expected": "0.5",
+            "actual": "0",
+            "hint": "Check both the division operator and the range denominator.",
+            "explanation": "Bug 1 (line 3): denominator should be hi - lo, not hi. Bug 2 (line 4): uses // instead of /.",
+            "fix": "den = hi - lo\nreturn round(num / den, 2)"
+          },
+          {
+            "id": "e-boss-3",
+            "title": "Drifting Loop Sum",
+            "concept": "2 bugs: reset + bound",
+            "lines": [
+              "def sum_all(nums):",
+              "    for i in range(len(nums) - 1):",
+              "        total = 0",
+              "        total += nums[i]",
+              "    return total"
+            ],
+            "bugLines": [
+              2,
+              3
+            ],
+            "input": "sum_all([5, 10, 15])",
+            "expected": "30",
+            "actual": "10",
+            "hint": "It skips the final item and resets total on every step.",
+            "explanation": "Bug 1 (line 2): range(len(nums) - 1) drops 15. Bug 2 (line 3): total = 0 inside the loop wipes prior items.",
+            "fix": "total = 0\nfor i in range(len(nums)):"
+          },
+          {
+            "id": "e-boss-4",
+            "title": "Split Case Tally",
+            "concept": "2 bugs: case + overwrite",
+            "lines": [
+              "def char_tally(s):",
+              "    d = {}",
+              "    for ch in s:",
+              "        c = ch",
+              "        d[c] = 1",
+              "    return d"
+            ],
+            "bugLines": [
+              4,
+              5
+            ],
+            "input": "char_tally('BbB')  # case-insensitive",
+            "expected": "{'b': 3}",
+            "actual": "{'B': 1, 'b': 1}",
+            "hint": "One bug ignores casing; the other resets the count.",
+            "explanation": "Bug 1 (line 4): ch is not lowercased. Bug 2 (line 5): assigns 1 instead of d.get(c, 0) + 1.",
+            "fix": "c = ch.lower()\nd[c] = d.get(c, 0) + 1"
+          },
+          {
+            "id": "e-boss-5",
+            "title": "Inflated Weight",
+            "concept": "2 bugs: sign + unscaled grad",
+            "lines": [
+              "def step_batch(w, gs, lr):",
+              "    g = sum(gs)",
+              "    return round(w + lr * g, 2)"
+            ],
+            "bugLines": [
+              2,
+              3
+            ],
+            "input": "step_batch(w=2.0, gs=[2.0, 6.0], lr=0.1)",
+            "expected": "1.6",
+            "actual": "2.8",
+            "hint": "One bug sums gradients without averaging; the other steps uphill.",
+            "explanation": "Bug 1 (line 2): missing / len(gs). Bug 2 (line 3): + lr * g climbs uphill instead of subtracting.",
+            "fix": "g = sum(gs) / len(gs)\nreturn round(w - lr * g, 2)"
+          },
+          {
+            "id": "e-boss-6",
+            "title": "Bad Power Loop",
+            "concept": "2 bugs: init + op",
+            "lines": [
+              "def mult_times(a, b):",
+              "    res = 0",
+              "    for _ in range(b):",
+              "        res += a",
+              "    return res"
+            ],
+            "bugLines": [
+              2,
+              4
+            ],
+            "input": "mult_times(2, 3)  # compute 2 ** 3",
+            "expected": "8",
+            "actual": "6",
+            "hint": "Check both the initial value and the loop operator.",
+            "explanation": "Bug 1 (line 2): powers start at 1, not 0. Bug 2 (line 4): *= multiplies instead of adding.",
+            "fix": "res = 1\nres *= a"
+          }
         ]
       }
     }
   ],
   "questionSets": [
+    {
+      "id": "random",
+      "label": "Random",
+      "name": "Fresh mix"
+    },
     {
       "id": "set-a",
       "label": "Set A",
@@ -3779,6 +5516,16 @@ const GAME_DATA = {
       "id": "set-c",
       "label": "Set C",
       "name": "Field"
+    },
+    {
+      "id": "set-d",
+      "label": "Set D",
+      "name": "Studio"
+    },
+    {
+      "id": "set-e",
+      "label": "Set E",
+      "name": "Sprint"
     }
   ]
 };
@@ -4972,8 +6719,14 @@ const BRAND_LOGOS = {
   /* Question set switcher */
   .set-picker {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px;
+  }
+
+  @media (min-width: 480px) {
+    .set-picker {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   .set-btn {
@@ -5090,8 +6843,8 @@ const BRAND_LOGOS = {
 
       <div>
         <div class="set-picker-label">
-          <span>Question set</span>
-          <span id="coverSetSummary">3 sets, 126 total puzzles</span>
+          <span>Question pool</span>
+          <span id="coverSetSummary">5 sets, 210 total puzzles</span>
         </div>
         <div class="set-picker" id="coverSetPicker" role="group" aria-label="Choose question set"></div>
       </div>
@@ -5347,7 +7100,7 @@ const BRAND_LOGOS = {
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "gwist_debug_the_lab_v4";
+  const STORAGE_KEY = "gwist_debug_the_lab_v5";
   const el = (id) => document.getElementById(id);
 
   // Inline crisp check/x/half icons for code line status chips (color is never alone)
@@ -5356,7 +7109,9 @@ const BRAND_LOGOS = {
   const ICO_HALF = '<svg class="ico" viewBox="0 0 24 24" style="width:12px;height:12px" aria-hidden="true"><path d="M12 4v16M4 12h8"/></svg>';
 
   const state = {
-    activeSetId: "set-a",
+    activeSetId: "random",
+    randomDrawIds: null,
+    lastSeenRandomIds: [],
     setProgress: {},
     levelIdx: 0,
     puzzleIdx: 0,
@@ -5424,8 +7179,9 @@ const BRAND_LOGOS = {
     el("footerCredit").textContent = `${GAME_DATA.club.name} (${GAME_DATA.club.fullName}), ${GAME_DATA.club.university}`;
     el("statLevelCount").textContent = GAME_DATA.levels.length;
     el("statPuzzleCount").textContent = totalPuzzlesCount();
-    const totalAcrossSets = GAME_DATA.questionSets.length * totalPuzzlesCount();
-    el("coverSetSummary").textContent = `${GAME_DATA.questionSets.length} sets, ${totalAcrossSets} puzzles`;
+    const poolSets = GAME_DATA.levels[0] && GAME_DATA.levels[0].sets ? Object.keys(GAME_DATA.levels[0].sets).length : 1;
+    const totalAcrossSets = poolSets * totalPuzzlesCount();
+    el("coverSetSummary").textContent = `${poolSets} sets, ${totalAcrossSets} total puzzles`;
     el("hintCostTag").textContent = `(-${GAME_DATA.scoring.hintStreakCost} streak)`;
 
     const wireClubLink = (anchor) => {
@@ -5464,6 +7220,44 @@ const BRAND_LOGOS = {
     return GAME_DATA.questionSets.find((s) => s.id === state.activeSetId) || GAME_DATA.questionSets[0];
   }
 
+  function fixedSetIds() {
+    return GAME_DATA.questionSets.map((s) => s.id).filter((id) => id !== "random");
+  }
+
+  function shuffleArray(arr) {
+    const out = [...arr];
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
+  function buildRandomDraw(avoidIds = []) {
+    const avoid = new Set(avoidIds);
+    const byLevel = [];
+    for (const lvl of GAME_DATA.levels) {
+      const pool = Object.values(lvl.sets || {}).flat();
+      const fresh = shuffleArray(pool.filter((p) => !avoid.has(p.id)));
+      const seen = shuffleArray(pool.filter((p) => avoid.has(p.id)));
+      const picked = [...fresh, ...seen].slice(0, 6);
+      byLevel.push(picked.map((p) => p.id));
+    }
+    return byLevel;
+  }
+
+  function applyRandomDraw(drawByLevel) {
+    if (!Array.isArray(drawByLevel) || drawByLevel.length !== GAME_DATA.levels.length) {
+      drawByLevel = buildRandomDraw(state.lastSeenRandomIds);
+    }
+    state.randomDrawIds = drawByLevel;
+    GAME_DATA.levels.forEach((lvl, idx) => {
+      const poolMap = new Map(Object.values(lvl.sets || {}).flat().map((p) => [p.id, p]));
+      const chosen = (drawByLevel[idx] || []).map((id) => poolMap.get(id)).filter(Boolean);
+      lvl.puzzles = chosen.length === 6 ? chosen : lvl.sets["set-a"];
+    });
+  }
+
   function setSolvedCount(setId) {
     if (setId === state.activeSetId) return Object.keys(state.solvedIds).length;
     const saved = state.setProgress[setId];
@@ -5481,21 +7275,29 @@ const BRAND_LOGOS = {
       puzzleRecords: state.puzzleRecords,
       selectionPuzzleId: state.selectionPuzzleId,
       foundInCurrent: state.foundInCurrent,
+      randomDrawIds: state.activeSetId === "random" ? state.randomDrawIds : undefined,
     };
   }
 
-  function activateSet(setId, persistCurrent = true) {
-    if (!GAME_DATA.questionSets.some((s) => s.id === setId)) setId = "set-a";
+  function activateSet(setId, persistCurrent = true, forceFreshRandom = false) {
+    if (!GAME_DATA.questionSets.some((s) => s.id === setId)) setId = "random";
     if (persistCurrent && state.activeSetId !== setId) {
       snapshotActiveSet();
     }
     state.activeSetId = setId;
-    for (const lvl of GAME_DATA.levels) {
-      if (lvl.sets && lvl.sets[setId]) {
-        lvl.puzzles = lvl.sets[setId];
+    const saved = forceFreshRandom ? {} : (state.setProgress[setId] || {});
+    if (setId === "random") {
+      const draw = (!forceFreshRandom && Array.isArray(saved.randomDrawIds))
+        ? saved.randomDrawIds
+        : buildRandomDraw(state.lastSeenRandomIds);
+      applyRandomDraw(draw);
+    } else {
+      for (const lvl of GAME_DATA.levels) {
+        if (lvl.sets && lvl.sets[setId]) {
+          lvl.puzzles = lvl.sets[setId];
+        }
       }
     }
-    const saved = state.setProgress[setId] || {};
     state.levelIdx = Math.min(safeCount(saved.levelIdx), GAME_DATA.levels.length - 1);
     state.puzzleIdx = Math.min(safeCount(saved.puzzleIdx), GAME_DATA.levels[state.levelIdx].puzzles.length - 1);
     state.score = safeCount(saved.score);
@@ -5514,13 +7316,13 @@ const BRAND_LOGOS = {
   }
 
   function nextUnfinishedSetId() {
-    const ids = GAME_DATA.questionSets.map((s) => s.id);
+    const ids = fixedSetIds();
     const curIdx = ids.indexOf(state.activeSetId);
-    for (let step = 1; step < ids.length; step++) {
+    for (let step = 1; step <= ids.length; step++) {
       const candidate = ids[(curIdx + step) % ids.length];
-      if (setSolvedCount(candidate) < totalPuzzlesCount()) return candidate;
+      if (candidate !== state.activeSetId && setSolvedCount(candidate) < totalPuzzlesCount()) return candidate;
     }
-    return ids[(curIdx + 1) % ids.length];
+    return "random";
   }
 
   function renderSetPicker(containerId, onPick) {
@@ -5539,7 +7341,7 @@ const BRAND_LOGOS = {
           <span>${escHtml(s.label)}</span>
           ${solved >= total ? ICO_CHECK : ""}
         </span>
-        <span class="set-btn-meta">${escHtml(s.name)} · ${solved}/${total}</span>
+        <span class="set-btn-meta">${s.id === "random" ? escHtml(s.name) : `${escHtml(s.name)} · ${solved}/${total}`}</span>
       `;
       btn.onclick = () => onPick(s.id);
       wrap.appendChild(btn);
@@ -5570,6 +7372,8 @@ const BRAND_LOGOS = {
         schemaVersion: 4,
         activeSetId: state.activeSetId,
         setProgress: state.setProgress,
+        randomDrawIds: state.randomDrawIds,
+        lastSeenRandomIds: state.lastSeenRandomIds,
         levelIdx: state.levelIdx,
         puzzleIdx: state.puzzleIdx,
         score: state.score,
@@ -5589,7 +7393,7 @@ const BRAND_LOGOS = {
   function loadProgress() {
     let d = null;
     try {
-      for (const key of [STORAGE_KEY, "gwist_debug_the_lab_v3", "gwist_debug_the_lab_v2", "gwist_debug_the_lab_v1"]) {
+      for (const key of [STORAGE_KEY, "gwist_debug_the_lab_v4", "gwist_debug_the_lab_v3", "gwist_debug_the_lab_v2", "gwist_debug_the_lab_v1"]) {
         const raw = localStorage.getItem(key);
         if (!raw) continue;
         try {
@@ -5614,13 +7418,22 @@ const BRAND_LOGOS = {
         state.setProgress[sid] = sp;
       }
     }
+    if (Array.isArray(d.lastSeenRandomIds)) {
+      state.lastSeenRandomIds = d.lastSeenRandomIds.filter((id) => typeof id === "string").slice(-168);
+    }
     if (typeof d.activeSetId === "string" && GAME_DATA.questionSets.some((s) => s.id === d.activeSetId)) {
       state.activeSetId = d.activeSetId;
-    } else {
+    } else if (d.schemaVersion && d.schemaVersion <= 3) {
       state.activeSetId = "set-a";
+    } else {
+      state.activeSetId = "random";
     }
-    for (const lvl of GAME_DATA.levels) {
-      if (lvl.sets && lvl.sets[state.activeSetId]) lvl.puzzles = lvl.sets[state.activeSetId];
+    if (state.activeSetId === "random") {
+      applyRandomDraw(Array.isArray(d.randomDrawIds) ? d.randomDrawIds : buildRandomDraw(state.lastSeenRandomIds));
+    } else {
+      for (const lvl of GAME_DATA.levels) {
+        if (lvl.sets && lvl.sets[state.activeSetId]) lvl.puzzles = lvl.sets[state.activeSetId];
+      }
     }
     const puzzleIds = allPuzzleIds;
     if (d.solvedIds && typeof d.solvedIds === "object" && !Array.isArray(d.solvedIds)) {
@@ -6259,13 +8072,20 @@ const BRAND_LOGOS = {
     const nextId = nextUnfinishedSetId();
     const nextMeta = GAME_DATA.questionSets.find((s) => s.id === nextId);
     const nextBtn = el("btnNextSet");
-    if (nextMeta && nextId !== state.activeSetId) {
+    if (state.activeSetId === "random") {
       nextBtn.hidden = false;
-      nextBtn.textContent = `Play ${nextMeta.label} (${nextMeta.name})`;
+      nextBtn.textContent = "New random run";
+      nextBtn.onclick = () => startFreshRandomRun();
+    } else if (nextMeta && nextId !== state.activeSetId) {
+      nextBtn.hidden = false;
+      nextBtn.textContent = nextId === "random" ? "Play random mix" : `Play ${nextMeta.label} (${nextMeta.name})`;
       nextBtn.onclick = () => {
-        activateSet(nextId, true);
-        saveProgress();
-        startLevel(0, true);
+        if (nextId === "random") startFreshRandomRun();
+        else {
+          activateSet(nextId, true);
+          saveProgress();
+          startLevel(0, true);
+        }
       };
     } else {
       nextBtn.hidden = true;
@@ -6306,10 +8126,28 @@ const BRAND_LOGOS = {
 
   function clearSavedProgress() {
     try {
-      for (const key of [STORAGE_KEY, "gwist_debug_the_lab_v3", "gwist_debug_the_lab_v2", "gwist_debug_the_lab_v1"]) {
+      for (const key of [STORAGE_KEY, "gwist_debug_the_lab_v4", "gwist_debug_the_lab_v3", "gwist_debug_the_lab_v2", "gwist_debug_the_lab_v1"]) {
         localStorage.removeItem(key);
       }
     } catch (_) {}
+  }
+
+  function startFreshRandomRun() {
+    if (Array.isArray(state.randomDrawIds)) {
+      state.lastSeenRandomIds = [...new Set([...state.lastSeenRandomIds, ...state.randomDrawIds.flat()])].slice(-168);
+    }
+    activateSet("random", true, true);
+    state.score = 0;
+    state.displayedScore = 0;
+    state.streak = 0;
+    state.bestStreak = 0;
+    state.solvedIds = {};
+    state.puzzleRecords = {};
+    state.foundInCurrent = [];
+    state.selectionPuzzleId = null;
+    saveProgress();
+    startLevel(0, true);
+    showToast("Fresh random mix ready");
   }
 
   function resetRun(goToStart = false, clearAll = false) {
@@ -6410,7 +8248,7 @@ const BRAND_LOGOS = {
   el("btnNext").onclick = onNext;
   el("btnNextLevel").onclick = () => startLevel(state.levelIdx + 1, true);
   el("btnFinishEarly").onclick = showEndReport;
-  el("btnPlayAgain").onclick = () => resetRun(false);
+  el("btnPlayAgain").onclick = () => { if (state.activeSetId === "random") startFreshRandomRun(); else resetRun(false); };
   el("btnLevels").onclick = openLevelsModal;
   el("btnCloseModal").onclick = () => closeLevelsModal(true);
   el("levelsModal").onclick = (e) => {
@@ -6506,6 +8344,9 @@ const BRAND_LOGOS = {
   applyTheme();
   applyBranding();
   loadProgress();
+  if (state.activeSetId === "random" && !Array.isArray(state.randomDrawIds)) {
+    applyRandomDraw(buildRandomDraw(state.lastSeenRandomIds));
+  }
   syncSoundBtn();
   syncMotionBtn();
   refreshStartScreen();

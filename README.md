@@ -12,11 +12,10 @@ Open [`index.html`](index.html) in any browser on your phone or laptop.
 No server, no install, no internet connection required — the entire game lives inside a single self-contained HTML file with zero external libraries or CDN requests.
 
 ### Highlights
-- **3 replayable question sets × 7 progressive Labs × 6 puzzles = 126 verified Python puzzles**
-  - **Set A (Classic)** — original 42-puzzle track
-  - **Set B (Campus)** — 42 fresh Python puzzles with new scenarios and edge cases
-  - **Set C (Field)** — 42 additional Python puzzles across every concept
-  - Progress is saved independently per set, and finishing a set offers a **Play next set** button alongside **Play again**.
+- **Random mix by default across 5 question sets = 210 verified Python puzzles (30 per lab)**
+  - Every new game randomly draws 6 unique puzzles per lab from the 30-puzzle pool (avoiding recently seen puzzles), so replays stay fresh automatically.
+  - Players can also switch anytime between **Random**, **Set A (Classic)**, **Set B (Campus)**, **Set C (Field)**, **Set D (Studio)**, and **Set E (Sprint)** from the cover screen or **Labs** menu.
+  - Progress is saved independently per mode in `localStorage`.
   1. **Basics** — off-by-one, wrong initialisation, wrong operator, swapped variables, precedence, comparisons
   2. **Conditions** — `and`/`or` mix-ups, inverted checks, branch order, edge cases, De Morgan's trap, `if` vs `elif`
   3. **Loops** — accumulator resets, early return, infinite loops, mutating while looping, premature `break`, stale outer state
@@ -90,6 +89,10 @@ While tap is primary, desktop players can also use:
 │   ├── verified_set_b.json     # Verified Set B puzzle source
 │   ├── verify_set_c.py         # Runs all 42 Set C (Field) buggy & fixed snippets
 │   ├── verified_set_c.json     # Verified Set C puzzle source
+│   ├── verify_set_d.py         # Runs all 42 Set D (Studio) buggy & fixed snippets
+│   ├── verified_set_d.json     # Verified Set D puzzle source
+│   ├── verify_set_e.py         # Runs all 42 Set E (Sprint) buggy & fixed snippets
+│   ├── verified_set_e.json     # Verified Set E puzzle source
 │   ├── build_html.py           # Original single-set HTML generator (reference)
 │   └── audit_html.py           # Checks zero external URLs, JS syntax, and data integrity
 ├── docs/
@@ -109,6 +112,8 @@ To verify that every puzzle executes cleanly in Python and produces its exact do
 python scripts/verify_puzzles.py
 python scripts/verify_set_b.py
 python scripts/verify_set_c.py
+python scripts/verify_set_d.py
+python scripts/verify_set_e.py
 python scripts/audit_html.py
 ```
 
