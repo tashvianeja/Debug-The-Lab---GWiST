@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#F4E9DA" />
+<meta name="theme-color" content="#111318" />
 <title>Debug the Lab — GWiST Plaksha</title>
 
 <!--
@@ -35,27 +35,29 @@ const GAME_DATA = {
     "placeholderToast": "GWiST website URL is not set yet. Update club.websiteUrl in index.html."
   },
   "theme": {
-    "paper": "#F4E9DA",
-    "paperCard": "#FFFDF8",
-    "codeBg": "#F7F1E7",
-    "ink": "#044544",
-    "secondary": "#325856",
-    "muted": "#52706E",
-    "rule": "rgba(4, 69, 68, 0.16)",
-    "ruleStrong": "rgba(4, 69, 68, 0.30)",
-    "brandTeal": "#027978",
-    "brandCyan": "#03A2B5",
-    "bugInk": "#A63A3A",
-    "bugSoft": "#F9E9E8",
-    "okInk": "#186F50",
-    "okSoft": "#E4F3EC",
-    "hintInk": "#925B08",
-    "hintSoft": "#FCF2D8"
+    "paper": "#111318",
+    "paperCard": "#171A21",
+    "codeBg": "#0B0E13",
+    "ink": "#E9EDF5",
+    "secondary": "#C2CAD6",
+    "muted": "#929CAA",
+    "rule": "rgba(194, 207, 226, 0.12)",
+    "ruleStrong": "rgba(194, 207, 226, 0.24)",
+    "brandTeal": "#8BA7FF",
+    "brandCyan": "#70C6FF",
+    "bugInk": "#FF687A",
+    "bugSoft": "#351820",
+    "okInk": "#39D98A",
+    "okSoft": "#14251D",
+    "hintInk": "#F2B861",
+    "hintSoft": "#2D2417"
   },
   "scoring": {
     "basePoints": 100,
     "bossBonus": 60,
     "maxSpeedBonus": 40,
+    "questionTimeSeconds": 30,
+    "bossQuestionTimeSeconds": 45,
     "streakBonusPerLevel": 10,
     "streakBonusCap": 50,
     "hintStreakCost": 1
@@ -6101,7 +6103,7 @@ const BRAND_LOGOS = {
     transition: transform 240ms var(--ease);
   }
 
-  .level-seg.boss .level-seg-fill { background: var(--bug-ink); }
+  .level-seg.boss .level-seg-fill { background: var(--lab-violet); }
   .level-seg.current { border-color: var(--ink); height: 10px; margin-top: -1px; }
   .level-seg.done .level-seg-fill { background: var(--ok-ink); }
 
@@ -6716,14 +6718,1251 @@ const BRAND_LOGOS = {
     animation: none !important;
   }
 
-  /* Question set switcher */
+  /* ---------------- Developer lab visual system ---------------- */
+  :root {
+    --lab-bg: #111318;
+    --lab-panel: #171A21;
+    --lab-panel-raised: #1D222B;
+    --lab-code: #0B0E13;
+    --lab-grid: rgba(194, 207, 226, 0.025);
+    --lab-lime: #8BA7FF;
+    --lab-blue: #70C6FF;
+    --lab-violet: #B7A7FF;
+    --lab-shadow: none;
+    --r-sheet: 18px;
+    --r-control: 11px;
+    --r-tag: 7px;
+    --font-display: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  html, body {
+    background-color: var(--lab-bg);
+    background-image:
+      radial-gradient(ellipse at 14% 0%, rgba(112, 198, 255, 0.08), transparent 34rem),
+      linear-gradient(var(--lab-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--lab-grid) 1px, transparent 1px);
+    background-size: auto, 40px 40px, 40px 40px;
+    color: var(--ink);
+  }
+
+  body { background-attachment: fixed; }
+
+  .app-shell {
+    max-width: 1160px;
+    padding: 18px 22px 30px;
+    gap: 22px;
+  }
+
+  @media (min-width: 760px) {
+    .app-shell { padding: 24px 32px 36px; gap: 24px; }
+    .screen.active { gap: 18px; }
+  }
+
+  .topbar {
+    padding: 4px 0 14px;
+    border-bottom-color: var(--rule);
+  }
+
+  .brand-lockup img.logo-gwist,
+  .brand-lockup img.logo-plaksha {
+    height: 24px;
+    filter: brightness(0) invert(1);
+    opacity: 0.92;
+  }
+
+  .brand-sep { background: var(--rule-strong); }
+
+  .chrome-btn {
+    height: 38px;
+    padding: 0 13px;
+    border-color: var(--rule-strong);
+    background: rgba(18, 27, 37, 0.72);
+    color: var(--secondary);
+    border-radius: 999px;
+  }
+
+  .chrome-btn:hover {
+    background: var(--lab-panel-raised);
+    border-color: rgba(194, 243, 107, 0.55);
+    color: var(--ink);
+  }
+
+  #btnLevels {
+    color: var(--lab-lime);
+    border-color: rgba(194, 243, 107, 0.32);
+  }
+
+  .sheet,
+  .sheet-quiet {
+    background: linear-gradient(150deg, rgba(20, 30, 42, 0.98), rgba(15, 23, 33, 0.98));
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-sheet);
+    box-shadow: var(--lab-shadow);
+  }
+
+  .sheet { box-shadow: var(--lab-shadow), inset 0 1px rgba(255, 255, 255, 0.025); }
+
+  .btn {
+    min-height: 46px;
+    border-radius: 12px;
+    border-width: 1px;
+    font-weight: 650;
+  }
+
+  .btn-primary {
+    color: #17200D;
+    background: var(--lab-lime);
+    border-color: var(--lab-lime);
+    box-shadow: 0 5px 16px rgba(194, 243, 107, 0.14);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    color: #10170A;
+    background: #D0FA83;
+    border-color: #D0FA83;
+    box-shadow: 0 7px 20px rgba(194, 243, 107, 0.2);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(194, 243, 107, 0.14);
+  }
+
+  .btn-secondary,
+  .btn-hint {
+    color: var(--secondary);
+    background: var(--lab-panel-raised);
+    border-color: var(--rule-strong);
+  }
+
+  .btn-secondary:hover:not(:disabled),
+  .btn-hint:hover:not(:disabled) {
+    color: var(--ink);
+    background: #202D3B;
+    border-color: rgba(107, 203, 255, 0.45);
+  }
+
+  .btn-danger {
+    color: var(--bug-ink);
+    background: rgba(255, 113, 133, 0.07);
+    border-color: rgba(255, 113, 133, 0.34);
+  }
+
+  .btn-danger.armed {
+    color: #1D1014;
+    background: var(--bug-ink);
+    border-color: var(--bug-ink);
+  }
+
+  .tag-teal {
+    color: var(--lab-lime);
+    background: rgba(194, 243, 107, 0.08);
+    border-color: rgba(194, 243, 107, 0.25);
+  }
+
+  .tag-bug {
+    color: var(--bug-ink);
+    background: rgba(255, 113, 133, 0.09);
+    border-color: rgba(255, 113, 133, 0.3);
+  }
+
+  .tag-ok {
+    color: var(--ok-ink);
+    background: rgba(110, 231, 183, 0.08);
+    border-color: rgba(110, 231, 183, 0.28);
+  }
+
+  .cover-sheet {
+    position: relative;
+    padding: clamp(24px, 5vw, 52px);
+    gap: 28px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 85% 22%, rgba(194, 243, 107, 0.085), transparent 26rem),
+      linear-gradient(145deg, #172330, #101821 70%);
+  }
+
+  .cover-top-row {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    font-weight: 650;
+  }
+
+  .cover-grid { gap: 30px; }
+
+  @media (min-width: 760px) {
+    .cover-grid { grid-template-columns: minmax(0, 1fr) minmax(390px, 0.92fr); gap: 46px; }
+  }
+
+  .cover-title {
+    max-width: 9ch;
+    color: var(--ink);
+    font-size: clamp(3rem, 8vw, 5.2rem);
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+  }
+
+  .cover-sub {
+    max-width: 43ch;
+    color: var(--secondary);
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+
+  .sample-card {
+    background: var(--lab-code);
+    border: 1px solid rgba(107, 203, 255, 0.18);
+    border-radius: 14px;
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.23);
+    color: var(--ink);
+    font-size: 0.84rem;
+  }
+
+  .sample-head {
+    min-height: 42px;
+    padding: 8px 14px;
+    background: #111A24;
+    border-bottom-color: var(--rule);
+  }
+
+  .sample-head span:first-child::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin: 0 8px 1px 0;
+    border-radius: 50%;
+    background: var(--lab-lime);
+    box-shadow: 12px 0 var(--bug-ink), 24px 0 var(--hint-ink);
+  }
+
+  .sample-head span:last-child {
+    color: var(--hint-ink) !important;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .sample-line {
+    padding: 7px 14px;
+    line-height: 1.55;
+    border-left-width: 2px;
+  }
+
+  .sample-line .ln { color: #64778A; }
+
+  .sample-line.mark {
+    background: rgba(255, 200, 87, 0.1);
+    border-left-color: var(--hint-ink);
+  }
+
+  .cover-meta {
+    gap: 12px;
+    padding-top: 20px;
+    border-top-color: var(--rule);
+  }
+
+  .cover-meta span {
+    padding: 8px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .cover-meta strong { color: var(--ink); }
+  .cover-actions { gap: 10px; }
+  .cover-actions .btn-primary { flex: 0 0 auto; min-width: 190px; }
+
+  .track-section { padding: 22px; }
+  .section-head h2 { font-size: 1.18rem; letter-spacing: -0.02em; }
+  .section-head span { color: var(--muted); }
+
+  .level-list {
+    gap: 8px;
+    border-top: 0;
+  }
+
+  .level-row {
+    min-height: 76px;
+    padding: 12px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.018);
+  }
+
+  .level-row:hover {
+    background: rgba(107, 203, 255, 0.055);
+    border-color: rgba(107, 203, 255, 0.35);
+  }
+
+  .level-row.current {
+    border-color: rgba(194, 243, 107, 0.48);
+    background: rgba(194, 243, 107, 0.055);
+  }
+
+  .lr-code { color: var(--lab-blue); }
+  .level-row.boss .lr-code { color: var(--bug-ink); }
+  .level-row.done .lr-code,
+  .level-row.done .lr-count { color: var(--ok-ink); }
+  .lr-name { color: var(--ink); }
+  .lr-sub { color: var(--muted); }
+
+  .hud {
+    padding: 12px 14px;
+    gap: 10px;
+    border: 1px solid var(--rule);
+    border-radius: 15px;
+    background: rgba(18, 27, 37, 0.9);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  }
+
+  .hud-bar { align-items: center; gap: 10px; }
+  .hud-left, .hud-right { align-items: center; gap: 7px; }
+  .hud-right { margin-left: auto; }
+
+  .hud-metric {
+    min-height: 38px;
+    padding: 6px 10px;
+    gap: 6px;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .hud-metric .val {
+    color: var(--ink);
+    font-size: 0.92rem;
+  }
+
+  .hud-metric .lbl {
+    color: var(--muted);
+    font-size: 0.69rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  #hudStreakWrap .val { color: var(--hint-ink); }
+  #hudStreakWrap.hot {
+    border-color: rgba(255, 200, 87, 0.4);
+    background: rgba(255, 200, 87, 0.08);
+    box-shadow: 0 0 18px rgba(255, 200, 87, 0.07);
+  }
+
+  #hudStreakWrap.hot .val { color: #FFD978; }
+  #hudProgressText { color: var(--lab-blue); font-family: var(--font-mono); }
+  .hud-reset { min-height: 34px; height: 34px; padding: 0 12px; font-size: 0.74rem; }
+  .hud-reset.armed { color: #1D1014; background: var(--bug-ink); border-color: var(--bug-ink); }
+
+  .progress-row { gap: 12px; }
+  .progress-caption {
+    color: var(--muted);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .progress-track { gap: 6px; }
+
+  .level-seg {
+    height: 7px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .level-seg:hover { filter: brightness(1.3); }
+  .level-seg.current { height: 9px; margin-top: -1px; background: rgba(194, 243, 107, 0.16); }
+  .level-seg-fill { background: var(--lab-lime); }
+  .level-seg.boss .level-seg-fill { background: var(--lab-violet); }
+  .level-seg.done .level-seg-fill { background: var(--ok-ink); }
+
+  .pace-row {
+    padding: 7px 10px;
+    gap: 10px;
+    border: 1px solid var(--rule);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.018);
+    color: var(--muted);
+  }
+
+  .pace-row #paceLabel {
+    min-width: 92px;
+    color: var(--secondary);
+    font-size: 0.72rem;
+    font-weight: 650;
+  }
+
+  .pace-track { height: 5px; background: rgba(255, 255, 255, 0.09); }
+  .pace-fill { background: var(--lab-blue); }
+  .pace-val { color: var(--lab-blue); font-size: 0.76rem; font-weight: 700; }
+
+  #screenGame > .sheet {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+    grid-template-areas:
+      "head head"
+      "io prompt"
+      "io code"
+      "foot foot";
+    overflow: hidden;
+    border-color: var(--rule-strong);
+  }
+
+  .puzzle-head {
+    grid-area: head;
+    padding: 20px 24px;
+    align-items: center;
+    border-bottom-color: var(--rule);
+    background: rgba(255, 255, 255, 0.018);
+  }
+
+  .puzzle-context {
+    color: var(--lab-blue);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .puzzle-context.boss { color: var(--bug-ink); }
+
+  .puzzle-title {
+    color: var(--ink);
+    font-size: clamp(1.45rem, 3vw, 1.9rem);
+    letter-spacing: -0.045em;
+  }
+
+  .puzzle-badges { align-items: flex-end; gap: 10px; }
+  .bug-progress { color: var(--lab-blue); }
+  .bug-pip { border-color: rgba(107, 203, 255, 0.62); }
+  .bug-pip.found { background: var(--lab-lime); border-color: var(--lab-lime); color: #10170A; }
+
+  .io-slip {
+    grid-area: io;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 9px;
+    padding: 18px;
+    border: 0;
+    border-right: 1px solid var(--rule);
+    background: rgba(255, 255, 255, 0.012);
+  }
+
+  .io-cell,
+  .io-cell:last-child {
+    min-height: 80px;
+    padding: 12px 13px;
+    border: 1px solid var(--rule);
+    border-radius: 11px;
+    background: var(--lab-panel);
+  }
+
+  .io-label {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .io-label.exp, .io-val.exp { color: var(--ok-ink); }
+  .io-label.act, .io-val.act { color: var(--bug-ink); }
+  .io-val { color: var(--ink); font-size: 0.82rem; line-height: 1.55; }
+
+  .prompt-strip {
+    grid-area: prompt;
+    min-width: 0;
+    padding: 14px 20px 12px;
+    flex-wrap: wrap;
+    border-bottom: 0;
+    color: var(--secondary);
+  }
+
+  .prompt-strip strong { color: var(--lab-lime); }
+
+  kbd {
+    border-color: var(--rule-strong);
+    background: #1A2633;
+    color: var(--secondary);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.24);
+  }
+
+  .code-well {
+    grid-area: code;
+    min-width: 0;
+    margin: 0 18px 18px 0;
+    padding: 0 0 9px;
+    border: 1px solid rgba(107, 203, 255, 0.18);
+    border-radius: 13px;
+    background: var(--lab-code);
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.025), 0 12px 26px rgba(0, 0, 0, 0.13);
+  }
+
+  .code-well::before {
+    content: "PYTHON  ·  SELECT THE LINE THAT BREAKS THE LOGIC";
+    display: flex;
+    min-height: 38px;
+    align-items: center;
+    padding: 0 15px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.025);
+    font: 700 0.64rem/1 var(--font-sans);
+    letter-spacing: 0.12em;
+  }
+
+  .code-line {
+    min-height: 42px;
+    padding: 5px 14px 5px 0;
+    border-left-width: 3px;
+  }
+
+  .code-line:hover:not(:disabled) {
+    background: rgba(107, 203, 255, 0.075);
+    border-left-color: var(--lab-blue);
+  }
+
+  .code-line:focus-visible {
+    background: rgba(107, 203, 255, 0.12);
+    border-left-color: var(--lab-blue);
+    box-shadow: inset 0 0 0 1px var(--lab-blue);
+  }
+
+  .code-line .ln {
+    width: 48px;
+    margin-right: 13px;
+    border-right: 1px solid rgba(173, 190, 207, 0.09);
+    color: #627588;
+  }
+
+  .code-line .src { color: #DBE6F2; font-size: 0.86rem; }
+  .tok-kw { color: #77E3C0; }
+  .tok-fn { color: #E7EEF6; }
+  .tok-str { color: #FFB86B; }
+  .tok-num { color: #78CFFF; }
+  .tok-com { color: #72879A; }
+  .tok-bi { color: var(--lab-violet); }
+
+  .code-line.wrong {
+    background: rgba(255, 200, 87, 0.13);
+    border-left-color: var(--hint-ink);
+  }
+
+  .code-line.wrong:hover:not(:disabled) {
+    background: rgba(255, 200, 87, 0.13);
+    border-left-color: var(--hint-ink);
+  }
+
+  .code-line.wrong .state-chip {
+    color: #211A0C;
+    background: var(--hint-ink);
+    border-color: var(--hint-ink);
+  }
+
+  .code-line.found-partial {
+    background: rgba(194, 243, 107, 0.1);
+    border-left-color: var(--lab-lime);
+  }
+
+  .code-line.found-partial .state-chip {
+    color: #18200D;
+    background: var(--lab-lime);
+  }
+
+  .code-line.found { background: rgba(110, 231, 183, 0.11); border-left-color: var(--ok-ink); }
+  .code-line.found .state-chip { color: #0C2018; background: var(--ok-ink); }
+
+  .puzzle-footer {
+    grid-area: foot;
+    padding: 16px 20px 20px;
+    border-top: 1px solid var(--rule);
+    background: rgba(255, 255, 255, 0.012);
+  }
+
+  .note-box {
+    border-radius: 12px;
+    border-color: var(--rule-strong);
+    background: var(--lab-panel-raised);
+  }
+
+  .note-box.hint, .note-box.partial {
+    background: rgba(255, 200, 87, 0.075);
+    border-color: rgba(255, 200, 87, 0.26);
+  }
+
+  .note-box.nudge {
+    background: rgba(255, 200, 87, 0.075);
+    border-color: rgba(255, 200, 87, 0.32);
+  }
+
+  .note-box.solved {
+    background: rgba(110, 231, 183, 0.075);
+    border-color: rgba(110, 231, 183, 0.28);
+  }
+
+  .note-head { color: var(--ink); }
+  .note-box.nudge .note-head,
+  .note-box.hint .note-head,
+  .note-box.partial .note-head { color: var(--hint-ink); }
+
+  .fix-preview {
+    border: 1px solid rgba(110, 231, 183, 0.25);
+    border-radius: 9px;
+    background: rgba(8, 13, 19, 0.7);
+    color: var(--ink);
+  }
+
+  .controls-row { gap: 10px; }
+  .controls-row .btn { min-height: 44px; }
+  .controls-row .btn-primary { box-shadow: 0 4px 14px rgba(194, 243, 107, 0.12); }
+
+  .milestone-sheet { padding: clamp(22px, 5vw, 42px); }
+  .milestone-title { font-family: var(--font-display); letter-spacing: -0.05em; }
+  .milestone-sub { color: var(--secondary); }
+  .stat-item .big { color: var(--lab-lime); }
+  .report-item { border-color: var(--rule); background: var(--lab-panel-raised); }
+  .report-item.cleared { border-color: rgba(110, 231, 183, 0.24); background: rgba(110, 231, 183, 0.07); }
+
+  .modal-backdrop { background: rgba(2, 5, 9, 0.76); backdrop-filter: blur(8px); }
+  .modal-card { border-color: var(--rule-strong); }
+  .modal-footer { border-top-color: var(--rule); }
+
+  .app-footer { border-top-color: var(--rule); color: var(--muted); }
+  .footer-link { color: var(--lab-blue); }
+
+  .toast {
+    border: 1px solid var(--rule-strong);
+    background: #202C39;
+    color: var(--ink);
+    box-shadow: var(--lab-shadow);
+  }
+
+  :focus-visible { outline-color: var(--lab-blue); }
+
+  @media (max-width: 759px) {
+    #screenGame > .sheet {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "head" "prompt" "io" "code" "foot";
+    }
+
+    .io-slip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      flex-direction: initial;
+      border-right: 0;
+      border-bottom: 1px solid var(--rule);
+      padding: 12px 16px;
+    }
+
+    .io-cell, .io-cell:last-child { min-height: 76px; padding: 10px; }
+    .code-well { margin: 0 14px 14px; }
+    .puzzle-head { padding: 17px 18px; }
+    .prompt-strip { padding: 12px 18px 8px; }
+    .puzzle-footer { padding: 14px 16px 18px; }
+  }
+
+  @media (max-width: 560px) {
+    .app-shell { padding: 12px 12px 24px; gap: 16px; }
+    .topbar { flex-wrap: wrap; gap: 8px; padding-bottom: 10px; }
+    .brand-lockup { gap: 8px; }
+    .brand-lockup img.logo-gwist, .brand-lockup img.logo-plaksha { height: 19px; }
+    .topbar-actions { gap: 5px; }
+    .topbar-actions { margin-left: auto; }
+    #btnLevels span { max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chrome-btn { height: 34px; padding: 0 9px; gap: 5px; font-size: 0.75rem; }
+    .chrome-btn .ico { width: 14px; height: 14px; }
+    .cover-sheet { padding: 22px 18px; gap: 22px; }
+    .cover-title { font-size: clamp(2.7rem, 15vw, 4rem); }
+    .cover-sub { font-size: 0.92rem; }
+    .cover-actions .btn-primary { flex: 1 1 100%; max-width: none; }
+    .cover-meta { gap: 7px; }
+    .cover-meta span { padding: 7px 8px; font-size: 0.74rem; }
+    .track-section { padding: 16px 12px; }
+    .level-list { grid-template-columns: 1fr; }
+    .hud { padding: 9px; gap: 8px; }
+    .hud-bar { align-items: flex-start; }
+    .hud-left, .hud-right { gap: 5px; }
+    .hud-right { flex-wrap: wrap; justify-content: flex-end; }
+    .hud-metric { min-height: 34px; padding: 5px 7px; gap: 4px; }
+    .hud-metric .val { font-size: 0.8rem; }
+    .hud-metric .lbl { font-size: 0.59rem; letter-spacing: 0.04em; }
+    .hud-reset { height: 32px; min-height: 32px; padding: 0 8px; font-size: 0.68rem; }
+    .pace-row { gap: 7px; padding: 6px 8px; }
+    .pace-row #paceLabel { min-width: 77px; font-size: 0.65rem; }
+    .progress-track { gap: 3px; }
+    .puzzle-head { align-items: flex-start; gap: 8px; }
+    .puzzle-title { font-size: 1.35rem; }
+    .puzzle-badges { gap: 7px; }
+    .puzzle-badges .tag { font-size: 0.68rem; }
+    .bug-progress { gap: 4px; font-size: 0.69rem; }
+    .io-slip { gap: 6px; padding: 10px; }
+    .io-cell, .io-cell:last-child { min-height: 72px; padding: 8px; }
+    .io-label { gap: 4px; font-size: 0.58rem; letter-spacing: 0.04em; }
+    .io-label .ico { width: 11px !important; height: 11px !important; }
+    .io-val { font-size: 0.7rem; }
+    .prompt-strip { align-items: flex-start; font-size: 0.78rem; }
+    .keycaps { gap: 4px; font-size: 0.65rem; }
+    kbd { font-size: 0.62rem; padding: 2px 4px; }
+    .code-well { margin: 0 9px 10px; }
+    .code-well::before { min-height: 34px; padding: 0 10px; font-size: 0.57rem; }
+    .code-line { min-height: 42px; }
+    .code-line .ln { width: 36px; margin-right: 9px; padding-right: 8px; }
+    .code-line .src { font-size: 0.76rem; }
+    .code-line .state-chip { font-size: 0.65rem; padding: 3px 5px; }
+    .controls-row { align-items: stretch; }
+    .controls-row .btn { flex: 1 1 135px; padding: 9px 10px; font-size: 0.78rem; }
+    .controls-row .btn-primary { min-width: 0; margin-left: 0; }
+    .modal-card { padding: 16px; }
+    .modal-footer { align-items: stretch; }
+    .modal-footer-left { width: 100%; }
+    .modal-footer-left .btn { flex: 1; }
+    #btnResetProgress { width: 100%; }
+    .report-stats-row { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 370px) {
+    .topbar { flex-wrap: wrap; }
+    .topbar-actions { margin-left: auto; }
+    #btnLevels span { max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .brand-lockup img.logo-gwist { height: 17px; }
+    .brand-lockup img.logo-plaksha { height: 17px; }
+    .brand-sep { height: 13px; }
+    .topbar-actions .chrome-btn { padding: 0 7px; }
+    .hud-left, .hud-right { gap: 3px; }
+    .hud-metric { padding: 5px 5px; }
+    .io-val { font-size: 0.64rem; }
+    .keycaps { display: none !important; }
+  }
+
+  /* Graphite arcade lab: cool primary accents, emerald solves, amber hints. */
+  :root {
+    --lab-bg: #111318;
+    --lab-panel: #171A21;
+    --lab-panel-raised: #1D222B;
+    --lab-code: #0B0E13;
+    --lab-grid: rgba(194, 207, 226, 0.025);
+    --lab-lime: #8BA7FF;
+    --lab-blue: #70C6FF;
+    --lab-violet: #B7A7FF;
+    --lab-shadow: none;
+    --r-sheet: 5px;
+    --r-control: 4px;
+    --r-tag: 3px;
+    --font-display: "Courier New", "SFMono-Regular", Consolas, monospace;
+  }
+
+  html, body {
+    background-color: var(--lab-bg);
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(194, 207, 226, 0.025) 32px),
+      linear-gradient(90deg, rgba(139, 167, 255, 0.025), transparent 42%, rgba(112, 198, 255, 0.018));
+    color: var(--ink);
+  }
+
+  [hidden] { display: none !important; }
+  body { background-attachment: scroll; }
+  .app-shell { max-width: 1220px; }
+  .sheet, .sheet-quiet {
+    background: var(--lab-panel);
+    border: 1px solid var(--rule-strong);
+    border-radius: 5px;
+    box-shadow: none !important;
+  }
+  .sheet { box-shadow: none !important; }
+  .hud {
+    background: #171A21;
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    box-shadow: none;
+  }
+  .chrome-btn, .btn, .hud-metric, .io-cell, .level-row, .note-box,
+  .report-item, .pace-row, .sample-card, .code-well, .modal-card {
+    border-radius: 4px;
+    box-shadow: none !important;
+  }
+  .chrome-btn, .hud-metric, .pace-row { background: #14171D; }
+  .chrome-btn:hover { background: #1D222B; border-color: var(--lab-lime); }
+  .btn-primary, .btn-primary:hover:not(:disabled), .btn-primary:active:not(:disabled) {
+    color: #101521;
+    background: var(--lab-lime);
+    border-color: var(--lab-lime);
+    box-shadow: none;
+  }
+  .btn-secondary, .btn-hint {
+    background: #171A21;
+    border-color: var(--rule-strong);
+  }
+  .cover-sheet {
+    background: #171A21;
+    border-top: 3px solid var(--lab-lime);
+  }
+  .cover-title, .milestone-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.07em;
+  }
+  .cover-top-row, .puzzle-context, .progress-caption, .io-label,
+  .note-head, .fix-lbl, .puzzle-file-stamp {
+    font-family: var(--font-mono);
+  }
+  .cover-meta span {
+    border-radius: 3px;
+    background: #111318;
+  }
+  .level-row {
+    background: #14171D;
+    border-left: 2px solid transparent;
+  }
+  .level-row.current {
+    border-color: var(--lab-lime);
+    background: #1C2330;
+  }
+  .level-row:hover {
+    background: #1D222B;
+    border-color: var(--lab-blue);
+  }
+  .hud-metric { border-radius: 3px; }
+  #hudStreakWrap .val { color: var(--ok-ink); }
+  #hudStreakWrap.hot {
+    background: #17251F;
+    border-color: var(--ok-ink);
+    box-shadow: none;
+  }
+  .level-seg, .level-seg.current {
+    height: 6px;
+    border-radius: 0;
+  }
+  .level-seg.current { height: 8px; }
+  .level-seg-fill { background: var(--lab-lime); }
+  .level-seg.boss .level-seg-fill { background: var(--lab-violet); }
+  .level-seg.done .level-seg-fill { background: var(--lab-blue); }
+  .puzzle-head {
+    align-items: flex-start;
+    background: #171A21;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .puzzle-context { color: var(--lab-blue); }
+  .puzzle-title {
+    margin: 4px 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    font-weight: 800;
+    letter-spacing: -0.07em;
+    text-transform: uppercase;
+  }
+  .puzzle-file-stamp {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .puzzle-badges { padding-top: 3px; }
+  .bug-pip { border-radius: 2px; }
+  .io-slip { background: #13161C; }
+  .io-cell, .io-cell:last-child {
+    min-height: 72px;
+    border-color: var(--rule);
+    border-radius: 3px;
+    background: #171A21;
+  }
+  .io-label { letter-spacing: 0.08em; }
+  .io-val { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .io-val.exp, .io-val.act { color: var(--ink); }
+  .prompt-strip { color: var(--secondary); }
+  .prompt-strip strong { color: var(--lab-lime); }
+  kbd {
+    border-radius: 2px;
+    background: #232B39;
+    color: var(--lab-blue);
+    box-shadow: none;
+  }
+  .code-well {
+    padding-bottom: 5px;
+    border: 1px solid rgba(139, 167, 255, 0.28);
+    border-radius: 3px;
+    background: var(--lab-code);
+  }
+  .code-well::before {
+    min-height: 34px;
+    color: var(--lab-blue);
+    background: #141821;
+    letter-spacing: 0.07em;
+  }
+  .code-line {
+    min-height: 38px;
+    border-left-width: 2px;
+    transition: background-color 100ms linear, border-color 100ms linear;
+  }
+  .code-line .ln {
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+    color: #8792A2;
+    border-right-color: rgba(238, 233, 220, 0.16);
+  }
+  .code-line .src {
+    color: #EEE9DC;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(4ch - 1px),
+      rgba(139, 167, 255, 0.09) calc(4ch - 1px),
+      rgba(139, 167, 255, 0.09) 4ch
+    );
+    background-position: 0 0;
+  }
+  .tok-kw { color: var(--lab-lime); }
+  .tok-fn { color: #EEE9DC; }
+  .tok-str { color: var(--lab-blue); }
+  .tok-num { color: #D99BFF; }
+  .tok-com { color: #827D70; }
+  .tok-bi { color: #A8D9FF; }
+  .code-line:hover:not(:disabled) {
+    background: #1C2431;
+    border-left-color: var(--lab-lime);
+  }
+  .code-line:focus-visible {
+    background: #232D3B;
+    border-left-color: var(--lab-lime);
+    box-shadow: inset 0 0 0 1px var(--lab-lime);
+  }
+  .code-line:active:not(:disabled) { background: #2A374A; }
+  .code-line.wrong, .code-line.wrong:hover:not(:disabled) {
+    background: rgba(255, 104, 122, 0.14);
+    border-left-color: var(--bug-ink);
+  }
+  .code-line.wrong .state-chip {
+    color: #260D14;
+    background: var(--bug-ink);
+    border-color: var(--bug-ink);
+  }
+  .code-line.found-partial { background: #1B2333; border-left-color: var(--lab-lime); }
+  .code-line.found { background: #14251D; border-left-color: var(--ok-ink); }
+  .code-line .state-chip { border-radius: 2px; }
+  .code-line.found-partial .state-chip,
+  .bug-pip.found { animation: slot-snap 180ms cubic-bezier(.2, 1.5, .5, 1) both; }
+  @keyframes slot-snap {
+    from { transform: scale(0.72); }
+    to { transform: scale(1); }
+  }
+  .puzzle-footer {
+    background: #13161C;
+    border-top-color: var(--rule-strong);
+  }
+  .note-box {
+    border-radius: 3px;
+    background: #1B2028;
+  }
+  .note-box.hint, .note-box.partial {
+    background: rgba(242, 184, 97, 0.08);
+    border-color: rgba(242, 184, 97, 0.38);
+  }
+  .note-box.partial {
+    background: rgba(112, 198, 255, 0.08);
+    border-color: rgba(112, 198, 255, 0.32);
+  }
+  .note-box.solved {
+    background: #14251D;
+    border-color: rgba(57, 217, 138, 0.4);
+  }
+  .note-box.nudge {
+    background: rgba(255, 72, 96, 0.12);
+    border-color: rgba(255, 104, 122, 0.72);
+    color: #F3CED4;
+  }
+  .note-box.nudge .note-head,
+  .note-box.nudge .note-head .ico {
+    color: var(--bug-ink);
+    stroke: currentColor;
+  }
+  .note-box.partial .note-head { color: var(--lab-blue); }
+  .note-box.timeout {
+    background: rgba(242, 184, 97, 0.09);
+    border-color: rgba(242, 184, 97, 0.5);
+    color: #EAD9BA;
+  }
+  .note-box.timeout .note-head,
+  .note-box.timeout .note-head .ico {
+    color: var(--hint-ink);
+    stroke: currentColor;
+  }
+  .note-box.margin-note {
+    background: #1B2333;
+    border-color: var(--lab-blue);
+  }
+  .note-box.margin-note .note-head { color: var(--lab-blue); }
+  .fix-preview {
+    border-radius: 2px;
+    background: #0B0E13;
+  }
+  .file-control-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 7px;
+    margin: -5px 0 2px;
+  }
+  .micro-chip {
+    min-height: 29px;
+    padding: 4px 9px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    color: var(--secondary);
+    background: #14171D;
+    font: 700 0.65rem/1 var(--font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .micro-chip:hover, .micro-chip:focus-visible {
+    border-color: var(--lab-blue);
+    color: var(--lab-blue);
+  }
+  .micro-chip[aria-pressed="true"] {
+    color: #171006;
+    border-color: var(--lab-blue);
+    background: var(--lab-blue);
+  }
+  .timer-pause-indicator {
+    padding: 3px 6px;
+    border: 1px solid rgba(112, 198, 255, 0.42);
+    border-radius: 2px;
+    color: var(--lab-blue);
+    background: rgba(112, 198, 255, 0.07);
+    font: 700 0.58rem/1.2 var(--font-mono);
+    text-transform: uppercase;
+  }
+  .copy-summary-btn { min-height: 42px; }
+  .modal-backdrop { background: rgba(0, 0, 0, 0.88); backdrop-filter: none; }
+  .modal-card { background: #171A21; border-color: var(--rule-strong); }
+  .toast {
+    border: 1px solid var(--lab-blue);
+    border-radius: 3px;
+    background: #171A21;
+    box-shadow: none;
+  }
+  :focus-visible { outline-color: var(--lab-lime); }
+
+  .timer-progress-track {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    border-radius: 50%;
+    background: conic-gradient(
+      var(--clock-accent, var(--lab-blue)) 0deg var(--timer-angle, 360deg),
+      rgba(194, 207, 226, 0.18) var(--timer-angle, 360deg) 360deg
+    );
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+    transition: background 180ms linear;
+  }
+  .pace-fill { background: var(--lab-blue); }
+  .pace-val { color: var(--lab-blue); }
+  .btn-secondary#btnRetry {
+    color: var(--lab-blue);
+    border-color: rgba(112, 198, 255, 0.42);
+  }
+  .btn-secondary#btnRetry:hover:not(:disabled) {
+    background: rgba(112, 198, 255, 0.1);
+    border-color: var(--lab-blue);
+  }
+  .bug-pip.found {
+    background: var(--ok-ink);
+    border-color: var(--ok-ink);
+    color: #0C1A13;
+  }
+
+  @media (max-width: 759px) {
+    .puzzle-file-stamp { font-size: 0.58rem; }
+    .puzzle-head { padding: 15px 16px; }
+  }
+  @media (max-width: 560px) {
+    .file-control-row { justify-content: space-between; }
+    .micro-chip { min-height: 28px; padding: 4px 7px; font-size: 0.59rem; }
+    .timer-pause-indicator { font-size: 0.52rem; }
+    .code-line { min-height: 39px; }
+  }
+
+  .hud-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+  }
+  .hud-left, .hud-right { align-items: center; gap: 7px; min-width: 0; }
+  .hud-left { grid-column: 1; justify-self: start; }
+  .hud-right { grid-column: 3; justify-self: end; margin-left: 0; flex-wrap: nowrap; }
+  .clock-column {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    min-width: 116px;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+  }
+  .clock-badge {
+    --clock-accent: var(--lab-blue);
+    --timer-angle: 360deg;
+    position: relative;
+    display: grid;
+    width: 96px;
+    height: 96px;
+    place-items: center;
+    color: var(--ink);
+    isolation: isolate;
+  }
+  .clock-face {
+    position: absolute;
+    inset: 7px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 3px;
+    padding: 8px;
+    border: 1px solid rgba(112, 198, 255, 0.28);
+    border-radius: 50%;
+    background: #171A21;
+    text-align: center;
+  }
+  .clock-icon {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: var(--clock-accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
+  .clock-time {
+    color: var(--clock-accent);
+    font: 800 1.5rem/1 var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.07em;
+  }
+  .clock-label {
+    color: var(--secondary);
+    font: 700 0.5rem/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .clock-badge[data-urgency="warning"] { --clock-accent: var(--hint-ink); }
+  .clock-badge[data-urgency="critical"],
+  .clock-badge[data-state="timeout"] { --clock-accent: var(--bug-ink); }
+  .clock-badge[data-state="timeout"] .clock-face {
+    border-color: var(--bug-ink);
+    background: #351820;
+  }
+  .clock-badge[data-state="timeout"] .clock-label { color: #FFD6DC; }
+  .clock-badge.tick .clock-face { animation: clock-tick 220ms ease-out; }
+  .clock-badge.urgent-tick .clock-face { animation: clock-tick 120ms ease-out; }
+  .clock-badge.time-up { animation: clock-buzzer-dance 720ms ease-in-out; }
+  .clock-badge.time-up::after {
+    position: absolute;
+    inset: -5px;
+    border: 2px solid var(--bug-ink);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+    animation: clock-ring-burst 680ms ease-out both;
+  }
+  @keyframes clock-tick {
+    45% { transform: scale(1.055); }
+    100% { transform: scale(1); }
+  }
+  @keyframes clock-buzzer-dance {
+    0%, 100% { transform: rotate(0) scale(1); }
+    18% { transform: rotate(-5deg) scale(1.04); }
+    38% { transform: rotate(5deg) scale(1.04); }
+    58% { transform: rotate(-3deg) scale(1.02); }
+    78% { transform: rotate(3deg) scale(1.01); }
+  }
+  @keyframes clock-ring-burst {
+    from { opacity: 0.95; transform: scale(0.94); }
+    to { opacity: 0; transform: scale(1.55); }
+  }
+  .clock-timeout-banner {
+    width: min(330px, calc(100vw - 36px));
+    padding: 9px 10px;
+    border-color: rgba(255, 104, 122, 0.75);
+    background: rgba(255, 72, 96, 0.12);
+    color: #F3CED4;
+  }
+  .clock-timeout-message {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    text-align: center;
+  }
+  .clock-timeout-message strong {
+    color: var(--bug-ink);
+    font: 800 0.78rem/1 var(--font-mono);
+    letter-spacing: 0.13em;
+  }
+  .clock-timeout-message span { font-size: 0.72rem; }
+  .clock-timeout-actions { display: flex; justify-content: center; gap: 7px; margin-top: 6px; }
+  .clock-action { min-height: 34px; padding: 6px 12px; font-size: 0.76rem; }
+  .clock-timeout-actions .btn-danger {
+    color: #FFD6DC;
+    border-color: var(--bug-ink);
+    background: rgba(255, 104, 122, 0.16);
+  }
+  @media (max-width: 759px) {
+    .hud-bar {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "clock" "left" "right";
+      gap: 9px;
+    }
+    .hud-left { grid-area: left; grid-column: 1; justify-self: center; }
+    .clock-column { grid-area: clock; grid-column: 1; min-width: 0; }
+    .clock-badge { width: 88px; height: 88px; }
+    .clock-face { inset: 6px; }
+    .clock-time { font-size: 1.36rem; }
+    .hud-right { grid-area: right; grid-column: 1; justify-self: center; }
+    .clock-timeout-banner { width: min(330px, calc(100vw - 32px)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .clock-badge.tick .clock-face,
+    .clock-badge.urgent-tick .clock-face,
+    .clock-badge.time-up,
+    .clock-badge.time-up::after {
+      animation: none !important;
+    }
+    .clock-badge.time-up .clock-face { border: 2px solid var(--bug-ink); }
+    .clock-badge.time-up .clock-label {
+      color: #FFF;
+      font-size: 0.54rem;
+      letter-spacing: 0.04em;
+    }
+  }
+  body.reduced-motion .clock-badge.tick .clock-face,
+  body.reduced-motion .clock-badge.urgent-tick .clock-face,
+  body.reduced-motion .clock-badge.time-up,
+  body.reduced-motion .clock-badge.time-up::after { animation: none !important; }
+  body.reduced-motion .clock-badge.time-up .clock-face { border: 2px solid var(--bug-ink); }
+  body.reduced-motion .clock-badge.time-up .clock-label { color: #FFF; }
+
+
+  /* Question set / Random mix switcher (matched to dark lab workbench) */
   .set-picker {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
   }
 
-  @media (min-width: 480px) {
+  @media (min-width: 520px) {
     .set-picker {
       grid-template-columns: repeat(3, 1fr);
     }
@@ -6732,10 +7971,10 @@ const BRAND_LOGOS = {
   .set-btn {
     appearance: none;
     border: 1px solid var(--rule-strong);
-    background: var(--code-bg);
+    background: var(--lab-panel-raised);
     color: var(--ink);
     border-radius: var(--r-control);
-    padding: 8px 10px;
+    padding: 9px 12px;
     text-align: left;
     cursor: pointer;
     display: flex;
@@ -6744,13 +7983,13 @@ const BRAND_LOGOS = {
     transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 80ms var(--ease);
   }
 
-  .set-btn:hover { border-color: var(--ink); background: var(--paper-card); }
+  .set-btn:hover { border-color: var(--lab-blue); background: var(--lab-panel); }
   .set-btn:active { transform: translateY(1px); }
 
   .set-btn.active {
-    background: var(--paper-card);
-    border: 1.5px solid var(--brand-teal);
-    box-shadow: 0 2px 0 var(--brand-teal);
+    background: var(--lab-panel);
+    border: 1.5px solid var(--lab-blue);
+    box-shadow: 0 0 0 1px rgba(112, 198, 255, 0.25);
   }
 
   .set-btn-top {
@@ -6762,7 +8001,7 @@ const BRAND_LOGOS = {
     font-weight: 600;
   }
 
-  .set-btn.active .set-btn-top { color: var(--brand-teal); }
+  .set-btn.active .set-btn-top { color: var(--lab-blue); }
 
   .set-btn-meta {
     font-size: 0.74rem;
@@ -6800,9 +8039,9 @@ const BRAND_LOGOS = {
     <div class="topbar-actions">
       <button type="button" class="chrome-btn" id="btnLevels" aria-label="Open labs list">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-        <span>Labs</span>
+        <span id="labSwitcherLabel">Labs</span>
       </button>
-      <button type="button" class="chrome-btn" id="btnSound" aria-label="Toggle sound effects" aria-pressed="false">
+      <button type="button" class="chrome-btn" id="btnSound" aria-label="Toggle game sounds, countdown ticks, and timeout buzzer" title="Mutes game sounds, countdown ticks, and the timeout buzzer" aria-pressed="false">
         <svg class="ico" id="soundIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
         <span id="soundLabel">Sound</span>
       </button>
@@ -6875,10 +8114,35 @@ const BRAND_LOGOS = {
           <span class="hud-metric"><span class="val" id="hudScore">0</span><span class="lbl">pts</span></span>
           <span class="hud-metric" id="hudStreakWrap"><span class="val" id="hudStreak">0</span><span class="lbl">streak</span></span>
         </div>
-        <div class="hud-right">
-          <span class="hud-metric"><span class="val" id="hudTimer">0:00</span><span class="lbl">elapsed</span></span>
-          <span class="hud-metric"><span class="val" id="hudProgressText">1/42</span></span>
+        <div class="clock-column">
+          <div class="clock-badge" id="clockBadge" data-urgency="normal" data-state="running" aria-label="Puzzle time remaining">
+            <span class="clock-ring timer-progress-track" id="timerProgressTrack" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></span>
+            <div class="clock-face">
+              <svg class="clock-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
+              <span class="clock-time" id="hudTimer" role="timer" aria-live="off">0:30</span>
+              <span class="clock-label" id="hudTimerLabel">LEFT</span>
+            </div>
+          </div>
+          <span class="timer-pause-indicator" id="timerPauseIndicator" hidden>Timer paused on tab switch</span>
+          <div class="note-box timeout clock-timeout-banner" id="timeoutBox" role="alert" aria-live="assertive" hidden>
+            <div class="clock-timeout-message">
+              <strong>TIME'S UP</strong>
+              <span>Streak reset. Retry or skip to the margin note.</span>
+            </div>
+            <div class="clock-timeout-actions">
+              <button type="button" class="btn btn-secondary clock-action" id="btnRetryTop">Retry</button>
+              <button type="button" class="btn btn-danger clock-action" id="btnSkipTop">Skip</button>
+            </div>
+          </div>
         </div>
+        <div class="hud-right">
+          <span class="hud-metric"><span class="val" id="hudProgressText">1/42</span></span>
+          <button type="button" class="chrome-btn hud-reset" id="btnResetQuick" aria-label="Reset game progress">Reset</button>
+        </div>
+      </div>
+
+      <div class="file-control-row">
+        <button type="button" class="micro-chip" id="btnMissedOnly" aria-pressed="false" title="Focus on puzzles you missed in this lab">Lab Sprint</button>
       </div>
 
       <div class="progress-row">
@@ -6899,6 +8163,7 @@ const BRAND_LOGOS = {
       <header class="puzzle-head">
         <div>
           <div class="puzzle-context" id="puzzleLevelMeta">Lab 1, Basics — puzzle 1 of 6</div>
+          <div class="puzzle-file-stamp" id="puzzleFileStamp">src/lab-01/basics-01.py · Python 3</div>
           <h2 class="puzzle-title" id="puzzleTitle">Puzzle title</h2>
         </div>
         <div class="puzzle-badges">
@@ -6934,8 +8199,9 @@ const BRAND_LOGOS = {
       <div class="prompt-strip">
         <span id="promptInstruction">Tap the <strong>1 line</strong> with the logic bug</span>
         <span class="keycaps" aria-hidden="true">
-          <kbd>↑↓</kbd><span>move</span>
-          <kbd>Enter</kbd><span>select</span>
+          <kbd>↑↓ J/K</kbd><span>move</span>
+          <kbd>Enter/Space</kbd><span>toggle</span>
+          <kbd>U</kbd><span>undo</span>
           <kbd>H</kbd><span>hint</span>
         </span>
       </div>
@@ -6991,7 +8257,19 @@ const BRAND_LOGOS = {
           </div>
         </div>
 
+        <div class="note-box margin-note" id="skipReveal" role="status" hidden>
+          <div class="note-head">
+            <span class="note-head-left"><span>Margin note · why it broke</span></span>
+          </div>
+          <div id="skipExplanation"></div>
+          <div class="fix-preview" id="skipFixWrap">
+            <span class="fix-lbl">Clean fix</span>
+            <span id="skipFixCode"></span>
+          </div>
+        </div>
+
         <div class="controls-row">
+          <button type="button" class="btn btn-secondary" id="btnRetry" hidden>Retry</button>
           <button type="button" class="btn btn-hint" id="btnHint">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
             <span>Hint</span>
@@ -7028,6 +8306,7 @@ const BRAND_LOGOS = {
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </button>
         <button type="button" class="btn btn-secondary" id="btnFinishEarly">View report</button>
+        <button type="button" class="btn btn-secondary copy-summary-btn" id="btnCopyLabSummary">Copy lab summary</button>
       </div>
     </section>
   </main>
@@ -7054,6 +8333,7 @@ const BRAND_LOGOS = {
       <div class="end-actions">
         <button type="button" class="btn btn-primary" id="btnNextSet" hidden>Play next set</button>
         <button type="button" class="btn btn-secondary" id="btnPlayAgain">Play again</button>
+        <button type="button" class="btn btn-secondary copy-summary-btn" id="btnCopyReportSummary">Copy summary</button>
         <a class="btn btn-secondary" id="btnBackGwistEnd" href="#">Back to GWiST</a>
       </div>
     </section>
@@ -7124,14 +8404,21 @@ const BRAND_LOGOS = {
     puzzleRecords: {},
     foundInCurrent: [],
     selectionPuzzleId: null,
+    currentSkipped: false,
+    missedOnly: false,
+    timerPuzzleId: null,
+    timedOut: false,
     hintUsedCurrent: false,
     hadWrongCurrent: false,
     puzzleStartMs: 0,
+    puzzleElapsedMs: 0,
     levelStartMs: 0,
     levelFirstTry: 0,
     levelPuzzleCount: 0,
     lastDisplayedSec: -1,
     timerHandle: null,
+    urgencyTickerHandle: null,
+    pauseBadgeTimer: null,
     soundMuted: false,
     reducedMotion: false,
     audioCtx: null,
@@ -7348,6 +8635,15 @@ const BRAND_LOGOS = {
     });
   }
 
+  function questionTimeLimitSeconds() {
+    const puzzleLimit = currentPuzzle().timeLimitSeconds;
+    const configuredLimit = currentLevel().bugsPerPuzzle === 2
+      ? GAME_DATA.scoring.bossQuestionTimeSeconds
+      : GAME_DATA.scoring.questionTimeSeconds;
+    const seconds = puzzleLimit ?? configuredLimit;
+    return Number.isSafeInteger(seconds) && seconds > 0 ? Math.min(seconds, 300) : 30;
+  }
+
   function safeCount(value) {
     return Number.isSafeInteger(value) && value >= 0 ? Math.min(value, 1000000) : 0;
   }
@@ -7359,6 +8655,7 @@ const BRAND_LOGOS = {
         wrongAttempts: 0,
         status: "unstarted",
         hintUsed: false,
+        timedOut: false,
         selectedLines: [],
       };
     }
@@ -7384,6 +8681,10 @@ const BRAND_LOGOS = {
         puzzleRecords: state.puzzleRecords,
         selectionPuzzleId: state.selectionPuzzleId,
         foundInCurrent: state.foundInCurrent,
+        missedOnly: state.missedOnly,
+        timerPuzzleId: state.timerPuzzleId,
+        puzzleElapsedMs: Math.round(elapsedPuzzleMs()),
+        timedOut: state.timedOut,
         soundMuted: state.soundMuted,
         reducedMotion: state.reducedMotion,
       }));
@@ -7449,6 +8750,7 @@ const BRAND_LOGOS = {
     state.bestSavedScore = Math.max(safeCount(d.bestSavedScore), state.score);
     if (typeof d.soundMuted === "boolean") state.soundMuted = d.soundMuted;
     if (typeof d.reducedMotion === "boolean") state.reducedMotion = d.reducedMotion;
+    if (typeof d.missedOnly === "boolean") state.missedOnly = d.missedOnly;
 
     const levelIdx = safeCount(d.levelIdx);
     state.levelIdx = Math.min(levelIdx, GAME_DATA.levels.length - 1);
@@ -7470,6 +8772,7 @@ const BRAND_LOGOS = {
           wrongAttempts: solved ? Math.max(wrongAttempts, state.solvedIds[id].firstTry ? 0 : 1) : wrongAttempts,
           status: solved ? "solved" : status,
           hintUsed: record.hintUsed === true,
+          timedOut: record.timedOut === true,
           selectedLines: [],
         };
       }
@@ -7493,12 +8796,21 @@ const BRAND_LOGOS = {
     const currentRecord = getPuzzleRecord(puzzle.id);
     currentRecord.selectedLines = [...state.foundInCurrent];
     if (state.foundInCurrent.length) currentRecord.status = "in-progress";
-    state.hadWrongCurrent = currentRecord.wrongAttempts > 0;
+    state.hadWrongCurrent = currentRecord.wrongAttempts > 0 || currentRecord.timedOut;
     state.hintUsedCurrent = currentRecord.hintUsed;
+    state.currentSkipped = currentRecord.status === "skipped" && !state.solvedIds[puzzle.id];
+    const timerMatchesPuzzle = d.timerPuzzleId === puzzle.id;
+    state.timerPuzzleId = timerMatchesPuzzle ? puzzle.id : null;
+    state.puzzleElapsedMs = timerMatchesPuzzle
+      ? Math.min(safeCount(d.puzzleElapsedMs), questionTimeLimitSeconds() * 1000)
+      : 0;
+    state.timedOut = timerMatchesPuzzle
+      && !state.currentSkipped
+      && !state.solvedIds[puzzle.id]
+      && (d.timedOut === true || state.puzzleElapsedMs >= questionTimeLimitSeconds() * 1000);
   }
 
-  // Synthesized audio feedback (zero external files)
-  function playTone(kind) {
+  function prepareAudio() {
     if (state.soundMuted) return;
     try {
       if (!state.audioCtx) {
@@ -7506,8 +8818,20 @@ const BRAND_LOGOS = {
         if (!Ctx) return;
         state.audioCtx = new Ctx();
       }
+      if (state.audioCtx.state === "suspended") {
+        state.audioCtx.resume().catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  // Synthesized audio feedback (zero external files)
+  function playTone(kind) {
+    if (state.soundMuted) return;
+    try {
+      prepareAudio();
       const ctx = state.audioCtx;
-      if (ctx.state === "suspended") ctx.resume();
+      if (!ctx) return;
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
       const now = ctx.currentTime;
       const beep = (freq, dur, delay = 0, type = "triangle", gainAmt = 0.08) => {
         const osc = ctx.createOscillator();
@@ -7534,6 +8858,22 @@ const BRAND_LOGOS = {
         beep(175, 0.15, 0.06, "sine", 0.06);
       } else if (kind === "hint") {
         beep(440, 0.12, 0, "sine", 0.05);
+      } else if (kind === "tick") {
+        const urgent = el("clockBadge").dataset.urgency !== "normal";
+        beep(urgent ? 880 : 620, 0.045, 0, "sine", 0.018);
+      } else if (kind === "timeout") {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(105, now + 0.32);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.055, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
       } else if (kind === "level") {
         beep(523.25, 0.14, 0, "triangle", 0.08);
         beep(659.25, 0.14, 0.09, "triangle", 0.08);
@@ -7669,8 +9009,14 @@ const BRAND_LOGOS = {
 
   function refreshStartScreen() {
     const solvedCount = Object.keys(state.solvedIds).length;
-    const hasAttempts = Object.values(state.puzzleRecords).some((record) => record.attempts > 0);
-    const hasProgress = solvedCount > 0 || hasAttempts || state.levelIdx > 0 || state.puzzleIdx > 0;
+    const hasAttempts = Object.values(state.puzzleRecords).some(
+      (record) => record.attempts > 0 || record.status === "in-progress" || record.status === "skipped"
+    );
+    const hasProgress = solvedCount > 0
+      || hasAttempts
+      || state.levelIdx > 0
+      || state.puzzleIdx > 0
+      || state.timerPuzzleId === currentPuzzle().id;
     el("btnResume").hidden = !hasProgress || solvedCount >= totalPuzzlesCount();
     if (solvedCount > 0) {
       el("btnResume").textContent = `Resume (${solvedCount}/${totalPuzzlesCount()})`;
@@ -7692,48 +9038,207 @@ const BRAND_LOGOS = {
     renderLevelRows("coverLevelGrid", (idx) => startLevel(idx, true));
   }
 
-  // Timer: DOM text updates only when whole second changes; bar uses scaleX
+  function stopUrgencyTicker() {
+    if (state.urgencyTickerHandle) {
+      clearInterval(state.urgencyTickerHandle);
+      state.urgencyTickerHandle = null;
+    }
+  }
+
+  function pulseClock(urgent = false) {
+    const clock = el("clockBadge");
+    clock.classList.remove("tick", "urgent-tick");
+    void clock.offsetWidth;
+    clock.classList.add(urgent ? "urgent-tick" : "tick");
+  }
+
+  function syncUrgencyTicker(urgent) {
+    if (
+      !urgent
+      || document.hidden
+      || state.currentSolved
+      || state.currentSkipped
+      || state.timedOut
+      || !el("screenGame").classList.contains("active")
+    ) {
+      stopUrgencyTicker();
+      return;
+    }
+    if (state.urgencyTickerHandle) return;
+    state.urgencyTickerHandle = setInterval(() => {
+      if (remainingPuzzleMs() <= 0 || remainingPuzzleMs() > 5000) {
+        stopUrgencyTicker();
+        return;
+      }
+      pulseClock(true);
+      playTone("tick");
+    }, 500);
+  }
+
+  // Timer: DOM text updates only when whole seconds change; ring tracks remaining time.
   function stopTimer() {
     if (state.timerHandle) {
       clearInterval(state.timerHandle);
       state.timerHandle = null;
     }
+    stopUrgencyTicker();
+    if (state.puzzleStartMs) {
+      state.puzzleElapsedMs += Date.now() - state.puzzleStartMs;
+      state.puzzleStartMs = 0;
+    }
+  }
+
+  function elapsedPuzzleMs() {
+    return state.puzzleElapsedMs + (state.puzzleStartMs ? Date.now() - state.puzzleStartMs : 0);
+  }
+
+  function remainingPuzzleMs() {
+    return Math.max(0, questionTimeLimitSeconds() * 1000 - elapsedPuzzleMs());
   }
 
   function currentSpeedBonus() {
-    const target = currentLevel().timeBonusSeconds || 45;
-    const elapsed = (Date.now() - state.puzzleStartMs) / 1000;
-    const ratio = Math.max(0, 1 - elapsed / target);
+    const timeLimitMs = questionTimeLimitSeconds() * 1000;
+    const ratio = remainingPuzzleMs() / timeLimitMs;
     return Math.round(ratio * GAME_DATA.scoring.maxSpeedBonus);
   }
 
   function updateTimerUI() {
-    const elapsed = (Date.now() - state.puzzleStartMs) / 1000;
-    const secInt = Math.floor(elapsed);
-    const target = currentLevel().timeBonusSeconds || 45;
-    const ratio = Math.max(0, Math.min(1, 1 - elapsed / target));
+    const remaining = remainingPuzzleMs();
+    if (remaining === 0 && !state.currentSolved && !state.currentSkipped && !state.timedOut) {
+      handleTimeUp();
+      return;
+    }
+    const remainingSeconds = Math.ceil(remaining / 1000);
+    const ratio = Math.max(0, Math.min(1, remaining / (questionTimeLimitSeconds() * 1000)));
     const bonus = currentSpeedBonus();
+    const previousSecond = state.lastDisplayedSec;
+    const urgent = remaining > 0 && remaining <= 5000 && !state.currentSolved && !state.currentSkipped;
+    const clock = el("clockBadge");
+    clock.dataset.urgency = state.timedOut || (urgent && remaining <= 3000)
+      ? "critical"
+      : urgent ? "warning" : "normal";
+    clock.dataset.state = state.timedOut
+      ? "timeout"
+      : state.currentSolved || state.currentSkipped ? "paused" : "running";
+    clock.style.setProperty("--timer-angle", `${(ratio * 360).toFixed(2)}deg`);
+    el("hudTimerLabel").textContent = state.timedOut
+      ? "TIME'S UP"
+      : state.currentSolved || state.currentSkipped ? "PAUSED"
+      : urgent ? "HURRY" : "LEFT";
 
-    if (secInt !== state.lastDisplayedSec) {
-      state.lastDisplayedSec = secInt;
-      el("hudTimer").textContent = formatTime(secInt);
+    if (remainingSeconds !== state.lastDisplayedSec) {
+      state.lastDisplayedSec = remainingSeconds;
+      el("hudTimer").textContent = formatTime(remainingSeconds);
       el("paceBonusVal").textContent = bonus > 0 ? `+${bonus}` : "+0";
       el("paceLabel").textContent = "Speed bonus";
+      el("timerProgressTrack").setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+      saveProgress();
+      if (previousSecond >= 0 && remainingSeconds < previousSecond && remaining > 0 && !state.timedOut) {
+        pulseClock(urgent);
+        if (urgent) playTone("tick");
+      }
     }
-    const fill = el("paceFill");
-    fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
-    fill.style.backgroundColor = ratio > 0.4 ? "var(--brand-cyan)" : ratio > 0.12 ? "var(--hint-ink)" : "var(--rule-strong)";
+    el("paceFill").style.transform = `scaleX(${ratio.toFixed(4)})`;
+    syncUrgencyTicker(urgent);
   }
 
   function startTimer() {
     stopTimer();
+    const puzzleId = currentPuzzle().id;
+    if (state.timerPuzzleId !== puzzleId) {
+      state.timerPuzzleId = puzzleId;
+      state.puzzleElapsedMs = 0;
+      state.timedOut = false;
+    }
     state.lastDisplayedSec = -1;
+    if (state.currentSolved || state.currentSkipped || state.timedOut) {
+      updateTimerUI();
+      return;
+    }
     state.puzzleStartMs = Date.now();
     updateTimerUI();
-    state.timerHandle = setInterval(() => {
-      if (!state.currentSolved) updateTimerUI();
-    }, 250);
+    if (!state.timedOut) {
+      state.timerHandle = setInterval(() => {
+        if (!state.currentSolved && !state.currentSkipped && !state.timedOut) updateTimerUI();
+      }, 250);
+    }
   }
+
+  function handleTimeUp() {
+    if (state.currentSolved || state.currentSkipped || state.timedOut) return;
+    stopTimer();
+    state.timerPuzzleId = currentPuzzle().id;
+    state.puzzleElapsedMs = questionTimeLimitSeconds() * 1000;
+    state.timedOut = true;
+    state.streak = 0;
+    state.foundInCurrent = [];
+    state.selectionPuzzleId = currentPuzzle().id;
+    const record = getPuzzleRecord(currentPuzzle().id);
+    record.status = "in-progress";
+    record.timedOut = true;
+    record.selectedLines = [];
+    state.hadWrongCurrent = true;
+    for (const line of document.querySelectorAll(".code-line")) {
+      line.disabled = true;
+      line.classList.remove("found-partial", "wrong");
+      line.querySelector(".state-chip").replaceChildren();
+    }
+    renderBugProgress(0, currentPuzzle().bugLines.length);
+    hideFeedbackBoxes();
+    el("timeoutBox").hidden = false;
+    el("timeoutBox").classList.add("show");
+    el("btnHint").hidden = true;
+    el("btnRetry").hidden = true;
+    el("btnNext").hidden = true;
+    el("btnRetryTop").hidden = false;
+    el("btnSkipTop").hidden = false;
+    el("clockBadge").classList.add("time-up");
+    updateHUD();
+    updateTimerUI();
+    saveProgress();
+    playTone("timeout");
+    showToast("Time's up — streak reset. Retry or skip.");
+  }
+
+  function showPauseIndicator() {
+    const badge = el("timerPauseIndicator");
+    badge.hidden = false;
+    clearTimeout(state.pauseBadgeTimer);
+    state.pauseBadgeTimer = setTimeout(() => {
+      if (!document.hidden) badge.hidden = true;
+    }, 2400);
+  }
+
+  function handleVisibilityChange() {
+    if (document.hidden) {
+      if (state.timerHandle) {
+        stopTimer();
+        saveProgress();
+        showPauseIndicator();
+      }
+      return;
+    }
+    if (
+      el("screenGame").classList.contains("active")
+      && !state.currentSolved
+      && !state.currentSkipped
+      && !state.timedOut
+    ) {
+      state.puzzleStartMs = Date.now();
+      state.lastDisplayedSec = -1;
+      updateTimerUI();
+      if (!state.timedOut) {
+        state.timerHandle = setInterval(() => {
+          if (!state.currentSolved && !state.currentSkipped && !state.timedOut) updateTimerUI();
+        }, 250);
+      }
+      showPauseIndicator();
+    } else {
+      el("timerPauseIndicator").hidden = true;
+    }
+  }
+
+  document.addEventListener("visibilitychange", handleVisibilityChange);
 
   function renderProgressBar() {
     const track = el("levelProgressTrack");
@@ -7782,9 +9287,97 @@ const BRAND_LOGOS = {
   }
 
   function hideFeedbackBoxes() {
-    for (const id of ["hintBox", "nudgeBox", "partialBox", "solvedBox"]) {
+    for (const id of ["hintBox", "nudgeBox", "timeoutBox", "partialBox", "solvedBox", "skipReveal"]) {
       el(id).classList.remove("show");
+      if (id === "skipReveal" || id === "timeoutBox") el(id).hidden = true;
     }
+    el("btnRetryTop").hidden = true;
+    el("btnSkipTop").hidden = true;
+  }
+
+  function renderComparedOutputs(expected, actual) {
+    el("ioExpected").textContent = expected;
+    el("ioActual").textContent = actual;
+  }
+
+  function syncMissedButton() {
+    const button = el("btnMissedOnly");
+    button.textContent = state.missedOnly ? "Missed Only" : "Lab Sprint";
+    button.setAttribute("aria-pressed", String(state.missedOnly));
+  }
+
+  function isMissedPuzzle(puzzle) {
+    const record = getPuzzleRecord(puzzle.id);
+    return !state.solvedIds[puzzle.id] && (record.wrongAttempts > 0 || record.status === "skipped");
+  }
+
+  function setMissedOnly(enabled) {
+    const puzzles = currentLevel().puzzles;
+    if (enabled && state.foundInCurrent.length && !state.currentSolved) {
+      showToast("Undo or finish this selection before switching to Missed Only.");
+      return;
+    }
+    const missedIndices = puzzles
+      .map((puzzle, index) => isMissedPuzzle(puzzle) ? index : -1)
+      .filter((index) => index >= 0);
+    if (enabled && missedIndices.length === 0) {
+      showToast("No missed puzzles in this lab yet.");
+      return;
+    }
+    state.missedOnly = enabled;
+    syncMissedButton();
+    if (enabled && state.currentSkipped && isMissedPuzzle(currentPuzzle())) {
+      preparePuzzleForReplay(state.puzzleIdx);
+      renderPuzzle();
+      return;
+    }
+    if (enabled && !isMissedPuzzle(currentPuzzle())) {
+      state.puzzleIdx = missedIndices[0];
+      preparePuzzleForReplay(state.puzzleIdx);
+      renderPuzzle();
+      return;
+    }
+    saveProgress();
+  }
+
+  function nextMissedPuzzleIndex() {
+    const puzzles = currentLevel().puzzles;
+    for (let offset = 1; offset < puzzles.length; offset += 1) {
+      const index = (state.puzzleIdx + offset) % puzzles.length;
+      if (isMissedPuzzle(puzzles[index])) return index;
+    }
+    return -1;
+  }
+
+  function preparePuzzleForReplay(index) {
+    const puzzle = currentLevel().puzzles[index];
+    const record = getPuzzleRecord(puzzle.id);
+    if (record.status === "skipped" && !state.solvedIds[puzzle.id]) {
+      record.status = "in-progress";
+    }
+    state.currentSkipped = false;
+    state.timerPuzzleId = puzzle.id;
+    state.puzzleElapsedMs = 0;
+    state.puzzleStartMs = 0;
+    state.timedOut = false;
+  }
+
+  function renderSolvedFeedback(puzzle) {
+    const level = currentLevel();
+    el("solvedHeadline").textContent = "Already solved";
+    el("solvedPointsBadge").textContent = "Practice";
+    el("solvedConceptStamp").textContent = `Bug type: ${puzzle.concept}`;
+    el("puzzleConceptStamp").textContent = puzzle.concept;
+    el("puzzleConceptStamp").className = "tag tag-ok";
+    el("solvedText").textContent = puzzle.explanation;
+    el("fixPreviewCode").textContent = puzzle.fix || "";
+    el("fixPreviewWrap").hidden = !puzzle.fix;
+    el("solvedBox").classList.add("show");
+    el("btnHint").hidden = true;
+    el("btnNext").className = "btn btn-primary";
+    el("btnNextLabel").textContent = state.puzzleIdx === level.puzzles.length - 1
+      ? (state.levelIdx === GAME_DATA.levels.length - 1 ? "View report" : "Finish lab")
+      : "Next puzzle";
   }
 
   function renderPuzzle() {
@@ -7798,11 +9391,18 @@ const BRAND_LOGOS = {
       : [];
     state.selectionPuzzleId = p.id;
     const record = getPuzzleRecord(p.id);
+    state.currentSkipped = record.status === "skipped" && !state.solvedIds[p.id];
+    state.currentSolved = Boolean(state.solvedIds[p.id]);
+    state.timedOut = !state.currentSkipped
+      && !state.currentSolved
+      && state.timerPuzzleId === p.id
+      && state.timedOut;
+    el("clockBadge").classList.remove("tick", "urgent-tick");
+    el("clockBadge").classList.toggle("time-up", state.timedOut);
     record.selectedLines = [...state.foundInCurrent];
     if (state.foundInCurrent.length) record.status = "in-progress";
     state.hintUsedCurrent = record.hintUsed;
-    state.hadWrongCurrent = record.wrongAttempts > 0;
-    state.currentSolved = false;
+    state.hadWrongCurrent = record.wrongAttempts > 0 || record.timedOut;
     state.displayedScore = state.score;
 
     updateHUD();
@@ -7810,6 +9410,7 @@ const BRAND_LOGOS = {
     const metaEl = el("puzzleLevelMeta");
     metaEl.textContent = `${currentSetMeta().label} · ${lvl.code}, ${lvl.name} — puzzle ${state.puzzleIdx + 1} of ${lvl.puzzles.length}`;
     metaEl.classList.toggle("boss", isBoss);
+    el("labSwitcherLabel").textContent = `${lvl.code} · ${lvl.name}`;
 
     el("puzzleTitle").textContent = p.title;
     // Keep bug concept hidden until solved so the badge never gives away the answer.
@@ -7820,8 +9421,10 @@ const BRAND_LOGOS = {
     renderBugProgress(state.foundInCurrent.length, needed);
 
     el("ioInput").textContent = p.input;
-    el("ioExpected").textContent = p.expected;
-    el("ioActual").textContent = p.actual;
+    renderComparedOutputs(p.expected, p.actual);
+    el("puzzleFileStamp").textContent =
+      `src/${lvl.id}/${p.id}.py · Python 3 · ${String(state.puzzleIdx + 1).padStart(2, "0")}/${String(lvl.puzzles.length).padStart(2, "0")}`;
+    syncMissedButton();
 
     el("promptInstruction").innerHTML = isBoss
       ? "Boss lab: tap the <strong>2 interacting lines</strong> that break the output"
@@ -7836,14 +9439,20 @@ const BRAND_LOGOS = {
       btn.className = "code-line";
       btn.dataset.line = String(lineNo);
       btn.setAttribute("aria-label", `Line ${lineNo}: ${line.trim() || "blank line"}`);
+      btn.disabled = state.currentSkipped || state.currentSolved || state.timedOut;
       btn.innerHTML = `
-        <span class="ln">${lineNo}</span>
+        <span class="ln" aria-hidden="true">${lineNo}</span>
         <span class="src">${highlightPython(line)}</span>
         <span class="state-chip"></span>
       `;
       if (state.foundInCurrent.includes(lineNo)) {
         btn.classList.add("found-partial");
         btn.querySelector(".state-chip").innerHTML = `${ICO_HALF}<span>${state.foundInCurrent.length}/${needed}</span>`;
+      }
+      if (state.currentSolved && p.bugLines.includes(lineNo)) {
+        btn.classList.add("found");
+        const label = needed === 2 ? `Bug ${p.bugLines.indexOf(lineNo) + 1}` : "Bug";
+        btn.querySelector(".state-chip").innerHTML = `${ICO_CHECK}<span>${label}</span>`;
       }
       btn.onclick = () => onTapLine(lineNo, btn);
       codeWell.appendChild(btn);
@@ -7852,10 +9461,24 @@ const BRAND_LOGOS = {
     hideFeedbackBoxes();
     el("btnHint").disabled = state.hintUsedCurrent;
     el("btnHint").hidden = false;
+    el("btnRetry").hidden = true;
+    el("btnRetryTop").hidden = true;
+    el("btnSkipTop").hidden = true;
     el("btnNextLabel").textContent = "Skip";
     el("btnNext").hidden = false;
     el("btnNext").className = "btn btn-secondary";
-    if (state.hintUsedCurrent) {
+    if (state.currentSolved) {
+      renderSolvedFeedback(p);
+    } else if (state.timedOut) {
+      el("timeoutBox").hidden = false;
+      el("timeoutBox").classList.add("show");
+      el("btnRetryTop").hidden = false;
+      el("btnSkipTop").hidden = false;
+      el("btnHint").hidden = true;
+      el("btnNext").hidden = true;
+      el("btnNextLabel").textContent = "Skip";
+      el("btnNext").className = "btn btn-secondary";
+    } else if (state.hintUsedCurrent) {
       el("hintText").textContent = p.hint;
       el("hintBox").classList.add("show");
     }
@@ -7864,18 +9487,37 @@ const BRAND_LOGOS = {
       el("partialText").textContent = pick(GAME_DATA.messages.firstOfTwo, state.puzzleIdx);
       el("partialBox").classList.add("show");
     }
+    if (state.currentSkipped) {
+      el("skipExplanation").textContent = p.explanation;
+      el("skipFixCode").textContent = p.fix || "";
+      el("skipFixWrap").hidden = !p.fix;
+      el("skipReveal").hidden = false;
+      el("skipReveal").classList.add("show");
+      el("btnNextLabel").textContent = "Continue";
+      el("btnNext").className = "btn btn-primary";
+    }
 
     showScreen("screenGame");
     const firstLine = codeWell.querySelector(".code-line");
     if (firstLine && document.body.classList.contains("input-keyboard")) {
       firstLine.focus({ preventScroll: true });
     }
-    startTimer();
+    if (state.currentSkipped || state.currentSolved || state.timedOut) {
+      stopTimer();
+      updateTimerUI();
+      if (state.currentSkipped || state.timedOut) el("timerPauseIndicator").hidden = true;
+    } else {
+      startTimer();
+    }
     saveProgress();
   }
 
   function onTapLine(lineNo, btnEl) {
-    if (state.currentSolved) return;
+    if (state.currentSolved || state.currentSkipped || state.timedOut) return;
+    if (elapsedPuzzleMs() >= questionTimeLimitSeconds() * 1000) {
+      handleTimeUp();
+      return;
+    }
 
     const p = currentPuzzle();
     const needed = p.bugLines.length;
@@ -7922,6 +9564,7 @@ const BRAND_LOGOS = {
       record.status = "solved";
       record.selectedLines = [...state.foundInCurrent];
       stopTimer();
+      updateTimerUI();
       playTone("correct");
 
       for (const b of document.querySelectorAll(".code-line")) {
@@ -8003,10 +9646,16 @@ const BRAND_LOGOS = {
   }
 
   function onUseHint() {
-    if (state.currentSolved || state.hintUsedCurrent) return;
+    if (state.currentSolved || state.timedOut || state.hintUsedCurrent) return;
+    if (elapsedPuzzleMs() >= questionTimeLimitSeconds() * 1000) {
+      handleTimeUp();
+      return;
+    }
     playTone("hint");
     state.hintUsedCurrent = true;
-    getPuzzleRecord(currentPuzzle().id).hintUsed = true;
+    const record = getPuzzleRecord(currentPuzzle().id);
+    record.hintUsed = true;
+    record.status = "in-progress";
     state.streak = Math.max(0, state.streak - GAME_DATA.scoring.hintStreakCost);
     updateHUD();
 
@@ -8017,9 +9666,30 @@ const BRAND_LOGOS = {
     showToast(GAME_DATA.messages.hintUsed);
   }
 
+  function onRetryPuzzle() {
+    if (!state.timedOut) return;
+    const puzzle = currentPuzzle();
+    const record = getPuzzleRecord(puzzle.id);
+    state.currentSolved = false;
+    state.currentSkipped = false;
+    state.timedOut = false;
+    state.timerPuzzleId = puzzle.id;
+    state.puzzleElapsedMs = 0;
+    state.puzzleStartMs = 0;
+    state.foundInCurrent = [];
+    state.selectionPuzzleId = null;
+    record.status = "in-progress";
+    record.selectedLines = [];
+    renderPuzzle();
+  }
+
   function startLevel(idx, freshTimer = true) {
+    prepareAudio();
     state.levelIdx = idx;
     state.puzzleIdx = 0;
+    preparePuzzleForReplay(0);
+    state.missedOnly = false;
+    syncMissedButton();
     state.levelFirstTry = 0;
     state.levelPuzzleCount = GAME_DATA.levels[idx].puzzles.length;
     if (freshTimer) state.levelStartMs = Date.now();
@@ -8028,12 +9698,62 @@ const BRAND_LOGOS = {
 
   function onNext() {
     const lvl = currentLevel();
-    if (!state.currentSolved) {
-      getPuzzleRecord(currentPuzzle().id).status = "skipped";
+    const puzzle = currentPuzzle();
+    const record = getPuzzleRecord(puzzle.id);
+    if (
+      !state.currentSolved
+      && !state.currentSkipped
+      && !state.timedOut
+      && elapsedPuzzleMs() >= questionTimeLimitSeconds() * 1000
+    ) {
+      handleTimeUp();
+      return;
+    }
+    if (!state.currentSolved && !state.solvedIds[puzzle.id] && !state.currentSkipped) {
+      record.status = "skipped";
+      state.currentSkipped = true;
+      state.timedOut = false;
+      state.foundInCurrent = [];
+      record.selectedLines = [];
+      stopTimer();
+      el("clockBadge").classList.remove("time-up", "tick", "urgent-tick");
+      updateTimerUI();
+      hideFeedbackBoxes();
+      for (const line of document.querySelectorAll(".code-line")) {
+        line.disabled = true;
+        line.classList.remove("found-partial", "wrong");
+        line.querySelector(".state-chip").replaceChildren();
+      }
+      renderBugProgress(0, puzzle.bugLines.length);
+      el("skipExplanation").textContent = puzzle.explanation;
+      el("skipFixCode").textContent = puzzle.fix || "";
+      el("skipFixWrap").hidden = !puzzle.fix;
+      el("skipReveal").hidden = false;
+      el("skipReveal").classList.add("show");
+      el("btnRetry").hidden = true;
+      el("btnNext").hidden = false;
+      el("btnNextLabel").textContent = "Continue";
+      el("btnNext").className = "btn btn-primary";
+      saveProgress();
+      return;
+    }
+
+    if (state.missedOnly) {
+      const missedIndex = nextMissedPuzzleIndex();
+      if (missedIndex >= 0) {
+        state.puzzleIdx = missedIndex;
+        preparePuzzleForReplay(missedIndex);
+        renderPuzzle();
+        return;
+      }
+      state.missedOnly = false;
+      syncMissedButton();
+      showToast("Missed-only sprint complete.");
       saveProgress();
     }
     if (state.puzzleIdx < lvl.puzzles.length - 1) {
       state.puzzleIdx += 1;
+      preparePuzzleForReplay(state.puzzleIdx);
       renderPuzzle();
       return;
     }
@@ -8116,12 +9836,79 @@ const BRAND_LOGOS = {
     showScreen("screenEnd", "btnPlayAgain");
   }
 
+  function makeLabSummary(levelIdx) {
+    const lvl = GAME_DATA.levels[levelIdx];
+    const solved = lvl.puzzles.filter((puzzle) => state.solvedIds[puzzle.id]).length;
+    const firstTry = lvl.puzzles.filter((puzzle) => state.solvedIds[puzzle.id]?.firstTry).length;
+    const wrongAttempts = lvl.puzzles.reduce(
+      (sum, puzzle) => sum + getPuzzleRecord(puzzle.id).wrongAttempts,
+      0
+    );
+    return `${lvl.code} — ${lvl.name}: ${solved}/${lvl.puzzles.length} solved; ${firstTry} first-try; ${wrongAttempts} wrong-line attempts; ${state.score} points; best streak ${state.bestStreak}.`;
+  }
+
+  function makeReportSummary() {
+    const solved = Object.keys(state.solvedIds).length;
+    const firstTry = Object.values(state.solvedIds).filter((result) => result.firstTry).length;
+    const wrongAttempts = Object.values(state.puzzleRecords)
+      .reduce((sum, record) => sum + record.wrongAttempts, 0);
+    return `Debug the Lab — ${solved}/${totalPuzzlesCount()} solved; ${firstTry} first-try; ${wrongAttempts} wrong-line attempts; ${state.score} points; best streak ${state.bestStreak}.`;
+  }
+
+  async function copySummary(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        showToast("Summary copied.");
+        return;
+      }
+    } catch (_) {
+      // Fall back to the selection-based copy path if clipboard permission is unavailable.
+    }
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    let copied = false;
+    try {
+      document.body.appendChild(field);
+      field.select();
+      copied = document.execCommand("copy");
+    } catch (_) {
+      copied = false;
+    } finally {
+      field.remove();
+    }
+    showToast(copied ? "Summary copied." : "Could not copy summary on this device.");
+  }
+
   function disarmReset() {
     state.resetArmed = false;
     clearTimeout(state.resetArmedTimer);
-    const btn = el("btnResetProgress");
-    btn.classList.remove("armed");
-    btn.textContent = "Reset progress";
+    for (const id of ["btnResetProgress", "btnResetQuick"]) {
+      const btn = el(id);
+      btn.classList.remove("armed");
+      btn.textContent = "Reset";
+      if (id === "btnResetProgress") btn.textContent = "Reset progress";
+    }
+  }
+
+  function onResetProgressClick() {
+    if (!state.resetArmed) {
+      state.resetArmed = true;
+      for (const id of ["btnResetProgress", "btnResetQuick"]) {
+        const btn = el(id);
+        btn.classList.add("armed");
+        btn.textContent = "Confirm reset";
+      }
+      clearTimeout(state.resetArmedTimer);
+      state.resetArmedTimer = setTimeout(disarmReset, 3000);
+      return;
+    }
+    if (el("levelsModal").classList.contains("open")) closeLevelsModal(false);
+    resetRun(true, true);
+    showToast("Progress cleared");
   }
 
   function clearSavedProgress() {
@@ -8152,6 +9939,9 @@ const BRAND_LOGOS = {
 
   function resetRun(goToStart = false, clearAll = false) {
     disarmReset();
+    stopTimer();
+    clearTimeout(state.pauseBadgeTimer);
+    el("timerPauseIndicator").hidden = true;
     state.levelIdx = 0;
     state.puzzleIdx = 0;
     state.score = 0;
@@ -8162,18 +9952,39 @@ const BRAND_LOGOS = {
     state.puzzleRecords = {};
     state.foundInCurrent = [];
     state.selectionPuzzleId = null;
+    state.currentSkipped = false;
+    state.missedOnly = false;
+    state.timerPuzzleId = null;
+    state.timedOut = false;
     state.currentSolved = false;
     state.hadWrongCurrent = false;
     state.hintUsedCurrent = false;
     state.levelFirstTry = 0;
     state.levelPuzzleCount = 0;
+    state.puzzleElapsedMs = 0;
+    state.puzzleStartMs = 0;
     state.nudgeCounter = 0;
+    el("clockBadge").classList.remove("time-up", "tick", "urgent-tick");
+    el("clockBadge").dataset.urgency = "normal";
+    el("clockBadge").dataset.state = "running";
+    el("clockBadge").style.setProperty("--timer-angle", "360deg");
+    hideFeedbackBoxes();
+    el("btnRetry").hidden = true;
+    el("btnNext").hidden = false;
     state.bestSavedScore = clearAll ? 0 : state.bestSavedScore;
     if (clearAll) {
       state.setProgress = {};
       clearSavedProgress();
     }
     else saveProgress();
+    updateHUD();
+    const resetTime = questionTimeLimitSeconds();
+    el("hudTimer").textContent = formatTime(resetTime);
+    el("hudTimerLabel").textContent = "left";
+    el("timerProgressTrack").setAttribute("aria-valuenow", "100");
+    el("paceFill").style.transform = "scaleX(1)";
+    el("paceBonusVal").textContent = `+${GAME_DATA.scoring.maxSpeedBonus}`;
+    el("paceLabel").textContent = "Speed bonus";
     if (goToStart) {
       refreshStartScreen();
       showScreen("screenStart", "btnStart");
@@ -8239,16 +10050,23 @@ const BRAND_LOGOS = {
   };
   el("btnStart").onclick = () => startLevel(0, true);
   el("btnResume").onclick = () => {
+    prepareAudio();
     state.levelStartMs = Date.now();
     state.levelFirstTry = currentLevel().puzzles.filter((p) => state.solvedIds[p.id]?.firstTry).length;
     state.levelPuzzleCount = currentLevel().puzzles.length;
     renderPuzzle();
   };
   el("btnHint").onclick = onUseHint;
+  el("btnRetry").onclick = onRetryPuzzle;
+  el("btnRetryTop").onclick = onRetryPuzzle;
+  el("btnSkipTop").onclick = onNext;
   el("btnNext").onclick = onNext;
+  el("btnMissedOnly").onclick = () => setMissedOnly(!state.missedOnly);
   el("btnNextLevel").onclick = () => startLevel(state.levelIdx + 1, true);
   el("btnFinishEarly").onclick = showEndReport;
   el("btnPlayAgain").onclick = () => { if (state.activeSetId === "random") startFreshRandomRun(); else resetRun(false); };
+  el("btnCopyLabSummary").onclick = () => copySummary(makeLabSummary(state.levelIdx));
+  el("btnCopyReportSummary").onclick = () => copySummary(makeReportSummary());
   el("btnLevels").onclick = openLevelsModal;
   el("btnCloseModal").onclick = () => closeLevelsModal(true);
   el("levelsModal").onclick = (e) => {
@@ -8264,23 +10082,12 @@ const BRAND_LOGOS = {
     saveProgress();
   };
   // 2-step confirmation for destructive reset
-  el("btnResetProgress").onclick = () => {
-    if (!state.resetArmed) {
-      state.resetArmed = true;
-      const btn = el("btnResetProgress");
-      btn.classList.add("armed");
-      btn.textContent = "Confirm reset";
-      clearTimeout(state.resetArmedTimer);
-      state.resetArmedTimer = setTimeout(disarmReset, 3000);
-      return;
-    }
-    closeLevelsModal(false);
-    resetRun(true, true);
-    showToast("Progress cleared");
-  };
+  el("btnResetProgress").onclick = onResetProgressClick;
+  el("btnResetQuick").onclick = onResetProgressClick;
   el("btnSound").onclick = () => {
     state.soundMuted = !state.soundMuted;
     syncSoundBtn();
+    prepareAudio();
     saveProgress();
   };
 
@@ -8322,15 +10129,26 @@ const BRAND_LOGOS = {
       onUseHint();
     } else if (e.key === "Escape") {
       openLevelsModal();
-    } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !state.currentSolved) {
+    } else if (
+      (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key.toLowerCase() === "j" || e.key.toLowerCase() === "k")
+      && !state.currentSolved
+      && !state.currentSkipped
+    ) {
       const lines = Array.from(document.querySelectorAll(".code-line:not(:disabled)"));
       if (!lines.length) return;
       e.preventDefault();
       const idx = lines.indexOf(document.activeElement);
-      const next = e.key === "ArrowDown"
+      const moveDown = e.key === "ArrowDown" || e.key.toLowerCase() === "j";
+      const next = moveDown
         ? (idx < 0 ? 0 : (idx + 1) % lines.length)
         : (idx <= 0 ? lines.length - 1 : idx - 1);
       lines[next].focus();
+    } else if ((e.key === "u" || e.key === "U") && !state.currentSolved && !state.currentSkipped) {
+      const lastSelected = state.foundInCurrent[state.foundInCurrent.length - 1];
+      if (lastSelected !== undefined) {
+        e.preventDefault();
+        document.querySelector(`.code-line[data-line="${lastSelected}"]`)?.click();
+      }
     } else if ((e.key === "Enter" || e.key === " ") && state.currentSolved) {
       e.preventDefault();
       onNext();
