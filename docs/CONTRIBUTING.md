@@ -7,6 +7,7 @@ Thank you for helping grow this GWiST × Plaksha mini-game!
 1. Edit `PUZZLES` in [`scripts/verify_puzzles.py`](../scripts/verify_puzzles.py).
 2. Keep every snippet:
    - Short and scannable on a phone (3–11 lines, max ~46 characters per line where possible).
+   - Give players enough context to reason about the result; avoid puzzles where a function has only one executable line and that line is the bug.
    - Valid Python 3 with **zero syntax errors**.
    - **1 unambiguous bug** for Labs 01–06, or **2 interacting bugs** for Lab 07 (Boss Lab) — verify that fixing only one Boss bug still fails the test case.
    - Encouraging and concise in its `hint` and `explanation`.

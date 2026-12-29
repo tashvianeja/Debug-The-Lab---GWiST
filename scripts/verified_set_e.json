@@ -6,21 +6,25 @@
     "concept": "Off-by-one",
     "lines": [
       "def first_evens(n):",
-      "    return [2 * i for i in range(1, n)]"
+      "    values = []",
+      "    start = 1",
+      "    for i in range(start, n):",
+      "        values.append(2 * i)",
+      "    return values"
     ],
     "bugLines": [
-      2
+      4
     ],
     "fixed": {
-      "2": "    return [2 * i for i in range(1, n + 1)]"
+      "4": "    for i in range(start, n + 1):"
     },
     "call": "first_evens(4)",
     "input": "first_evens(4)  # 2, 4, 6, 8",
     "expected": "[2, 4, 6, 8]",
     "actual": "[2, 4, 6]",
-    "hint": "Check whether range(1, n) includes n.",
-    "explanation": "range(1, 4) stops at 3, giving only three even numbers. Use range(1, n + 1).",
-    "fix": "return [2 * i for i in range(1, n + 1)]"
+    "hint": "The loop builds one value for each number in its range. Does that range reach n?",
+    "explanation": "range(start, n) stops before n, so the final even number is skipped. Use n + 1 as the exclusive stop.",
+    "fix": "for i in range(start, n + 1):"
   },
   {
     "level": 0,
@@ -55,21 +59,24 @@
     "concept": "Wrong operator",
     "lines": [
       "def is_div3(n):",
-      "    return (n / 3) == 0"
+      "    divisor = 3",
+      "    remainder = n / divisor",
+      "    divisible = remainder == 0",
+      "    return divisible"
     ],
     "bugLines": [
-      2
+      3
     ],
     "fixed": {
-      "2": "    return (n % 3) == 0"
+      "3": "    remainder = n % divisor"
     },
     "call": "is_div3(9)",
     "input": "is_div3(9)",
     "expected": "True",
     "actual": "False",
-    "hint": "Use the operator that computes remainder.",
-    "explanation": "9 / 3 is 3.0, not 0. Use modulo %: n % 3 == 0.",
-    "fix": "return (n % 3) == 0"
+    "hint": "The comparison checks for zero, so inspect what is stored as the remainder.",
+    "explanation": "Regular division returns the quotient, 3.0, rather than the leftover amount. Use modulo % to get the remainder.",
+    "fix": "remainder = n % divisor"
   },
   {
     "level": 0,
@@ -78,21 +85,24 @@
     "concept": "Swapped variables",
     "lines": [
       "def percent_of(part, whole):",
-      "    return round(whole * 100 / part, 1)"
+      "    numerator = part",
+      "    denominator = whole",
+      "    percent = denominator * 100 / numerator",
+      "    return round(percent, 1)"
     ],
     "bugLines": [
-      2
+      4
     ],
     "fixed": {
-      "2": "    return round(part * 100 / whole, 1)"
+      "4": "    percent = numerator * 100 / denominator"
     },
     "call": "percent_of(25, 200)",
     "input": "percent_of(part=25, whole=200)",
     "expected": "12.5",
     "actual": "800.0",
-    "hint": "Check which value belongs in the numerator.",
-    "explanation": "part and whole are swapped. Compute part * 100 / whole.",
-    "fix": "return round(part * 100 / whole, 1)"
+    "hint": "The numerator should be the portion, and the denominator should be the whole.",
+    "explanation": "The percentage calculation reverses the numerator and denominator. Use the portion over the whole, then multiply by 100.",
+    "fix": "percent = numerator * 100 / denominator"
   },
   {
     "level": 0,
@@ -101,21 +111,24 @@
     "concept": "Operator precedence",
     "lines": [
       "def c_to_f(c):",
-      "    return round(c + 32 * 9 / 5, 1)"
+      "    scale = 9 / 5",
+      "    offset = 32",
+      "    temp_f = c + offset * scale",
+      "    return round(temp_f, 1)"
     ],
     "bugLines": [
-      2
+      4
     ],
     "fixed": {
-      "2": "    return round(c * 9 / 5 + 32, 1)"
+      "4": "    temp_f = c * scale + offset"
     },
     "call": "c_to_f(0)",
     "input": "c_to_f(0)",
     "expected": "32.0",
     "actual": "57.6",
-    "hint": "Only c should be multiplied by 9 / 5.",
-    "explanation": "32 was multiplied by 9 / 5 instead of c. Compute c * 9 / 5 + 32.",
-    "fix": "return round(c * 9 / 5 + 32, 1)"
+    "hint": "The scale converts the temperature; the offset should be added afterward.",
+    "explanation": "The offset is multiplied by the scale instead of being added after converting c. Apply the scale to c, then add 32.",
+    "fix": "temp_f = c * scale + offset"
   },
   {
     "level": 0,
@@ -477,21 +490,24 @@
     "concept": "Slice bound",
     "lines": [
       "def initials_two(word):",
-      "    return word[:1]"
+      "    start = 0",
+      "    stop = 1",
+      "    initials = word[start:stop]",
+      "    return initials"
     ],
     "bugLines": [
-      2
+      3
     ],
     "fixed": {
-      "2": "    return word[:2]"
+      "3": "    stop = 2"
     },
     "call": "initials_two('GWiST')",
     "input": "initials_two('GWiST')",
     "expected": "'GW'",
     "actual": "'G'",
-    "hint": "Check the stop index of the slice.",
-    "explanation": "word[:1] only returns index 0. Use word[:2] to take the first two letters.",
-    "fix": "return word[:2]"
+    "hint": "The start is correct; check the exclusive stop needed for two characters.",
+    "explanation": "A slice excludes its stop index, so a stop of 1 returns only one character. Set it to 2.",
+    "fix": "stop = 2"
   },
   {
     "level": 3,
@@ -500,21 +516,24 @@
     "concept": "Case sensitivity",
     "lines": [
       "def has_e(word):",
-      "    return 'e' in word"
+      "    normalized = word",
+      "    target = 'e'",
+      "    found = target in normalized",
+      "    return found"
     ],
     "bugLines": [
       2
     ],
     "fixed": {
-      "2": "    return 'e' in word.lower()"
+      "2": "    normalized = word.lower()"
     },
     "call": "has_e('STEM')",
     "input": "has_e('STEM')  # case-insensitive",
     "expected": "True",
     "actual": "False",
-    "hint": "Does 'e' match uppercase 'E'?",
-    "explanation": "Membership checks on strings are case-sensitive. Use 'e' in word.lower().",
-    "fix": "return 'e' in word.lower()"
+    "hint": "The target is lowercase. Normalize the word before checking membership.",
+    "explanation": "String membership is case-sensitive, so uppercase 'E' is missed. Lowercase the word before checking it.",
+    "fix": "normalized = word.lower()"
   },
   {
     "level": 3,
@@ -598,21 +617,23 @@
     "concept": "join separator",
     "lines": [
       "def make_path(parts):",
-      "    return '-'.join(parts)"
+      "    separator = '-'",
+      "    path = separator.join(parts)",
+      "    return path"
     ],
     "bugLines": [
       2
     ],
     "fixed": {
-      "2": "    return '/'.join(parts)"
+      "2": "    separator = '/'"
     },
     "call": "make_path(['lab', 'set-e'])",
     "input": "make_path(['lab', 'set-e'])  # slash path",
     "expected": "'lab/set-e'",
     "actual": "'lab-set-e'",
-    "hint": "Check the separator string passed to join().",
-    "explanation": "A dash is used instead of a forward slash. Use '/'.join(parts).",
-    "fix": "return '/'.join(parts)"
+    "hint": "This should look like a file path. Check which character joins its parts.",
+    "explanation": "The path components are joined with a dash instead of a slash. Set the separator to '/'.",
+    "fix": "separator = '/'"
   },
   {
     "level": 4,
@@ -786,21 +807,24 @@
     "concept": "Wrong denominator",
     "lines": [
       "def precision_score(tp, fp):",
-      "    return round(tp / fp, 2)"
+      "    false_positives = fp",
+      "    denominator = false_positives",
+      "    precision = tp / denominator",
+      "    return round(precision, 2)"
     ],
     "bugLines": [
-      2
+      3
     ],
     "fixed": {
-      "2": "    return round(tp / (tp + fp), 2)"
+      "3": "    denominator = tp + false_positives"
     },
     "call": "precision_score(4, 1)",
     "input": "precision_score(tp=4, fp=1)",
     "expected": "0.8",
     "actual": "4.0",
-    "hint": "Precision divides true positives by all predicted positives.",
-    "explanation": "Dividing by fp alone skips tp in the denominator. Divide by (tp + fp).",
-    "fix": "return round(tp / (tp + fp), 2)"
+    "hint": "Precision divides true positives by all predicted positives, not only false positives.",
+    "explanation": "Precision divides true positives by all predicted positives, not only false positives.",
+    "fix": "denominator = tp + false_positives"
   },
   {
     "level": 5,
@@ -809,21 +833,23 @@
     "concept": "Integer division",
     "lines": [
       "def batch_mean(total_loss, batch_size):",
-      "    return total_loss // batch_size"
+      "    count = batch_size",
+      "    mean = total_loss // count",
+      "    return mean"
     ],
     "bugLines": [
-      2
+      3
     ],
     "fixed": {
-      "2": "    return round(total_loss / batch_size, 2)"
+      "3": "    mean = total_loss / count"
     },
     "call": "batch_mean(5, 4)",
     "input": "batch_mean(total_loss=5, batch_size=4)",
     "expected": "1.25",
     "actual": "1",
-    "hint": "Check which division operator truncates the decimal.",
-    "explanation": "// drops the .25 remainder. Use / for floating-point division.",
-    "fix": "return round(total_loss / batch_size, 2)"
+    "hint": "A batch mean may be fractional. Check whether the division keeps decimal values.",
+    "explanation": "Floor division drops the .25 remainder. Use regular division to preserve the fractional mean.",
+    "fix": "mean = total_loss / count"
   },
   {
     "level": 5,
@@ -832,21 +858,23 @@
     "concept": "Gradient descent sign",
     "lines": [
       "def update_theta(theta, g, lr):",
-      "    return round(theta + lr * g, 2)"
+      "    step = lr * g",
+      "    updated = theta + step",
+      "    return round(updated, 2)"
     ],
     "bugLines": [
-      2
+      3
     ],
     "fixed": {
-      "2": "    return round(theta - lr * g, 2)"
+      "3": "    updated = theta - step"
     },
     "call": "update_theta(1.0, 2.0, 0.2)",
     "input": "update_theta(theta=1.0, g=2.0, lr=0.2)",
     "expected": "0.6",
     "actual": "1.4",
-    "hint": "To lower loss, step opposite the gradient.",
-    "explanation": "+ lr * g climbs uphill. Use theta - lr * g.",
-    "fix": "return round(theta - lr * g, 2)"
+    "hint": "Gradient descent moves opposite the gradient to lower the loss.",
+    "explanation": "Adding the gradient step moves uphill. Subtract the step from theta instead.",
+    "fix": "updated = theta - step"
   },
   {
     "level": 5,
@@ -855,21 +883,25 @@
     "concept": "Data leakage",
     "lines": [
       "def train_avg(data, split):",
-      "    return round(sum(data) / len(data), 2)"
+      "    train_rows = data[:split]",
+      "    train_total = sum(data)",
+      "    train_count = len(train_rows)",
+      "    average = train_total / train_count",
+      "    return round(average, 2)"
     ],
     "bugLines": [
-      2
+      3
     ],
     "fixed": {
-      "2": "    return round(sum(data[:split]) / len(data[:split]), 2)"
+      "3": "    train_total = sum(train_rows)"
     },
     "call": "train_avg([2, 4, 90], 2)",
     "input": "train_avg([2, 4, 90], split=2)",
     "expected": "3.0",
-    "actual": "32.0",
-    "hint": "Notice which parameter is never used.",
-    "explanation": "It averages the full dataset including the test value 90. Use data[:split].",
-    "fix": "return round(sum(data[:split]) / len(data[:split]), 2)"
+    "actual": "48.0",
+    "hint": "The training rows are selected first. Check which values contribute to their total.",
+    "explanation": "The total includes the held-out value 90, leaking test data into the training average. Sum only train_rows.",
+    "fix": "train_total = sum(train_rows)"
   },
   {
     "level": 5,
@@ -878,21 +910,23 @@
     "concept": "SSE missing square",
     "lines": [
       "def sse(preds, ys):",
-      "    return sum(p - y for p, y in zip(preds, ys))"
+      "    errors = [p - y for p, y in zip(preds, ys)]",
+      "    total = sum(errors)",
+      "    return total"
     ],
     "bugLines": [
-      2
+      3
     ],
     "fixed": {
-      "2": "    return sum((p - y) ** 2 for p, y in zip(preds, ys))"
+      "3": "    total = sum(error ** 2 for error in errors)"
     },
     "call": "sse([5, 1], [3, 3])",
     "input": "sse(preds=[5, 1], ys=[3, 3])",
     "expected": "8",
     "actual": "0",
-    "hint": "Why did errors of +2 and -2 cancel out?",
-    "explanation": "Sum of Squared Errors requires squaring each residual: (p - y) ** 2.",
-    "fix": "return sum((p - y) ** 2 for p, y in zip(preds, ys))"
+    "hint": "Positive and negative residuals can cancel. What should happen before summing?",
+    "explanation": "Sum of Squared Errors squares each residual before adding them, so opposite errors cannot cancel.",
+    "fix": "total = sum(error ** 2 for error in errors)"
   },
   {
     "level": 5,
@@ -901,21 +935,23 @@
     "concept": "Wrong denominator",
     "lines": [
       "def error_rate(wrong, right):",
-      "    return round(wrong / right, 2)"
+      "    total = wrong + right",
+      "    rate = (total - right) / right",
+      "    return round(rate, 2)"
     ],
     "bugLines": [
-      2
+      3
     ],
     "fixed": {
-      "2": "    return round(wrong / (wrong + right), 2)"
+      "3": "    rate = (total - right) / total"
     },
     "call": "error_rate(2, 8)",
     "input": "error_rate(wrong=2, right=8)",
     "expected": "0.2",
     "actual": "0.25",
-    "hint": "Error rate divides wrong predictions by total predictions.",
-    "explanation": "Dividing by right skips the wrong count in the denominator. Divide by (wrong + right).",
-    "fix": "return round(wrong / (wrong + right), 2)"
+    "hint": "The total count is available. Compare the rate's denominator with that total.",
+    "explanation": "The denominator counts only right predictions. Error rate divides wrong predictions by all predictions.",
+    "fix": "rate = (total - right) / total"
   },
   {
     "level": 6,

@@ -600,17 +600,20 @@ const GAME_DATA = {
             "concept": "Off-by-one",
             "lines": [
               "def first_k(nums, k):",
-              "    return nums[:k - 1]"
+              "    start = 0",
+              "    stop = k - 1",
+              "    chosen = nums[start:stop]",
+              "    return chosen"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "first_k([10, 20, 30, 40], k=3)",
             "expected": "[10, 20, 30]",
             "actual": "[10, 20]",
-            "hint": "Remember that Python slices exclude the stop index.",
-            "explanation": "nums[:k - 1] returns only k - 1 items. Use nums[:k] to take exactly k items.",
-            "fix": "return nums[:k]"
+            "hint": "The slice stop is exclusive, so compare it with the requested item count.",
+            "explanation": "Because the stop index is excluded, k - 1 returns one fewer item. Set stop to k to take exactly k items.",
+            "fix": "stop = k"
           },
           {
             "id": "d-basics-2",
@@ -639,17 +642,20 @@ const GAME_DATA = {
             "concept": "Wrong operator",
             "lines": [
               "def is_multiple_of_5(n):",
-              "    return (n // 5) == 0"
+              "    divisor = 5",
+              "    check = n // divisor",
+              "    multiple = check == 0",
+              "    return multiple"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "is_multiple_of_5(15)",
             "expected": "True",
             "actual": "False",
-            "hint": "Which operator checks what is left over after dividing?",
-            "explanation": "n // 5 is 3 (the quotient), not 0. Use modulo % to check n % 5 == 0.",
-            "fix": "return (n % 5) == 0"
+            "hint": "The comparison needs the part left over after division, not the quotient.",
+            "explanation": "The quotient for 15 is 3, so comparing it with zero fails. Store the remainder with modulo % instead.",
+            "fix": "check = n % divisor"
           },
           {
             "id": "d-basics-4",
@@ -657,17 +663,20 @@ const GAME_DATA = {
             "concept": "Swapped variables",
             "lines": [
               "def density(mass, volume):",
-              "    return round(volume / mass, 2)"
+              "    numerator = mass",
+              "    denominator = volume",
+              "    value = denominator / numerator",
+              "    return round(value, 2)"
             ],
             "bugLines": [
-              2
+              4
             ],
             "input": "density(mass=20, volume=4)",
             "expected": "5.0",
             "actual": "0.2",
-            "hint": "Density is mass divided by volume.",
-            "explanation": "The numerator and denominator are swapped. Compute mass / volume.",
-            "fix": "return round(mass / volume, 2)"
+            "hint": "Check which value belongs above the division bar in a density calculation.",
+            "explanation": "Density is mass divided by volume, but this calculation reverses the numerator and denominator.",
+            "fix": "value = numerator / denominator"
           },
           {
             "id": "d-basics-5",
@@ -675,17 +684,20 @@ const GAME_DATA = {
             "concept": "Operator precedence",
             "lines": [
               "def mean_three(a, b, c):",
-              "    return round(a + b + c / 3, 2)"
+              "    subtotal = a + b",
+              "    count = 3",
+              "    mean = subtotal + c / count",
+              "    return round(mean, 2)"
             ],
             "bugLines": [
-              2
+              4
             ],
             "input": "mean_three(3, 6, 9)",
             "expected": "6.0",
             "actual": "12.0",
-            "hint": "Only one variable is currently being divided by 3.",
-            "explanation": "Division runs before addition, so only c is divided by 3. Wrap (a + b + c) in parentheses.",
-            "fix": "return round((a + b + c) / 3, 2)"
+            "hint": "Only c is currently divided by the count. What should happen before that division?",
+            "explanation": "Division runs before addition, so the subtotal is added after c is divided. Group the subtotal and c before dividing.",
+            "fix": "mean = (subtotal + c) / count"
           },
           {
             "id": "d-basics-6",
@@ -693,17 +705,20 @@ const GAME_DATA = {
             "concept": "Wrong operator",
             "lines": [
               "def bonus_points(base, extra):",
-              "    return base * extra"
+              "    base_score = base",
+              "    bonus = extra",
+              "    total = base_score * bonus",
+              "    return total"
             ],
             "bugLines": [
-              2
+              4
             ],
             "input": "bonus_points(base=10, extra=5)",
             "expected": "15",
             "actual": "50",
-            "hint": "Should bonus points be added or multiplied?",
-            "explanation": "base * extra multiplies instead of adding. Use base + extra.",
-            "fix": "return base + extra"
+            "hint": "A bonus increases the base score; it should not scale it.",
+            "explanation": "The base score and bonus are multiplied together. Add the bonus to the base score instead.",
+            "fix": "total = base_score + bonus"
           }
         ],
         "set-e": [
@@ -713,17 +728,21 @@ const GAME_DATA = {
             "concept": "Off-by-one",
             "lines": [
               "def first_evens(n):",
-              "    return [2 * i for i in range(1, n)]"
+              "    values = []",
+              "    start = 1",
+              "    for i in range(start, n):",
+              "        values.append(2 * i)",
+              "    return values"
             ],
             "bugLines": [
-              2
+              4
             ],
             "input": "first_evens(4)  # 2, 4, 6, 8",
             "expected": "[2, 4, 6, 8]",
             "actual": "[2, 4, 6]",
-            "hint": "Check whether range(1, n) includes n.",
-            "explanation": "range(1, 4) stops at 3, giving only three even numbers. Use range(1, n + 1).",
-            "fix": "return [2 * i for i in range(1, n + 1)]"
+            "hint": "The loop builds one value for each number in its range. Does that range reach n?",
+            "explanation": "range(start, n) stops before n, so the final even number is skipped. Use n + 1 as the exclusive stop.",
+            "fix": "for i in range(start, n + 1):"
           },
           {
             "id": "e-basics-2",
@@ -752,17 +771,20 @@ const GAME_DATA = {
             "concept": "Wrong operator",
             "lines": [
               "def is_div3(n):",
-              "    return (n / 3) == 0"
+              "    divisor = 3",
+              "    remainder = n / divisor",
+              "    divisible = remainder == 0",
+              "    return divisible"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "is_div3(9)",
             "expected": "True",
             "actual": "False",
-            "hint": "Use the operator that computes remainder.",
-            "explanation": "9 / 3 is 3.0, not 0. Use modulo %: n % 3 == 0.",
-            "fix": "return (n % 3) == 0"
+            "hint": "The comparison checks for zero, so inspect what is stored as the remainder.",
+            "explanation": "Regular division returns the quotient, 3.0, rather than the leftover amount. Use modulo % to get the remainder.",
+            "fix": "remainder = n % divisor"
           },
           {
             "id": "e-basics-4",
@@ -770,17 +792,20 @@ const GAME_DATA = {
             "concept": "Swapped variables",
             "lines": [
               "def percent_of(part, whole):",
-              "    return round(whole * 100 / part, 1)"
+              "    numerator = part",
+              "    denominator = whole",
+              "    percent = denominator * 100 / numerator",
+              "    return round(percent, 1)"
             ],
             "bugLines": [
-              2
+              4
             ],
             "input": "percent_of(part=25, whole=200)",
             "expected": "12.5",
             "actual": "800.0",
-            "hint": "Check which value belongs in the numerator.",
-            "explanation": "part and whole are swapped. Compute part * 100 / whole.",
-            "fix": "return round(part * 100 / whole, 1)"
+            "hint": "The numerator should be the portion, and the denominator should be the whole.",
+            "explanation": "The percentage calculation reverses the numerator and denominator. Use the portion over the whole, then multiply by 100.",
+            "fix": "percent = numerator * 100 / denominator"
           },
           {
             "id": "e-basics-5",
@@ -788,17 +813,20 @@ const GAME_DATA = {
             "concept": "Operator precedence",
             "lines": [
               "def c_to_f(c):",
-              "    return round(c + 32 * 9 / 5, 1)"
+              "    scale = 9 / 5",
+              "    offset = 32",
+              "    temp_f = c + offset * scale",
+              "    return round(temp_f, 1)"
             ],
             "bugLines": [
-              2
+              4
             ],
             "input": "c_to_f(0)",
             "expected": "32.0",
             "actual": "57.6",
-            "hint": "Only c should be multiplied by 9 / 5.",
-            "explanation": "32 was multiplied by 9 / 5 instead of c. Compute c * 9 / 5 + 32.",
-            "fix": "return round(c * 9 / 5 + 32, 1)"
+            "hint": "The scale converts the temperature; the offset should be added afterward.",
+            "explanation": "The offset is multiplied by the scale instead of being added after converting c. Apply the scale to c, then add 32.",
+            "fix": "temp_f = c * scale + offset"
           },
           {
             "id": "e-basics-6",
@@ -2847,17 +2875,20 @@ const GAME_DATA = {
             "concept": "Case sensitivity",
             "lines": [
               "def is_py_file(name):",
-              "    return name.endswith('.py')"
+              "    cleaned = name.strip()",
+              "    suffix = '.py'",
+              "    matches = cleaned.endswith(suffix)",
+              "    return matches"
             ],
             "bugLines": [
-              2
+              4
             ],
             "input": "is_py_file('LAB.PY')  # case-insensitive",
             "expected": "True",
             "actual": "False",
-            "hint": "Does endswith() treat '.PY' the same as '.py'?",
-            "explanation": "String suffix checks are case-sensitive. Normalize with name.lower().endswith('.py').",
-            "fix": "return name.lower().endswith('.py')"
+            "hint": "The extension can use different letter casing. Normalize before comparing.",
+            "explanation": "The suffix check is case-sensitive, so '.PY' does not match '.py'. Compare cleaned.lower() with the lowercase suffix.",
+            "fix": "matches = cleaned.lower().endswith(suffix)"
           },
           {
             "id": "c-str-3",
@@ -2947,17 +2978,20 @@ const GAME_DATA = {
             "concept": "Slice step",
             "lines": [
               "def every_second(word):",
-              "    return word[::1]"
+              "    start = 0",
+              "    step = 1",
+              "    selected = word[start::step]",
+              "    return selected"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "every_second('abcdef')",
             "expected": "'ace'",
             "actual": "'abcdef'",
-            "hint": "Check the step size in the slice.",
-            "explanation": "A step of 1 takes every character. Use word[::2] to skip every other character.",
-            "fix": "return word[::2]"
+            "hint": "The start is correct; check how many positions the slice advances each time.",
+            "explanation": "A step of 1 takes every character. Use a step of 2 to select every other character.",
+            "fix": "step = 2"
           },
           {
             "id": "d-str-2",
@@ -2965,17 +2999,21 @@ const GAME_DATA = {
             "concept": "Case sensitivity",
             "lines": [
               "def starts_with_p(name):",
-              "    return name.startswith('p')"
+              "    cleaned = name.strip()",
+              "    first = cleaned[:1]",
+              "    expected_prefix = 'p'",
+              "    matches = first == expected_prefix",
+              "    return matches"
             ],
             "bugLines": [
-              2
+              5
             ],
             "input": "starts_with_p('Plaksha')  # case-insensitive",
             "expected": "True",
             "actual": "False",
-            "hint": "Compare uppercase 'P' with lowercase 'p'.",
-            "explanation": "startswith('p') fails on 'Plaksha' because of casing. Lowercase first: name.lower().startswith('p').",
-            "fix": "return name.lower().startswith('p')"
+            "hint": "The first character is compared with a lowercase prefix. What if the name starts uppercase?",
+            "explanation": "The comparison is case-sensitive, so uppercase 'P' does not equal lowercase 'p'. Normalize the first character before comparing.",
+            "fix": "matches = first.lower() == expected_prefix"
           },
           {
             "id": "d-str-3",
@@ -3043,17 +3081,20 @@ const GAME_DATA = {
             "concept": "Wrong delimiter",
             "lines": [
               "def csv_parts(line):",
-              "    return line.split(' ')"
+              "    delimiter = ' '",
+              "    parts = line.split(delimiter)",
+              "    cleaned = [part.strip() for part in parts]",
+              "    return cleaned"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "csv_parts('a,b,c')",
             "expected": "['a', 'b', 'c']",
             "actual": "['a,b,c']",
-            "hint": "What character separates values in 'a,b,c'?",
-            "explanation": "Splitting on space finds no spaces and returns the whole string. Split on ','.",
-            "fix": "return line.split(',')"
+            "hint": "The input is comma-separated. Check which delimiter the split uses.",
+            "explanation": "The delimiter is a space, so the comma-separated input stays as one item. Split on a comma instead.",
+            "fix": "parts = line.split(',')"
           }
         ],
         "set-e": [
@@ -3063,17 +3104,20 @@ const GAME_DATA = {
             "concept": "Slice bound",
             "lines": [
               "def initials_two(word):",
-              "    return word[:1]"
+              "    start = 0",
+              "    stop = 1",
+              "    initials = word[start:stop]",
+              "    return initials"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "initials_two('GWiST')",
             "expected": "'GW'",
             "actual": "'G'",
-            "hint": "Check the stop index of the slice.",
-            "explanation": "word[:1] only returns index 0. Use word[:2] to take the first two letters.",
-            "fix": "return word[:2]"
+            "hint": "The start is correct; check the exclusive stop needed for two characters.",
+            "explanation": "A slice excludes its stop index, so a stop of 1 returns only one character. Set it to 2.",
+            "fix": "stop = 2"
           },
           {
             "id": "e-str-2",
@@ -3081,7 +3125,10 @@ const GAME_DATA = {
             "concept": "Case sensitivity",
             "lines": [
               "def has_e(word):",
-              "    return 'e' in word"
+              "    normalized = word",
+              "    target = 'e'",
+              "    found = target in normalized",
+              "    return found"
             ],
             "bugLines": [
               2
@@ -3089,9 +3136,9 @@ const GAME_DATA = {
             "input": "has_e('STEM')  # case-insensitive",
             "expected": "True",
             "actual": "False",
-            "hint": "Does 'e' match uppercase 'E'?",
-            "explanation": "Membership checks on strings are case-sensitive. Use 'e' in word.lower().",
-            "fix": "return 'e' in word.lower()"
+            "hint": "The target is lowercase. Normalize the word before checking membership.",
+            "explanation": "String membership is case-sensitive, so uppercase 'E' is missed. Lowercase the word before checking it.",
+            "fix": "normalized = word.lower()"
           },
           {
             "id": "e-str-3",
@@ -3159,7 +3206,9 @@ const GAME_DATA = {
             "concept": "join separator",
             "lines": [
               "def make_path(parts):",
-              "    return '-'.join(parts)"
+              "    separator = '-'",
+              "    path = separator.join(parts)",
+              "    return path"
             ],
             "bugLines": [
               2
@@ -3167,9 +3216,9 @@ const GAME_DATA = {
             "input": "make_path(['lab', 'set-e'])  # slash path",
             "expected": "'lab/set-e'",
             "actual": "'lab-set-e'",
-            "hint": "Check the separator string passed to join().",
-            "explanation": "A dash is used instead of a forward slash. Use '/'.join(parts).",
-            "fix": "return '/'.join(parts)"
+            "hint": "This should look like a file path. Check which character joins its parts.",
+            "explanation": "The path components are joined with a dash instead of a slash. Set the separator to '/'.",
+            "fix": "separator = '/'"
           }
         ]
       }
@@ -3757,17 +3806,20 @@ const GAME_DATA = {
             "concept": "Sorting missing",
             "lines": [
               "def median_three(nums):",
-              "    return nums[1]"
+              "    ordered = sorted(nums)",
+              "    middle = len(ordered) // 2 - 1",
+              "    median = ordered[middle]",
+              "    return median"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "median_three([9, 1, 5])",
             "expected": "5",
             "actual": "1",
-            "hint": "Is the middle position guaranteed to be the median?",
-            "explanation": "The input is unsorted, so nums[1] is 1 instead of the median 5. Sort first with sorted(nums)[1].",
-            "fix": "return sorted(nums)[1]"
+            "hint": "The values are sorted. Check the index used to select the middle one.",
+            "explanation": "For three values, len(ordered) // 2 is index 1. Subtracting one selects index 0 instead.",
+            "fix": "middle = len(ordered) // 2"
           },
           {
             "id": "d-algo-3",
@@ -4387,17 +4439,20 @@ const GAME_DATA = {
             "concept": "Integer division",
             "lines": [
               "def f1_ratio(num, den):",
-              "    return 2 * (num // den)"
+              "    factor = 2",
+              "    ratio = num // den",
+              "    score = factor * ratio",
+              "    return round(score, 2)"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "f1_ratio(num=3, den=4)",
             "expected": "1.5",
             "actual": "0",
-            "hint": "Check which division operator ran inside the parentheses.",
-            "explanation": "Floor division // collapses 3 / 4 to 0 before multiplying by 2. Use float division /.",
-            "fix": "return round(2 * (num / den), 2)"
+            "hint": "The factor is ready; check whether the ratio keeps its fractional part.",
+            "explanation": "Floor division // collapses 3 / 4 to 0 before the factor is applied. Use regular division so the ratio stays 0.75.",
+            "fix": "ratio = num / den"
           },
           {
             "id": "c-ml-3",
@@ -4444,17 +4499,20 @@ const GAME_DATA = {
             "concept": "Normalization formula",
             "lines": [
               "def minmax(x, lo, hi):",
-              "    return round((x - lo) / hi, 2)"
+              "    distance = x - lo",
+              "    span = hi",
+              "    scaled = distance / span",
+              "    return round(scaled, 2)"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "minmax(x=15, lo=10, hi=20)",
             "expected": "0.5",
             "actual": "0.25",
-            "hint": "What is the width of the interval [lo, hi]?",
-            "explanation": "Dividing by hi instead of the range (hi - lo) mis-scales values when lo is nonzero.",
-            "fix": "return round((x - lo) / (hi - lo), 2)"
+            "hint": "The denominator should measure the full width of the interval.",
+            "explanation": "The span is hi - lo, not hi alone. With a nonzero lower bound, using hi mis-scales the value.",
+            "fix": "span = hi - lo"
           },
           {
             "id": "c-ml-6",
@@ -4502,17 +4560,19 @@ const GAME_DATA = {
             "concept": "Integer division",
             "lines": [
               "def decay_lr(lr, epoch):",
-              "    return lr // (epoch + 1)"
+              "    next_epoch = epoch + 1",
+              "    decayed = lr // next_epoch",
+              "    return round(decayed, 3)"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "decay_lr(lr=0.5, epoch=1)",
             "expected": "0.25",
             "actual": "0.0",
-            "hint": "Check the division operator used for scaling.",
-            "explanation": "Floor division // collapses 0.5 / 2 down to 0.0, freezing training. Use /.",
-            "fix": "return round(lr / (epoch + 1), 3)"
+            "hint": "The epoch divisor is correct; check whether scaling keeps decimal precision.",
+            "explanation": "Floor division collapses 0.5 / 2 down to 0.0, freezing training. Use regular division.",
+            "fix": "decayed = lr / next_epoch"
           },
           {
             "id": "d-ml-3",
@@ -4577,17 +4637,20 @@ const GAME_DATA = {
             "concept": "Formula factor",
             "lines": [
               "def f1(prec, rec):",
-              "    return round((prec * rec) / (prec + rec), 2)"
+              "    product = prec * rec",
+              "    total = prec + rec",
+              "    score = product / total",
+              "    return round(score, 2)"
             ],
             "bugLines": [
-              2
+              4
             ],
             "input": "f1(prec=0.8, rec=0.8)",
             "expected": "0.8",
             "actual": "0.4",
-            "hint": "When precision and recall are both 0.8, F1 should also be 0.8.",
-            "explanation": "The harmonic mean F1 score requires multiplying by 2: 2 * prec * rec / (prec + rec).",
-            "fix": "return round(2 * (prec * rec) / (prec + rec), 2)"
+            "hint": "The harmonic mean of equal precision and recall should keep that same value.",
+            "explanation": "The harmonic mean includes a factor of 2 in the numerator. Without it, equal inputs produce half the expected score.",
+            "fix": "score = 2 * product / total"
           }
         ],
         "set-e": [
@@ -4597,17 +4660,20 @@ const GAME_DATA = {
             "concept": "Wrong denominator",
             "lines": [
               "def precision_score(tp, fp):",
-              "    return round(tp / fp, 2)"
+              "    false_positives = fp",
+              "    denominator = false_positives",
+              "    precision = tp / denominator",
+              "    return round(precision, 2)"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "precision_score(tp=4, fp=1)",
             "expected": "0.8",
             "actual": "4.0",
-            "hint": "Precision divides true positives by all predicted positives.",
-            "explanation": "Dividing by fp alone skips tp in the denominator. Divide by (tp + fp).",
-            "fix": "return round(tp / (tp + fp), 2)"
+            "hint": "Precision divides true positives by all predicted positives, not only false positives.",
+            "explanation": "Precision divides true positives by all predicted positives, not only false positives.",
+            "fix": "denominator = tp + false_positives"
           },
           {
             "id": "e-ml-2",
@@ -4615,17 +4681,19 @@ const GAME_DATA = {
             "concept": "Integer division",
             "lines": [
               "def batch_mean(total_loss, batch_size):",
-              "    return total_loss // batch_size"
+              "    count = batch_size",
+              "    mean = total_loss // count",
+              "    return mean"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "batch_mean(total_loss=5, batch_size=4)",
             "expected": "1.25",
             "actual": "1",
-            "hint": "Check which division operator truncates the decimal.",
-            "explanation": "// drops the .25 remainder. Use / for floating-point division.",
-            "fix": "return round(total_loss / batch_size, 2)"
+            "hint": "A batch mean may be fractional. Check whether the division keeps decimal values.",
+            "explanation": "Floor division drops the .25 remainder. Use regular division to preserve the fractional mean.",
+            "fix": "mean = total_loss / count"
           },
           {
             "id": "e-ml-3",
@@ -4633,17 +4701,19 @@ const GAME_DATA = {
             "concept": "Gradient descent sign",
             "lines": [
               "def update_theta(theta, g, lr):",
-              "    return round(theta + lr * g, 2)"
+              "    step = lr * g",
+              "    updated = theta + step",
+              "    return round(updated, 2)"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "update_theta(theta=1.0, g=2.0, lr=0.2)",
             "expected": "0.6",
             "actual": "1.4",
-            "hint": "To lower loss, step opposite the gradient.",
-            "explanation": "+ lr * g climbs uphill. Use theta - lr * g.",
-            "fix": "return round(theta - lr * g, 2)"
+            "hint": "Gradient descent moves opposite the gradient to lower the loss.",
+            "explanation": "Adding the gradient step moves uphill. Subtract the step from theta instead.",
+            "fix": "updated = theta - step"
           },
           {
             "id": "e-ml-4",
@@ -4651,17 +4721,21 @@ const GAME_DATA = {
             "concept": "Data leakage",
             "lines": [
               "def train_avg(data, split):",
-              "    return round(sum(data) / len(data), 2)"
+              "    train_rows = data[:split]",
+              "    train_total = sum(data)",
+              "    train_count = len(train_rows)",
+              "    average = train_total / train_count",
+              "    return round(average, 2)"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "train_avg([2, 4, 90], split=2)",
             "expected": "3.0",
-            "actual": "32.0",
-            "hint": "Notice which parameter is never used.",
-            "explanation": "It averages the full dataset including the test value 90. Use data[:split].",
-            "fix": "return round(sum(data[:split]) / len(data[:split]), 2)"
+            "actual": "48.0",
+            "hint": "The training rows are selected first. Check which values contribute to their total.",
+            "explanation": "The total includes the held-out value 90, leaking test data into the training average. Sum only train_rows.",
+            "fix": "train_total = sum(train_rows)"
           },
           {
             "id": "e-ml-5",
@@ -4669,17 +4743,19 @@ const GAME_DATA = {
             "concept": "SSE missing square",
             "lines": [
               "def sse(preds, ys):",
-              "    return sum(p - y for p, y in zip(preds, ys))"
+              "    errors = [p - y for p, y in zip(preds, ys)]",
+              "    total = sum(errors)",
+              "    return total"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "sse(preds=[5, 1], ys=[3, 3])",
             "expected": "8",
             "actual": "0",
-            "hint": "Why did errors of +2 and -2 cancel out?",
-            "explanation": "Sum of Squared Errors requires squaring each residual: (p - y) ** 2.",
-            "fix": "return sum((p - y) ** 2 for p, y in zip(preds, ys))"
+            "hint": "Positive and negative residuals can cancel. What should happen before summing?",
+            "explanation": "Sum of Squared Errors squares each residual before adding them, so opposite errors cannot cancel.",
+            "fix": "total = sum(error ** 2 for error in errors)"
           },
           {
             "id": "e-ml-6",
@@ -4687,17 +4763,19 @@ const GAME_DATA = {
             "concept": "Wrong denominator",
             "lines": [
               "def error_rate(wrong, right):",
-              "    return round(wrong / right, 2)"
+              "    total = wrong + right",
+              "    rate = (total - right) / right",
+              "    return round(rate, 2)"
             ],
             "bugLines": [
-              2
+              3
             ],
             "input": "error_rate(wrong=2, right=8)",
             "expected": "0.2",
             "actual": "0.25",
-            "hint": "Error rate divides wrong predictions by total predictions.",
-            "explanation": "Dividing by right skips the wrong count in the denominator. Divide by (wrong + right).",
-            "fix": "return round(wrong / (wrong + right), 2)"
+            "hint": "The total count is available. Compare the rate's denominator with that total.",
+            "explanation": "The denominator counts only right predictions. Error rate divides wrong predictions by all predictions.",
+            "fix": "rate = (total - right) / total"
           }
         ]
       }
@@ -6076,6 +6154,13 @@ const BRAND_LOGOS = {
     transform-origin: left center;
     transform: scaleX(0);
     transition: transform 240ms var(--ease);
+  }
+
+  .level-seg-fill.progress-tick { animation: progressTick 520ms var(--ease); }
+
+  @keyframes progressTick {
+    0%, 100% { filter: brightness(1); }
+    42% { filter: brightness(1.8); box-shadow: 0 0 12px currentColor; }
   }
 
   .level-seg.boss .level-seg-fill { background: var(--lab-violet); }
@@ -7929,6 +8014,314 @@ const BRAND_LOGOS = {
   body.reduced-motion .clock-badge.time-up .clock-face { border: 2px solid var(--bug-ink); }
   body.reduced-motion .clock-badge.time-up .clock-label { color: #FFF; }
 
+  #screenStart.active .cover-top-row { animation: homeRise 520ms var(--ease) both; }
+  #screenStart.active .cover-grid { animation: homeRise 620ms var(--ease) 70ms both; }
+  #screenStart.active .cover-title { animation: homeTitleArrive 680ms var(--ease) 100ms both; }
+  #screenStart.active .sample-card { animation: homeSnippetFloat 5s ease-in-out 700ms infinite; }
+  #screenStart.active .cover-meta { animation: homeRise 540ms var(--ease) 220ms both; }
+  #screenStart.active .cover-pool { animation: homeRise 540ms var(--ease) 300ms both; }
+  #screenStart.active .cover-actions { animation: homeRise 540ms var(--ease) 380ms both; }
+
+  .code-line.found { animation: correctLineCatch 460ms cubic-bezier(0.2, 1.45, 0.4, 1) both; }
+  .note-box.solved.show { animation: correctFeedbackPop 420ms var(--ease); }
+  .note-box.solved.show .note-pts { animation: pointsBounce 520ms 90ms both; }
+  .note-box.nudge.show { animation: wrongFeedbackWiggle 360ms ease-in-out; }
+  .code-line.wrong { animation: nudgeShake 320ms ease-in-out, wrongLineFlash 420ms ease-out; }
+
+  @keyframes homeRise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes homeTitleArrive {
+    from { opacity: 0; transform: translateY(18px) scale(0.97); filter: blur(4px); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+
+  @keyframes homeSnippetFloat {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-6px) rotate(0.35deg); }
+  }
+
+  @keyframes correctLineCatch {
+    0% { transform: scale(0.98); box-shadow: inset 0 0 0 0 rgba(110, 231, 183, 0); }
+    55% { transform: scale(1.015); box-shadow: inset 0 0 0 1px rgba(110, 231, 183, 0.42); }
+    100% { transform: scale(1); box-shadow: inset 0 0 0 0 rgba(110, 231, 183, 0); }
+  }
+
+  @keyframes correctFeedbackPop {
+    0% { opacity: 0; transform: translateY(8px) scale(0.97); }
+    70% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes pointsBounce {
+    0%, 100% { transform: scale(1); }
+    40% { transform: scale(1.18); }
+    70% { transform: scale(0.96); }
+  }
+
+  @keyframes wrongFeedbackWiggle {
+    0%, 100% { transform: translateX(0); }
+    30% { transform: translateX(-5px); }
+    65% { transform: translateX(4px); }
+  }
+
+  @keyframes wrongLineFlash {
+    0%, 100% { box-shadow: inset 0 0 0 0 rgba(255, 104, 122, 0); }
+    45% { box-shadow: inset 0 0 0 1px rgba(255, 104, 122, 0.55); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #screenStart.active .sample-card { animation: none !important; }
+  }
+
+  body.reduced-motion #screenStart.active .sample-card { animation: none !important; }
+
+  #screenGame.active .code-line { animation: codeLineReveal 240ms var(--ease) both; }
+  #screenLevelClear.active .stat-item { animation: milestoneStat 380ms var(--ease) both; }
+  #screenLevelClear.active .stat-item:nth-child(2) { animation-delay: 70ms; }
+  #screenLevelClear.active .stat-item:nth-child(3) { animation-delay: 140ms; }
+  #screenLevelClear.active .stat-item:nth-child(4) { animation-delay: 210ms; }
+
+  .hud-metric.score-pop { animation: scorePop 420ms cubic-bezier(0.2, 1.4, 0.4, 1); }
+  .hud-metric.streak-pop { animation: streakPop 460ms cubic-bezier(0.2, 1.4, 0.4, 1); }
+  .hud-metric.streak-pop.combo-milestone {
+    animation: streakMilestone 680ms cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+
+  @keyframes codeLineReveal {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes milestoneStat {
+    from { opacity: 0; transform: translateY(9px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes scorePop {
+    0%, 100% { transform: scale(1); }
+    45% { transform: scale(1.12); }
+  }
+
+  @keyframes streakPop {
+    0%, 100% { transform: translateY(0) scale(1); }
+    45% { transform: translateY(-3px) scale(1.14); }
+  }
+
+  @keyframes streakMilestone {
+    0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 rgba(255, 200, 87, 0); }
+    40% { transform: translateY(-4px) scale(1.18); box-shadow: 0 0 22px rgba(255, 200, 87, 0.28); }
+    70% { transform: translateY(1px) scale(0.98); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #screenGame.active .code-line,
+    #screenLevelClear.active .stat-item,
+    .level-seg-fill.progress-tick,
+    .hud-metric.score-pop,
+    .hud-metric.streak-pop,
+    .hud-metric.streak-pop.combo-milestone { animation: none !important; }
+  }
+
+  body.reduced-motion #screenGame.active .code-line,
+  body.reduced-motion #screenLevelClear.active .stat-item,
+  body.reduced-motion .level-seg-fill.progress-tick,
+  body.reduced-motion .hud-metric.score-pop,
+  body.reduced-motion .hud-metric.streak-pop,
+  body.reduced-motion .hud-metric.streak-pop.combo-milestone { animation: none !important; }
+
+  .cover-sheet {
+    background:
+      radial-gradient(ellipse at 82% 18%, rgba(112, 198, 255, 0.1), transparent 28rem),
+      linear-gradient(145deg, #172330, #101821 70%);
+  }
+
+  .cover-sheet > :not(.cover-circuit) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-circuit {
+    position: absolute;
+    z-index: 0;
+    top: 24px;
+    right: 12px;
+    width: min(44%, 480px);
+    height: auto;
+    color: var(--lab-blue);
+    opacity: 0.23;
+    pointer-events: none;
+  }
+
+  .cover-title {
+    font-family: var(--font-mono);
+    font-size: clamp(2.6rem, 7.3vw, 4.7rem);
+    letter-spacing: -0.085em;
+    line-height: 1;
+  }
+
+  .cover-top-row > span:first-child::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin: 0 9px 1px 0;
+    border-radius: 50%;
+    background: var(--ok-ink);
+    box-shadow: 0 0 10px rgba(110, 231, 183, 0.65);
+  }
+
+  .sample-card {
+    border-color: rgba(112, 198, 255, 0.28);
+    background: #0B0E13;
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.28), 0 0 28px rgba(112, 198, 255, 0.06);
+  }
+
+  .sample-head {
+    min-height: 40px;
+    padding: 7px 12px;
+    background: #141A23;
+  }
+
+  .sample-head span:first-child::before { content: none; }
+
+  .sample-file,
+  .sample-language {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sample-file {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  .file-mark,
+  .code-tab-icon {
+    color: var(--lab-blue);
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .sample-language {
+    color: var(--muted);
+    font: 700 0.62rem/1 var(--font-mono);
+    letter-spacing: 0.08em;
+  }
+
+  .sample-language::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ok-ink);
+  }
+
+  .sample-line {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .sample-line.mark {
+    background: rgba(139, 167, 255, 0.12);
+    border-left-color: var(--lab-lime);
+  }
+
+  .sample-terminal {
+    padding: 8px 14px 10px;
+    border-top: 1px solid rgba(194, 207, 226, 0.1);
+    background: #10141B;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+  }
+
+  .terminal-head,
+  .terminal-result {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .terminal-head {
+    margin-bottom: 7px;
+    color: #8290A2;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .terminal-state { color: var(--ok-ink); }
+  .terminal-command { color: #B8C6D8; }
+  .terminal-prompt { color: var(--lab-blue); }
+  .terminal-result { margin-top: 6px; color: #8190A1; }
+  .terminal-result strong { color: var(--ink); font-weight: 600; }
+  .terminal-result .terminal-actual strong { color: var(--bug-ink); }
+
+  .code-well::before {
+    content: none;
+    display: none;
+  }
+
+  .code-toolbar {
+    min-height: 36px;
+    padding: 0 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--rule);
+    background: #141821;
+    color: var(--muted);
+  }
+
+  .code-toolbar-left,
+  .editor-lights,
+  .code-tab {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .code-toolbar-left { min-width: 0; gap: 12px; }
+  .editor-lights { gap: 5px; }
+  .editor-lights i { width: 7px; height: 7px; border-radius: 50%; background: #FF6B71; }
+  .editor-lights i:nth-child(2) { background: #F7C65F; }
+  .editor-lights i:nth-child(3) { background: #68D391; }
+
+  .code-tab {
+    min-height: 35px;
+    gap: 7px;
+    padding: 0 10px;
+    border-bottom: 2px solid var(--lab-blue);
+    color: var(--ink);
+    font: 0.68rem/1 var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .code-runtime {
+    color: #8290A2;
+    font: 700 0.58rem/1 var(--font-mono);
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 759px) {
+    .cover-circuit { top: 16px; right: -24px; width: 58%; opacity: 0.13; }
+    .cover-title { font-size: clamp(2.45rem, 12vw, 4rem); }
+  }
+
+  @media (max-width: 560px) {
+    .code-toolbar { min-height: 34px; padding: 0 10px; }
+    .code-runtime { font-size: 0.52rem; }
+    .code-tab { min-height: 33px; padding: 0 6px; }
+    .editor-lights { gap: 4px; }
+    .editor-lights i { width: 6px; height: 6px; }
+    .sample-terminal { padding: 8px 10px 9px; font-size: 0.64rem; }
+    .terminal-head { font-size: 0.53rem; }
+  }
 
 </style>
 </head>
@@ -7959,6 +8352,21 @@ const BRAND_LOGOS = {
   <!-- SCREEN 1: COVER -->
   <main class="screen active" id="screenStart">
     <section class="sheet cover-sheet">
+      <svg class="cover-circuit" viewBox="0 0 480 300" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.5">
+          <path d="M480 38h-62v42h-44M480 67h-42v78h-36M480 221h-72v-43h-34M480 252h-45v-20h-64M288 80h-34V49h-66M288 168h-53v41h-48M288 204h-33v48h-67" />
+          <path d="M168 44h-42v42H82M168 236h-43v-30H82M391 80v65m-5-65h10m-10 65h10M202 168v41m-5-41h10m-10 41h10" />
+          <rect x="287" y="79" width="116" height="90" rx="8" />
+          <path d="M303 95h84M303 153h84M297 108h-9m9 14h-9m9 14h-9m118-28h-9m9 14h-9m9 14h-9" />
+        </g>
+        <text x="345" y="137" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="26" font-weight="700">&lt;/&gt;</text>
+        <g fill="currentColor">
+          <circle cx="82" cy="86" r="3" /><circle cx="82" cy="206" r="3" />
+          <circle cx="168" cy="44" r="3" /><circle cx="168" cy="236" r="3" />
+          <circle cx="480" cy="38" r="3" /><circle cx="480" cy="67" r="3" />
+          <circle cx="480" cy="221" r="3" /><circle cx="480" cy="252" r="3" />
+        </g>
+      </svg>
       <div class="cover-top-row">
         <span id="coverEdition">Python 3 field edition</span>
         <span class="tag tag-teal" id="coverBestStamp" hidden>Best 0</span>
@@ -7972,13 +8380,18 @@ const BRAND_LOGOS = {
 
         <div class="sample-card" aria-hidden="true">
           <div class="sample-head">
-            <span>Example snippet</span>
-            <span style="color:var(--bug-ink)">Tap line 3</span>
+            <span class="sample-file"><span class="file-mark">&lt;/&gt;</span><span>sum_to_n.py</span></span>
+            <span class="sample-language">PYTHON 3</span>
           </div>
           <div class="sample-line"><span class="ln">1</span><span><span class="tok-kw">def</span> <span class="tok-fn">sum_to_n</span>(n):</span></div>
           <div class="sample-line"><span class="ln">2</span><span>    total = <span class="tok-num">0</span></span></div>
           <div class="sample-line mark"><span class="ln">3</span><span>    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-bi">range</span>(<span class="tok-num">1</span>, n):</span></div>
           <div class="sample-line"><span class="ln">4</span><span>        total += i</span></div>
+          <div class="sample-terminal">
+            <div class="terminal-head"><span>TERMINAL</span><span class="terminal-state">RUN COMPLETE</span></div>
+            <div class="terminal-command"><span class="terminal-prompt">$</span> python sum_to_n.py</div>
+            <div class="terminal-result"><span>Expected <strong>15</strong></span><span class="terminal-actual">Actual <strong>10</strong></span></div>
+          </div>
         </div>
       </div>
 
@@ -7988,7 +8401,7 @@ const BRAND_LOGOS = {
         <span><strong>2 bugs</strong> per boss snippet</span>
       </div>
 
-      <div>
+      <div class="cover-pool">
         <div class="cover-meta">
           <span><strong>Question pool</strong></span>
           <span id="coverSetSummary">Random draw from 210 questions</span>
@@ -8304,6 +8717,7 @@ const BRAND_LOGOS = {
     puzzleRecords: {},
     foundInCurrent: [],
     selectionPuzzleId: null,
+    renderedLevelProgress: null,
     currentSkipped: false,
     missedOnly: false,
     timerPuzzleId: null,
@@ -8817,6 +9231,22 @@ const BRAND_LOGOS = {
     requestAnimationFrame(tick);
   }
 
+  function replayFeedbackAnimation(target, className, duration, milestone = false) {
+    if (!target || state.reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    target.classList.remove(className, "combo-milestone");
+    if (milestone) target.classList.add("combo-milestone");
+    void target.offsetWidth;
+    target.classList.add(className);
+    setTimeout(() => target.classList.remove(className, "combo-milestone"), duration);
+  }
+
+  function celebrateSolve(streak, streakBonus) {
+    replayFeedbackAnimation(el("hudScore").parentElement, "score-pop", 450);
+    const milestone = streak === 3 || streak === 5 || (streak > 5 && streak % 5 === 0);
+    replayFeedbackAnimation(el("hudStreakWrap"), "streak-pop", 720, milestone);
+    if (milestone) showToast(`${streak} in a row! +${streakBonus} streak bonus`);
+  }
+
   // Screen stack with deterministic focus on open
   function showScreen(id, focusTargetId) {
     for (const s of document.querySelectorAll(".screen")) {
@@ -9084,19 +9514,24 @@ const BRAND_LOGOS = {
 
   function renderProgressBar() {
     const track = el("levelProgressTrack");
+    const previousProgress = state.renderedLevelProgress;
+    const nextProgress = [];
     track.innerHTML = "";
     GAME_DATA.levels.forEach((lvl, idx) => {
       const cleared = lvl.puzzles.filter((p) => state.solvedIds[p.id]).length;
+      const advanced = previousProgress !== null && cleared > (previousProgress[idx] || 0);
+      nextProgress[idx] = cleared;
       const ratio = cleared / lvl.puzzles.length;
       const seg = document.createElement("button");
       seg.type = "button";
       const allDone = cleared === lvl.puzzles.length;
       seg.className = `level-seg${idx === state.levelIdx ? " current" : ""}${lvl.id === "boss" ? " boss" : ""}${allDone ? " done" : ""}`;
       seg.setAttribute("aria-label", `${lvl.name}: ${cleared} of ${lvl.puzzles.length} solved`);
-      seg.innerHTML = `<div class="level-seg-fill" style="transform:scaleX(${ratio.toFixed(3)})"></div>`;
+      seg.innerHTML = `<div class="level-seg-fill${advanced ? " progress-tick" : ""}" style="transform:scaleX(${ratio.toFixed(3)})"></div>`;
       seg.onclick = () => openLevelsModal();
       track.appendChild(seg);
     });
+    state.renderedLevelProgress = nextProgress;
   }
 
   function updateHUD() {
@@ -9274,12 +9709,22 @@ const BRAND_LOGOS = {
 
     const codeWell = el("codeWell");
     codeWell.innerHTML = "";
+    codeWell.insertAdjacentHTML("beforeend", `
+      <div class="code-toolbar" aria-hidden="true">
+        <span class="code-toolbar-left">
+          <span class="editor-lights"><i></i><i></i><i></i></span>
+          <span class="code-tab"><span class="code-tab-icon">&lt;/&gt;</span>${escHtml(p.id)}.py</span>
+        </span>
+        <span class="code-runtime">PYTHON 3 · TRACE</span>
+      </div>
+    `);
     p.lines.forEach((line, idx) => {
       const lineNo = idx + 1;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "code-line";
       btn.dataset.line = String(lineNo);
+      btn.style.animationDelay = `${Math.min(idx, 7) * 32}ms`;
       btn.setAttribute("aria-label", `Line ${lineNo}: ${line.trim() || "blank line"}`);
       btn.disabled = state.currentSkipped || state.currentSolved || state.timedOut;
       btn.innerHTML = `
@@ -9422,6 +9867,7 @@ const BRAND_LOGOS = {
       const alreadySolved = Boolean(state.solvedIds[p.id]);
       const firstTry = !state.hadWrongCurrent && !state.hintUsedCurrent;
       let earned = 0;
+      let streakBonus = 0;
 
       if (!alreadySolved) {
         const speedBonus = currentSpeedBonus();
@@ -9429,7 +9875,7 @@ const BRAND_LOGOS = {
         const newStreak = state.hintUsedCurrent ? Math.max(1, state.streak) : state.streak + 1;
         state.streak = newStreak;
         state.bestStreak = Math.max(state.bestStreak, state.streak);
-        const streakBonus = Math.min(
+        streakBonus = Math.min(
           state.streak * GAME_DATA.scoring.streakBonusPerLevel,
           GAME_DATA.scoring.streakBonusCap
         );
@@ -9443,6 +9889,7 @@ const BRAND_LOGOS = {
       saveProgress();
       updateHUD();
       animateScoreTo(state.score);
+      if (!alreadySolved) celebrateSolve(state.streak, streakBonus);
 
       el("partialBox").classList.remove("show");
       el("hintBox").classList.remove("show");
