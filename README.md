@@ -12,7 +12,11 @@ Open [`index.html`](index.html) in any browser on your phone or laptop.
 No server, no install, no internet connection required — the entire game lives inside a single self-contained HTML file with zero external libraries or CDN requests.
 
 ### Highlights
-- **7 progressive Labs × 6 puzzles = 42 Python puzzles**
+- **3 replayable question sets × 7 progressive Labs × 6 puzzles = 126 verified Python puzzles**
+  - **Set A (Classic)** — original 42-puzzle track
+  - **Set B (Campus)** — 42 fresh Python puzzles with new scenarios and edge cases
+  - **Set C (Field)** — 42 additional Python puzzles across every concept
+  - Progress is saved independently per set, and finishing a set offers a **Play next set** button alongside **Play again**.
   1. **Basics** — off-by-one, wrong initialisation, wrong operator, swapped variables, precedence, comparisons
   2. **Conditions** — `and`/`or` mix-ups, inverted checks, branch order, edge cases, De Morgan's trap, `if` vs `elif`
   3. **Loops** — accumulator resets, early return, infinite loops, mutating while looping, premature `break`, stale outer state
@@ -80,9 +84,13 @@ While tap is primary, desktop players can also use:
 │   ├── gwist-wordmark-transparent.png
 │   └── plaksha-mark-transparent.png
 ├── scripts/
-│   ├── verify_puzzles.py       # Runs all 42 buggy & fixed Python snippets to verify accuracy
-│   ├── verified_puzzles.json   # Verified puzzle source exported by verify_puzzles.py
-│   ├── build_html.py           # Rebuilds index.html from assets + verified puzzles
+│   ├── verify_puzzles.py       # Runs all 42 Set A buggy & fixed Python snippets
+│   ├── verified_puzzles.json   # Verified Set A puzzle source
+│   ├── verify_set_b.py         # Runs all 42 Set B (Campus) buggy & fixed snippets
+│   ├── verified_set_b.json     # Verified Set B puzzle source
+│   ├── verify_set_c.py         # Runs all 42 Set C (Field) buggy & fixed snippets
+│   ├── verified_set_c.json     # Verified Set C puzzle source
+│   ├── build_html.py           # Original single-set HTML generator (reference)
 │   └── audit_html.py           # Checks zero external URLs, JS syntax, and data integrity
 ├── docs/
 │   ├── DESIGN.md               # Visual system, brand tokens & anti-AI-slop rationale
@@ -99,12 +107,8 @@ To verify that every puzzle executes cleanly in Python and produces its exact do
 
 ```bash
 python scripts/verify_puzzles.py
-```
-
-To rebuild `index.html` after editing `scripts/verify_puzzles.py` or `assets/`:
-
-```bash
-python scripts/build_html.py
+python scripts/verify_set_b.py
+python scripts/verify_set_c.py
 python scripts/audit_html.py
 ```
 
