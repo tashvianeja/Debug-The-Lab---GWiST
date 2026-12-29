@@ -8159,7 +8159,7 @@ const BRAND_LOGOS = {
     --lab-violet: #B7A7FF;
     --comic-outline: rgba(139, 167, 255, 0.5);
     --comic-shadow: #07090E;
-    --font-display: "Arial Black", "Segoe UI Black", system-ui, sans-serif;
+    --font-display: "Courier New", "SFMono-Regular", Consolas, monospace;
   }
 
   html, body {
@@ -8192,9 +8192,9 @@ const BRAND_LOGOS = {
     position: relative;
     overflow: hidden;
     border-radius: 20px;
-    border-top: 5px solid #FFD34E;
+    border-top: 3px solid #8BA7FF;
     background:
-      radial-gradient(circle at 91% 12%, rgba(255, 211, 78, 0.13) 0 86px, transparent 87px),
+      radial-gradient(circle at 91% 12%, rgba(112, 198, 255, 0.06) 0 86px, transparent 87px),
       linear-gradient(145deg, #1B2431, #141922 75%);
     box-shadow: 7px 7px 0 var(--comic-shadow);
   }
@@ -8212,33 +8212,19 @@ const BRAND_LOGOS = {
   .cover-sheet > :not(.cover-sheet-decoration) { position: relative; z-index: 1; }
 
   .cover-title {
-    max-width: 10ch;
-    color: #F3F4FA;
-    font-family: Impact, "Arial Black", "Segoe UI Black", sans-serif;
-    font-size: clamp(3rem, 8vw, 5.2rem);
-    font-weight: 900;
-    letter-spacing: -0.055em;
-    line-height: 0.96;
-    text-shadow: 3px 3px 0 #8BA7FF, 6px 6px 0 #FF687A;
-    transform: rotate(-1deg);
+    max-width: none;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: clamp(2rem, 4.6vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+    text-transform: none;
   }
   .cover-top-row {
     color: #C2CAD6;
     font-family: var(--font-mono);
     font-weight: 800;
-  }
-  .cover-top-row > span:first-child::before {
-    content: "!";
-    display: inline-grid;
-    width: 17px;
-    height: 17px;
-    margin: 0 7px 0 0;
-    place-items: center;
-    border: 2px solid #111318;
-    border-radius: 50%;
-    background: #FFD34E;
-    color: #24213E;
-    font: 900 0.72rem/1 var(--font-sans);
   }
   .cover-sub { color: #C2CAD6; font-weight: 600; }
 
@@ -8253,7 +8239,7 @@ const BRAND_LOGOS = {
   }
   .sample-head {
     min-height: 42px;
-    padding: 8px 88px 8px 13px;
+    padding: 8px 13px;
     border-bottom: 2px solid var(--comic-outline);
     background: #202638;
     color: #E9EDF5;
@@ -8264,24 +8250,13 @@ const BRAND_LOGOS = {
   .sample-head span:first-child::before { content: none; }
   .case-label { display: inline-flex; align-items: center; gap: 8px; }
   .case-icon {
-    padding: 4px 6px;
-    border: 1px solid #FFD34E;
-    border-radius: 4px;
-    background: rgba(255, 211, 78, 0.16);
-    color: #FFD34E;
+    padding: 3px 6px;
+    border: 1px solid rgba(112, 198, 255, 0.45);
+    border-radius: 3px;
+    background: rgba(112, 198, 255, 0.1);
+    color: #A8DFFF;
     font-size: 0.55rem;
     letter-spacing: 0;
-  }
-  .case-sticker {
-    position: absolute;
-    z-index: 2;
-    top: -34px;
-    right: -24px;
-    width: 88px;
-    height: 88px;
-    overflow: visible;
-    filter: drop-shadow(3px 4px 0 #07090E);
-    transform: rotate(9deg);
   }
   .sample-line {
     padding: 6px 12px;
@@ -8498,18 +8473,15 @@ const BRAND_LOGOS = {
   .tag-ok { color: #8FE8C8; background: rgba(57, 217, 138, 0.1); border-color: rgba(57, 217, 138, 0.35); }
 
   @media (max-width: 759px) {
-    .cover-title { font-size: clamp(2.6rem, 12vw, 4.2rem); }
     .cover-sheet::before { width: 52%; opacity: 0.18; }
-    .case-sticker { top: -27px; right: -17px; width: 76px; height: 76px; }
-    .sample-head { padding-right: 70px; }
     .code-well::before { min-height: 36px; padding: 0 10px; font-size: 0.6rem; }
     .level-list { gap: 6px; }
   }
 
   @media (max-width: 560px) {
     .cover-sheet { padding: 22px 18px; }
-    .cover-title { font-size: clamp(2.45rem, 14vw, 3.7rem); }
-    .sample-head { min-height: 38px; padding-left: 9px; }
+    .cover-title { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+    .sample-head { min-height: 38px; padding: 8px 9px; }
     .sample-line { padding-right: 8px; padding-left: 8px; font-size: 0.72rem; }
     .sample-results { padding-right: 7px; padding-left: 7px; }
     .result-heading { font-size: 0.51rem; }
@@ -8561,19 +8533,6 @@ const BRAND_LOGOS = {
         </div>
 
         <div class="sample-card" aria-hidden="true">
-          <svg class="case-sticker" viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M50 2 59 15 74 9 77 25 94 27 88 43 99 53 86 63 91 80 74 80 67 96 53 87 40 99 32 84 15 89 16 72 1 64 12 51 3 37 19 29 18 13 35 17Z" fill="#FFD34E" stroke="#24213E" stroke-width="4" stroke-linejoin="round" />
-            <g fill="none" stroke="#24213E" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
-              <path d="m38 39-9-8m11 2-1-11m9 17 10-10m-22 22-12 1m19 4-11 10m21-10 11 8" />
-              <path d="m24 48-6-3m7 15-6 4m15-33-4-7m24 9 7-5" />
-            </g>
-            <ellipse cx="43" cy="49" rx="12" ry="17" fill="#F47C69" stroke="#24213E" stroke-width="3" />
-            <circle cx="43" cy="31" r="9" fill="#F47C69" stroke="#24213E" stroke-width="3" />
-            <circle cx="40" cy="30" r="2" fill="#FFFDF5" /><circle cx="47" cy="30" r="2" fill="#FFFDF5" />
-            <circle cx="61" cy="51" r="13" fill="#C9F0EF" fill-opacity="0.85" stroke="#24213E" stroke-width="4" />
-            <path d="m70 61 9 10" stroke="#24213E" stroke-linecap="round" stroke-width="5" />
-            <text x="49" y="88" text-anchor="middle" fill="#24213E" font-family="Arial Black, sans-serif" font-size="13" font-weight="900">BUG!</text>
-          </svg>
           <div class="sample-head">
             <span class="case-label"><span class="case-icon">CASE</span><span>FILE 01 · PYTHON</span></span>
           </div>
