@@ -170,7 +170,7 @@
     if (save.muted) return;
     try {
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      if (audio.state === "suspended") audio.resume();
+      if (audio.state === "suspended") audio.resume().catch(() => {});
       const up = 2 ** (Math.min(step, 8) / 12); // the solve jingle climbs with the streak
       if (kind === "solve") {
         note(180, 0, 0.09, "square", 0.05, 60);
@@ -1104,6 +1104,8 @@
 
   $("backdrop").innerHTML = ART.city;
   $("lift").innerHTML = ART.tech;
+  $("room").innerHTML = ART.wall;
+  $("peek").innerHTML = ART.tech;
   $("btnTitle").innerHTML = icon("back");
   $("btnExit").innerHTML = icon("close");
   for (const t of TOOLS) $(`tool-${t}`).insertAdjacentHTML("afterbegin", icon(t));

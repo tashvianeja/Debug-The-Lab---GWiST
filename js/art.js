@@ -72,6 +72,15 @@ const ART = (() => {
     <path class="current" d="M0 318h210l14 14h300l14-14h662"/><path class="current two" d="M1200 344H884l-12-12H532l-12 12H0"/>
     ${[120, 340, 640, 840, 1080].map((x, i) => `<circle class="via" cx="${x}" cy="${i === 1 ? 332 : 318}" r="4.5"/>`).join("")}</svg>`;
 
+  // The room behind the bench: pipes, a window on the city, a fan and cable runs.
+  const wall = `<svg class="wall" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <path class="w1" d="M0 40h1200v16H0zM0 72h1200v8H0z"/>${range(9, (i) => `<path class="w1" d="M${60 + i * 140} 32h14v56h-14z"/>`)}
+    <path class="wire1" d="M150 80v170q0 24 24 24h180q24 0 24 24v402M1130 80v210M330 80v90M560 80v420q0 20-20 20h-90"/><path class="wire2" d="M150 80v170q0 24 24 24h180q24 0 24 24v402M560 80v420q0 20-20 20h-90"/>
+    <g class="view" transform="translate(76 0)"><rect class="w1" x="820" y="120" width="230" height="190" rx="12"/><rect class="sky" x="832" y="132" width="206" height="166" rx="5"/><path class="hill" d="M832 298v-60h30v-34h38v50h24v-84h36v68h30v-34h26v26h22v68z"/><path class="lights" d="M842 250h6M874 222h6M886 240h6M934 190h6M946 210h6M934 232h6M1000 240h6"/><path class="w1" d="M930 132h8v166h-8z"/></g>
+    <circle class="w1" cx="690" cy="196" r="66"/><circle class="hole" cx="690" cy="196" r="54"/><g class="spin" style="transform-origin:690px 196px">${range(4, (i) => `<path class="w1" transform="rotate(${i * 90} 690 196)" d="M690 196c-22-14-22-40 0-50 16 14 14 34 0 50z"/>`)}</g>
+    <path class="w1" d="M60 330h52v78H60z"/><circle class="hole" cx="86" cy="356" r="14"/><path class="needle" d="M86 356l8-9"/><path class="hole" d="M70 384h32v6H70zM70 395h32v6H70z"/>
+    ${range(5, (i) => `<path class="w1" d="M${470 + i * 14} 560h7v90h-7z"/>`)}</svg>`;
+
   // Seven-segment digits for the bomb clock.
   const SEG = { a: "M3.5 1.5h5", b: "M10.5 3.5v5", c: "M10.5 11.5v5", d: "M3.5 18.5h5", e: "M1.5 11.5v5", f: "M1.5 3.5v5", g: "M3.5 10h5" };
   const LIT = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcfgd"];
@@ -93,5 +102,5 @@ const ART = (() => {
   };
   const icon = (id, cls = "") => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[id]}"/></svg>`;
 
-  return { machine, tech, city, digits, icon };
+  return { machine, tech, city, wall, digits, icon };
 })();

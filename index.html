@@ -44,6 +44,7 @@
 </main>
 
 <main id="game" hidden>
+  <div class="room" id="room" aria-hidden="true"></div>
   <header class="hud">
     <button type="button" class="round" id="btnExit" aria-label="Leave this round"></button>
     <div class="tiles" id="runSteps" role="img"></div>
@@ -114,6 +115,7 @@
 </main>
 
 <dialog id="dailyDialog" aria-labelledby="dailyTitle">
+  <div class="peek" id="peek" aria-hidden="true"></div>
   <div class="tiles" id="dailyPopTiles" aria-hidden="true"></div>
   <h2 id="dailyTitle">Today's sprint is ready</h2>
   <p id="dailyText"></p>
