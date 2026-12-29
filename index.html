@@ -5501,33 +5501,8 @@ const GAME_DATA = {
   "questionSets": [
     {
       "id": "random",
-      "label": "Random",
-      "name": "Fresh mix"
-    },
-    {
-      "id": "set-a",
-      "label": "Set A",
-      "name": "Classic"
-    },
-    {
-      "id": "set-b",
-      "label": "Set B",
-      "name": "Campus"
-    },
-    {
-      "id": "set-c",
-      "label": "Set C",
-      "name": "Field"
-    },
-    {
-      "id": "set-d",
-      "label": "Set D",
-      "name": "Studio"
-    },
-    {
-      "id": "set-e",
-      "label": "Set E",
-      "name": "Sprint"
+      "label": "Question pool",
+      "name": "Randomized draw"
     }
   ]
 };
@@ -7955,73 +7930,6 @@ const BRAND_LOGOS = {
   body.reduced-motion .clock-badge.time-up .clock-label { color: #FFF; }
 
 
-  /* Question set / Random mix switcher (matched to dark lab workbench) */
-  .set-picker {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-
-  @media (min-width: 520px) {
-    .set-picker {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .set-btn {
-    appearance: none;
-    border: 1px solid var(--rule-strong);
-    background: var(--lab-panel-raised);
-    color: var(--ink);
-    border-radius: var(--r-control);
-    padding: 9px 12px;
-    text-align: left;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 80ms var(--ease);
-  }
-
-  .set-btn:hover { border-color: var(--lab-blue); background: var(--lab-panel); }
-  .set-btn:active { transform: translateY(1px); }
-
-  .set-btn.active {
-    background: var(--lab-panel);
-    border: 1.5px solid var(--lab-blue);
-    box-shadow: 0 0 0 1px rgba(112, 198, 255, 0.25);
-  }
-
-  .set-btn-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px;
-    font-size: 0.84rem;
-    font-weight: 600;
-  }
-
-  .set-btn.active .set-btn-top { color: var(--lab-blue); }
-
-  .set-btn-meta {
-    font-size: 0.74rem;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .set-picker-label {
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--muted);
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .modal-set-wrap {
-    margin-bottom: 16px;
-  }
 </style>
 </head>
 <body>
@@ -8076,16 +7984,15 @@ const BRAND_LOGOS = {
 
       <div class="cover-meta">
         <span><strong id="statLevelCount">7</strong> labs</span>
-        <span><strong id="statPuzzleCount">42</strong> puzzles</span>
+        <span><strong id="statPuzzleCount">42</strong> questions this run</span>
         <span><strong>2 bugs</strong> per boss snippet</span>
       </div>
 
       <div>
-        <div class="set-picker-label">
-          <span>Question pool</span>
-          <span id="coverSetSummary">5 sets, 210 total puzzles</span>
+        <div class="cover-meta">
+          <span><strong>Question pool</strong></span>
+          <span id="coverSetSummary">Random draw from 210 questions</span>
         </div>
-        <div class="set-picker" id="coverSetPicker" role="group" aria-label="Choose question set"></div>
       </div>
 
       <div class="cover-actions">
@@ -8356,13 +8263,6 @@ const BRAND_LOGOS = {
         <span>Close</span>
       </button>
     </div>
-    <div class="modal-set-wrap">
-      <div class="set-picker-label">
-        <span>Question set</span>
-        <span id="modalSetHint">Progress is saved per set</span>
-      </div>
-      <div class="set-picker" id="modalSetPicker" role="group" aria-label="Switch question set"></div>
-    </div>
     <div class="level-list" id="modalLevelGrid"></div>
     <div class="modal-footer">
       <div class="modal-footer-left">
@@ -8466,9 +8366,11 @@ const BRAND_LOGOS = {
     el("footerCredit").textContent = `${GAME_DATA.club.name} (${GAME_DATA.club.fullName}), ${GAME_DATA.club.university}`;
     el("statLevelCount").textContent = GAME_DATA.levels.length;
     el("statPuzzleCount").textContent = totalPuzzlesCount();
-    const poolSets = GAME_DATA.levels[0] && GAME_DATA.levels[0].sets ? Object.keys(GAME_DATA.levels[0].sets).length : 1;
-    const totalAcrossSets = poolSets * totalPuzzlesCount();
-    el("coverSetSummary").textContent = `${poolSets} sets, ${totalAcrossSets} total puzzles`;
+    const poolQuestionCount = GAME_DATA.levels.reduce(
+      (sum, lvl) => sum + Object.values(lvl.sets || {}).flat().length,
+      0
+    );
+    el("coverSetSummary").textContent = `Random draw from ${poolQuestionCount} questions`;
     el("hintCostTag").textContent = `(-${GAME_DATA.scoring.hintStreakCost} streak)`;
 
     const wireClubLink = (anchor) => {
@@ -8507,10 +8409,6 @@ const BRAND_LOGOS = {
     return GAME_DATA.questionSets.find((s) => s.id === state.activeSetId) || GAME_DATA.questionSets[0];
   }
 
-  function fixedSetIds() {
-    return GAME_DATA.questionSets.map((s) => s.id).filter((id) => id !== "random");
-  }
-
   function shuffleArray(arr) {
     const out = [...arr];
     for (let i = out.length - 1; i > 0; i--) {
@@ -8543,12 +8441,6 @@ const BRAND_LOGOS = {
       const chosen = (drawByLevel[idx] || []).map((id) => poolMap.get(id)).filter(Boolean);
       lvl.puzzles = chosen.length === 6 ? chosen : lvl.sets["set-a"];
     });
-  }
-
-  function setSolvedCount(setId) {
-    if (setId === state.activeSetId) return Object.keys(state.solvedIds).length;
-    const saved = state.setProgress[setId];
-    return saved && saved.solvedIds ? Object.keys(saved.solvedIds).length : 0;
   }
 
   function snapshotActiveSet() {
@@ -8600,39 +8492,6 @@ const BRAND_LOGOS = {
     const rec = getPuzzleRecord(p.id);
     state.hadWrongCurrent = rec.wrongAttempts > 0;
     state.hintUsedCurrent = rec.hintUsed;
-  }
-
-  function nextUnfinishedSetId() {
-    const ids = fixedSetIds();
-    const curIdx = ids.indexOf(state.activeSetId);
-    for (let step = 1; step <= ids.length; step++) {
-      const candidate = ids[(curIdx + step) % ids.length];
-      if (candidate !== state.activeSetId && setSolvedCount(candidate) < totalPuzzlesCount()) return candidate;
-    }
-    return "random";
-  }
-
-  function renderSetPicker(containerId, onPick) {
-    const wrap = el(containerId);
-    if (!wrap) return;
-    wrap.innerHTML = "";
-    const total = totalPuzzlesCount();
-    GAME_DATA.questionSets.forEach((s) => {
-      const solved = setSolvedCount(s.id);
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `set-btn${s.id === state.activeSetId ? " active" : ""}`;
-      btn.setAttribute("aria-pressed", String(s.id === state.activeSetId));
-      btn.innerHTML = `
-        <span class="set-btn-top">
-          <span>${escHtml(s.label)}</span>
-          ${solved >= total ? ICO_CHECK : ""}
-        </span>
-        <span class="set-btn-meta">${s.id === "random" ? escHtml(s.name) : `${escHtml(s.name)} · ${solved}/${total}`}</span>
-      `;
-      btn.onclick = () => onPick(s.id);
-      wrap.appendChild(btn);
-    });
   }
 
   function questionTimeLimitSeconds() {
@@ -8722,20 +8581,8 @@ const BRAND_LOGOS = {
     if (Array.isArray(d.lastSeenRandomIds)) {
       state.lastSeenRandomIds = d.lastSeenRandomIds.filter((id) => typeof id === "string").slice(-168);
     }
-    if (typeof d.activeSetId === "string" && GAME_DATA.questionSets.some((s) => s.id === d.activeSetId)) {
-      state.activeSetId = d.activeSetId;
-    } else if (d.schemaVersion && d.schemaVersion <= 3) {
-      state.activeSetId = "set-a";
-    } else {
-      state.activeSetId = "random";
-    }
-    if (state.activeSetId === "random") {
-      applyRandomDraw(Array.isArray(d.randomDrawIds) ? d.randomDrawIds : buildRandomDraw(state.lastSeenRandomIds));
-    } else {
-      for (const lvl of GAME_DATA.levels) {
-        if (lvl.sets && lvl.sets[state.activeSetId]) lvl.puzzles = lvl.sets[state.activeSetId];
-      }
-    }
+    state.activeSetId = "random";
+    applyRandomDraw(Array.isArray(d.randomDrawIds) ? d.randomDrawIds : buildRandomDraw(state.lastSeenRandomIds));
     const puzzleIds = allPuzzleIds;
     if (d.solvedIds && typeof d.solvedIds === "object" && !Array.isArray(d.solvedIds)) {
       for (const [id, result] of Object.entries(d.solvedIds)) {
@@ -9030,11 +8877,6 @@ const BRAND_LOGOS = {
     } else {
       bestStamp.hidden = true;
     }
-    renderSetPicker("coverSetPicker", (setId) => {
-      activateSet(setId, true);
-      saveProgress();
-      refreshStartScreen();
-    });
     renderLevelRows("coverLevelGrid", (idx) => startLevel(idx, true));
   }
 
@@ -9789,27 +9631,10 @@ const BRAND_LOGOS = {
     const acc = solvedCount > 0 ? Math.round((firstTryCount / solvedCount) * 100) : 0;
 
     el("endStamp").textContent = solvedCount === total ? `${currentSetMeta().label} cleared` : `${currentSetMeta().label} report`;
-    const nextId = nextUnfinishedSetId();
-    const nextMeta = GAME_DATA.questionSets.find((s) => s.id === nextId);
     const nextBtn = el("btnNextSet");
-    if (state.activeSetId === "random") {
-      nextBtn.hidden = false;
-      nextBtn.textContent = "New random run";
-      nextBtn.onclick = () => startFreshRandomRun();
-    } else if (nextMeta && nextId !== state.activeSetId) {
-      nextBtn.hidden = false;
-      nextBtn.textContent = nextId === "random" ? "Play random mix" : `Play ${nextMeta.label} (${nextMeta.name})`;
-      nextBtn.onclick = () => {
-        if (nextId === "random") startFreshRandomRun();
-        else {
-          activateSet(nextId, true);
-          saveProgress();
-          startLevel(0, true);
-        }
-      };
-    } else {
-      nextBtn.hidden = true;
-    }
+    nextBtn.hidden = false;
+    nextBtn.textContent = "New random run";
+    nextBtn.onclick = () => startFreshRandomRun();
     el("endTitle").textContent = solvedCount === total
       ? GAME_DATA.messages.allClearHeadline
       : GAME_DATA.messages.partialClearHeadline;
@@ -9998,13 +9823,6 @@ const BRAND_LOGOS = {
     state.modalOpener = document.activeElement;
     disarmReset();
     const refreshModal = () => {
-      renderSetPicker("modalSetPicker", (setId) => {
-        activateSet(setId, true);
-        saveProgress();
-        refreshModal();
-        refreshStartScreen();
-        showToast(`Switched to ${currentSetMeta().label} (${currentSetMeta().name})`);
-      });
       renderLevelRows("modalLevelGrid", (idx) => {
         closeLevelsModal(false);
         startLevel(idx, true);

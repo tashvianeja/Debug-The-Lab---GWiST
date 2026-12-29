@@ -12,10 +12,9 @@ Open [`index.html`](index.html) in any browser on your phone or laptop.
 No server, no install, no internet connection required — the entire game lives inside a single self-contained HTML file with zero external libraries or CDN requests.
 
 ### Highlights
-- **Random mix by default across 5 question sets = 210 verified Python puzzles (30 per lab)**
-  - Every new game randomly draws 6 unique puzzles per lab from the 30-puzzle pool (avoiding recently seen puzzles), so replays stay fresh automatically.
-  - Players can also switch anytime between **Random**, **Set A (Classic)**, **Set B (Campus)**, **Set C (Field)**, **Set D (Studio)**, and **Set E (Sprint)** from the cover screen or **Labs** menu.
-  - Progress is saved independently per mode in `localStorage`.
+- **One shared pool of 210 verified Python puzzles (30 per lab)**
+  - Each run randomly draws 6 unique questions per lab from the full pool for that lab, avoiding recently seen questions where possible.
+  - Questions are shuffled within each lab, and progress is saved in `localStorage`.
   1. **Basics** — off-by-one, wrong initialisation, wrong operator, swapped variables, precedence, comparisons
   2. **Conditions** — `and`/`or` mix-ups, inverted checks, branch order, edge cases, De Morgan's trap, `if` vs `elif`
   3. **Loops** — accumulator resets, early return, infinite loops, mutating while looping, premature `break`, stale outer state
