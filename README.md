@@ -9,7 +9,7 @@ Every snippet runs without syntax errors — it just produces the wrong answer. 
 ## Quick Play
 
 Open [`index.html`](index.html) in any browser on your phone or laptop.  
-No server, no install, no internet connection required — the entire game lives inside a single self-contained HTML file with zero external libraries or CDN requests.
+No server, install, or internet connection required — the game uses bundled local assets, with zero external libraries or CDN requests.
 
 ### Highlights
 - **One shared pool of 210 verified Python puzzles (30 per lab)**
@@ -23,8 +23,8 @@ No server, no install, no internet connection required — the entire game lives
   6. **Numbers & ML** — wrong denominator, integer division, flipped gradient descent sign, data leakage, MSE missing square, precision vs recall
   7. **Boss Lab** — **2-tap mechanic**: each snippet hides **two interacting bugs**; tap both lines to solve!
 - **Mobile-first & encouraging** — generous 48px tap targets, friendly per-puzzle speed-bonus timer (never kicks you out or punishes), unlimited retries with near-miss nudges, optional Hint button (`-1 streak`), and a synthesized sound toggle.
-- **Anti-generic *Editorial Lab Notebook* design** — warm parchment topographic paper and deep pine ink sampled straight from the GWiST logo, accented with Plaksha University's canopy teal and lagoon cyan.
-- **100% offline & GitHub Pages ready** — both club logos are embedded as crisp, compact transparent PNGs inside `index.html`.
+- **Dark arcade lab design** — graphite panels, syntax-colored Python snippets, restrained neon accents, and local Orbitron display lettering.
+- **100% offline & GitHub Pages ready** — club logos are embedded in `index.html`; the Orbitron display font is bundled locally under its SIL Open Font License.
 
 ---
 
@@ -75,8 +75,10 @@ While tap is primary, desktop players can also use:
 
 ```text
 .
-├── index.html                  # Self-contained single-file game (GitHub Pages entry)
+├── index.html                  # Game entry point (GitHub Pages)
 ├── assets/
+│   ├── Orbitron-Variable.ttf   # Open-license sci-fi display font
+│   ├── OFL-Orbitron.txt        # Orbitron font license
 │   ├── gwist-logo.jpg          # Original GWiST logo provided by club
 │   ├── plaksha-logo.png        # Original Plaksha mark provided by club
 │   ├── gwist-wordmark-transparent.png
