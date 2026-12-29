@@ -1,6 +1,6 @@
 # Puzzle list
 
-Spoilers: this lists the answer to all 245 puzzles. `scripts/build_puzzles.py` generates it.
+Spoilers: this lists the answer to all 262 puzzles. `scripts/build_puzzles.py` generates it.
 
 ## Basics
 
@@ -18,9 +18,6 @@ Spoilers: this lists the answer to all 245 puzzles. `scripts/build_puzzles.py` g
 | `b-basics-4` | Backwards Change | Swapped variables | 2 | `-35` | `35` |
 | `b-basics-5` | Chilly Conversion | Operator precedence | 2 | `50.2` | `20.0` |
 | `b-basics-6` | Goldfish Total | Wrong assignment | 5 | `6` | `12` |
-| `c-basics-1` | Missed Index | Off-by-one | 3 | `[0, 1, 4]` | `[1, 4, 9]` |
-| `c-basics-2` | Inflated Count | Wrong initialisation | 2 | `3` | `2` |
-| `c-basics-3` | Rounded Too Early | Wrong operator | 2 | `3` | `3.5` |
 | `c-basics-4` | Speed Trap | Swapped variables | 2 | `0.02` | `60.0` |
 | `c-basics-5` | Perimeter Trap | Operator precedence | 2 | `11` | `16` |
 | `c-basics-6` | Tax Refund | Wrong operator | 3 | `82.0` | `118.0` |
@@ -32,10 +29,17 @@ Spoilers: this lists the answer to all 245 puzzles. `scripts/build_puzzles.py` g
 | `d-basics-6` | Losing Score | Wrong operator | 4 | `50` | `15` |
 | `e-basics-1` | Short Countdown | Off-by-one | 4 | `[2, 4, 6]` | `[2, 4, 6, 8]` |
 | `e-basics-2` | Zero Factor | Wrong initialisation | 2 | `0` | `27` |
-| `e-basics-3` | Divisible by 3 Check | Wrong operator | 3 | `False` | `True` |
-| `e-basics-4` | Tip Jar | Swapped variables | 4 | `800.0` | `12.5` |
 | `e-basics-5` | Heat Check | Operator precedence | 4 | `57.6` | `32.0` |
-| `e-basics-6` | Last One Wins | Wrong assignment | 5 | `4` | `7` |
+| `f-basics-1` | Split the Bill | Rounding too early | 2 | `13.2` | `13.75` |
+| `f-basics-3` | Room Tour | Wrong unit | 3 | `1.2` | `2.0` |
+| `f-basics-5` | Minus Touch | Extra minus sign | 5 | `9` | `-9` |
+| `f-basics-6` | Round Trip | Missing factor | 4 | `600` | `1100` |
+| `f-basics-7` | Clock Wrap | Missing % | 3 | `27` | `3` |
+| `f-basics-9` | Middle Seat | Wrong midpoint | 3 | `5` | `15` |
+| `f-basics-10` | Old Champion | Updated in the wrong order | 4 | `0` | `15` |
+| `ok-basics-6` | Round Up | None, bluff: Strange + and - 1 | Ship it | `3` | `3` |
+| `ok-basics-7` | Swap Shop | None, bluff: Swap with no spare variable | Ship it | `(2, 1)` | `(2, 1)` |
+| `ok-basics-8` | Backwards Clock | None, bluff: % with a negative number | Ship it | `21` | `21` |
 | `ok-basics-1` | Even Steven | None, bluff: range() stop value | Ship it | `[0, 2, 4]` | `[0, 2, 4]` |
 | `ok-basics-2` | Last Digit | None, bluff: % instead of // | Ship it | `2` | `2` |
 | `ok-basics-3` | Box Office | None, bluff: // in a money function | Ship it | `(3, 2)` | `(3, 2)` |
@@ -55,27 +59,23 @@ Spoilers: this lists the answer to all 245 puzzles. `scripts/build_puzzles.py` g
 | `b-cond-1` | Strict Entry | and / or mix-up | 2 | `False` | `True` |
 | `b-cond-2` | Closed Doors | Inverted condition | 3 | `False` | `True` |
 | `b-cond-3` | Fizz Without Buzz | Branch ordering | 2 | `'Fizz'` | `'FizzBuzz'` |
-| `b-cond-4` | Zero Degree Day | Missing edge case | 2 | `'liquid'` | `'solid'` |
 | `b-cond-5` | Half-Checked Password | Chained comparison | 2 | `False` | `True` |
 | `b-cond-6` | Double Discount | if vs elif | 5 | `25` | `0` |
-| `c-cond-1` | Both or Either | and / or mix-up | 2 | `True` | `False` |
 | `c-cond-2` | Flipped Flag | Inverted condition | 2 | `True` | `False` |
-| `c-cond-3` | Overshadowed Discount | Branch ordering | 2 | `10` | `25` |
 | `c-cond-4` | Exact Pass Mark | Missing edge case | 2 | `'retry'` | `'pass'` |
 | `c-cond-5` | Year 1900 | Missing edge case | 2 | `True` | `False` |
-| `c-cond-6` | Overwritten Label | if vs elif | 5 | `'mild'` | `'hot'` |
-| `d-cond-1` | Weekend Check | and / or mix-up | 2 | `False` | `True` |
-| `d-cond-2` | Reversed Lock | Inverted condition | 2 | `True` | `False` |
-| `d-cond-3` | Hidden Premium | Branch ordering | 2 | `'starter'` | `'annual'` |
 | `d-cond-4` | Free Age Limit | Missing edge case | 2 | `150` | `0` |
-| `d-cond-5` | Always Positive | Zero edge case | 2 | `'positive'` | `'zero'` |
-| `d-cond-6` | Clobbered Status | if vs elif | 5 | `'ok'` | `'full'` |
 | `e-cond-1` | Out of Bounds Gate | and / or mix-up | 2 | `False` | `True` |
-| `e-cond-2` | Backward Alert | Inverted condition | 2 | `False` | `True` |
-| `e-cond-3` | Blocked Gold | Branch ordering | 2 | `'bronze'` | `'gold'` |
-| `e-cond-4` | Adult Cutoff | Missing edge case | 2 | `False` | `True` |
-| `e-cond-5` | Always Rejected | De Morgan's trap | 2 | `True` | `False` |
-| `e-cond-6` | Lost Tier | if vs elif | 5 | `'mid'` | `'pro'` |
+| `f-cond-1` | Text Weights | Comparing text, not numbers | 2 | `'9'` | `'10'` |
+| `f-cond-3` | Penny Off | Exact match on decimals | 3 | `False` | `True` |
+| `f-cond-4` | Zero Hero | 0 treated as missing | 2 | `'absent'` | `'0'` |
+| `f-cond-5` | Triangle Test | Missing check | 4 | `True` | `False` |
+| `f-cond-6` | Traffic Light | Wrong default | 6 | `'go'` | `'stop'` |
+| `f-cond-7` | Tie Breaker | Ties ignored | 2 | `'A'` | `'draw'` |
+| `f-cond-9` | Seat Belt | Condition on the wrong thing | 2 | `True` | `False` |
+| `ok-conditions-6` | Empty Handed | None, bluff: if with a bare list | Ship it | `None` | `None` |
+| `ok-conditions-7` | In Between | None, bluff: Chained comparison | Ship it | `False` | `False` |
+| `ok-conditions-8` | Opposite Day | None, bluff: != between two booleans | Ship it | `False` | `False` |
 | `ok-conditions-1` | Night Shift | None, bluff: or with a time range | Ship it | `True` | `True` |
 | `ok-conditions-2` | Entry Pass | None, bluff: not on both sides | Ship it | `False` | `False` |
 | `ok-conditions-3` | Grade Ladder | None, bluff: Order of the branches | Ship it | `'A'` | `'A'` |
@@ -95,27 +95,25 @@ Spoilers: this lists the answer to all 245 puzzles. `scripts/build_puzzles.py` g
 | `b-loops-1` | Forgotten Longest | Accumulator reset | 3 | `2` | `8` |
 | `b-loops-2` | Impatient Search | Early return | 5 | `False` | `True` |
 | `b-loops-3` | Stuck Elevator | Infinite loop | 4 | `Infinite loop (stuck at 0)` | `3` |
-| `b-loops-4` | Skipped Zeros | Mutating while looping | 4 | `[0, 1]` | `[1]` |
 | `b-loops-5` | One-Shot Sum | Premature break | 6 | `3` | `8` |
-| `b-loops-6` | Echoing Totals | Stale outer list | 3 | `[[2, 4, 6], [2, 4, 6]]` | `[[2, 4], [6]]` |
 | `c-loops-1` | Shrinking Factorial | Accumulator reset | 3 | `4` | `24` |
 | `c-loops-2` | Premature Match | Early return | 6 | `1` | `2` |
 | `c-loops-3` | Unending Halves | Infinite loop | 4 | `Infinite loop (x keeps doubling)` | `3` |
-| `c-loops-4` | Skipped Negatives | Mutating while looping | 4 | `[-2, 3]` | `[3]` |
 | `c-loops-5` | Almost There | Loop bound | 3 | `9` | `15` |
 | `c-loops-6` | Carried Count | Stale outer counter | 3 | `[1, 2]` | `[1, 1]` |
-| `d-loops-1` | Wiped Tally | Accumulator reset | 3 | `1` | `3` |
-| `d-loops-2` | First Item Only | Early return | 5 | `False` | `True` |
-| `d-loops-3` | Frozen Counter | Infinite loop | 4 | `Infinite loop (i goes negative)` | `4` |
-| `d-loops-4` | Skipped Odds | Mutating while looping | 4 | `[3, 2]` | `[2]` |
-| `d-loops-5` | Stopped Too Soon | Premature break | 6 | `[12]` | `[12, 20]` |
-| `d-loops-6` | Running Group Sum | Stale outer accumulator | 3 | `[5, 9]` | `[5, 4]` |
-| `e-loops-1` | Forgotten Matches | Accumulator reset | 3 | `1` | `2` |
-| `e-loops-2` | Quits on First Pass | Early return | 5 | `True` | `False` |
 | `e-loops-3` | Stuck on Ten | Infinite loop | 3 | `Infinite loop (n keeps growing)` | `1` |
-| `e-loops-4` | Missed Short Words | Mutating while looping | 4 | `['hi', 'lab']` | `['lab']` |
-| `e-loops-5` | Stopped at First Hit | Premature break | 6 | `2` | `8` |
-| `e-loops-6` | Growing Max | Stale outer variable | 3 | `[9, 9]` | `[9, 4]` |
+| `f-loops-1` | Lopsided Pairs | zip() stops early | 3 | `2` | `0` |
+| `f-loops-2` | Head Count | enumerate() starts at 0 | 3 | `['0. Asha', '1. Bo']` | `['1. Asha', '2. Bo']` |
+| `f-loops-3` | Last Word | Loop variable after the loop | 6 | `'milk'` | `'coffee'` |
+| `f-loops-4` | Rocket Science | Countdown direction | 3 | `[]` | `[3, 2, 1]` |
+| `f-loops-5` | Compound It | Same base every time | 4 | `110.0` | `133.1` |
+| `f-loops-6` | Double Booking | Inner loop repeats pairs | 4 | `16` | `6` |
+| `f-loops-7` | Skipping Stairs | Counter changed twice | 7 | `[1, 3]` | `[1, 2, 3, 4]` |
+| `f-loops-8` | Savings Goal | Checked too late | 4 | `5` | `4` |
+| `f-loops-9` | Odd Jobs | continue skips the update | 8 | `1` | `4` |
+| `ok-loops-6` | Early Bird | None, bluff: else on a for loop | Ship it | `-1` | `-1` |
+| `ok-loops-7` | Halving Time | None, bluff: Loop with no counter | Ship it | `4` | `4` |
+| `ok-loops-8` | Reverse Gear | None, bluff: Deleting while looping | Ship it | `[3]` | `[3]` |
 | `ok-loops-1` | First Responder | None, bluff: return inside the loop | Ship it | `-2` | `-2` |
 | `ok-loops-2` | Fresh Page | None, bluff: Reset inside the loop | Ship it | `[3, 5]` | `[3, 5]` |
 | `ok-loops-3` | Half Life | None, bluff: while loop that shrinks | Ship it | `3` | `3` |
@@ -132,30 +130,31 @@ Spoilers: this lists the answer to all 245 puzzles. `scripts/build_puzzles.py` g
 | `str-4` | Box Inside a Box | append vs extend | 3 | `[1, 2, [3, 4]]` | `[1, 2, 3, 4]` |
 | `str-5` | Stubborn Spaces | String immutability | 2 | `'  Gwist  '` | `'Gwist'` |
 | `str-6` | Lone Survivor | Group overwrite | 5 | `{2: ['ai'], 3: ['lab']}` | `{2: ['hi', 'ai'], 3: ['lab']}` |
-| `b-str-1` | Missing Tail | Negative slice bound | 2 | `'d'` | `'de'` |
 | `b-str-2` | Shouted Match | Case sensitivity | 2 | `False` | `True` |
-| `b-str-3` | Clobbered Key | Dict overwrite | 4 | `{'Asha': 5}` | `{'Asha': 15}` |
-| `b-str-4` | Split Characters | extend vs append | 3 | `['hi', 'l', 'a', 'b']` | `['hi', 'lab']` |
 | `b-str-5` | Ghost Replace | String immutability | 2 | `'lab notes'` | `'lab-notes'` |
 | `b-str-6` | Lost Duplicates | Unique set vs list | 2 | `2` | `3` |
-| `c-str-1` | Forwards Slice | Slice step | 2 | `'stem'` | `'mets'` |
 | `c-str-2` | Strict Extension | Case sensitivity | 4 | `False` | `True` |
-| `c-str-3` | Word Sizer | Dict overwrite | 4 | `{2: 'py', 3: 'lab'}` | `{2: ['go', 'py'], 3: ['lab']}` |
 | `c-str-4` | String Theory | join separator | 2 | `'hellolab'` | `'hello lab'` |
 | `c-str-5` | Unchanged Upper | String immutability | 2 | `'gwist'` | `'GWIST'` |
 | `c-str-6` | Piggy Bank | Dict iteration | 3 | `3` | `30` |
 | `d-str-1` | Every Other Missed | Slice step | 3 | `'abcdef'` | `'ace'` |
 | `d-str-2` | Capitalized Check | Case sensitivity | 5 | `False` | `True` |
-| `d-str-3` | Echo Chamber | Dict overwrite | 4 | `{'lab': 1, 'bug': 1}` | `{'lab': 2, 'bug': 1}` |
-| `d-str-4` | Nesting Dolls | append vs extend | 3 | `['py', ['ml', 'ai']]` | `['py', 'ml', 'ai']` |
 | `d-str-5` | Untrimmed Email | String immutability | 2 | `'  A@B.EDU  '` | `'a@b.edu'` |
 | `d-str-6` | Column Trouble | Wrong delimiter | 3 | `['a,b,c']` | `['a', 'b', 'c']` |
-| `e-str-1` | Monogram | Slice bound | 3 | `'G'` | `'GW'` |
 | `e-str-2` | Letter Radar | Case sensitivity | 2 | `False` | `True` |
-| `e-str-3` | Flat Count | Dict overwrite | 4 | `{'A': 1, 'B': 1}` | `{'A': 2, 'B': 1}` |
-| `e-str-4` | Exploded String | extend vs append | 3 | `['bag', 'c', 'a', 'p']` | `['bag', 'cap']` |
 | `e-str-5` | Sticky Hashtag | String immutability | 2 | `'#stem'` | `'stem'` |
 | `e-str-6` | Paper Chain | join separator | 2 | `'lab-set-e'` | `'lab/set-e'` |
+| `f-str-2` | Trim Trouble | strip() takes letters, not words | 2 | `'e'` | `'text'` |
+| `f-str-3` | Shared Shelf | Copies of one list | 3 | `[[1, 0], [1, 0]]` | `[[1, 0], [0, 0]]` |
+| `f-str-4` | Number Order | Sorting numbers as text | 2 | `['10', '2', '9']` | `['2', '9', '10']` |
+| `f-str-5` | Palindrome Party | Spaces and capitals left in | 2 | `False` | `True` |
+| `f-str-7` | Initial Reaction | Wrong slice | 4 | `'AdLovelac'` | `'AL'` |
+| `f-str-8` | Phone Book | Keys and values mixed up | 4 | `'12'` | `'Mia'` |
+| `f-str-9` | Censor Bar | Only the last change kept | 4 | `'tea and *'` | `'* and *'` |
+| `f-str-10` | Missing Middle | Key error hidden by a default | 2 | `1` | `0` |
+| `ok-strings-6` | Mirror Mirror | None, bluff: Slice with a step of -1 | Ship it | `'now it ship'` | `'now it ship'` |
+| `ok-strings-7` | Set Dressing | None, bluff: set() loses the order | Ship it | `2` | `2` |
+| `ok-strings-8` | Safe Copy | None, bluff: Changes a list argument? | Ship it | `['pen', 'ink']` | `['pen', 'ink']` |
 | `ok-strings-1` | Tail End | None, bluff: Negative slice | Ship it | `'ics'` | `'ics'` |
 | `ok-strings-2` | Head Count | None, bluff: get() with a default | Ship it | `{'hi': 2, 'yo': 1}` | `{'hi': 2, 'yo': 1}` |
 | `ok-strings-3` | Tidy Tag | None, bluff: Chained string calls | Ship it | `'#lab-day'` | `'#lab-day'` |
@@ -174,13 +173,11 @@ Spoilers: this lists the answer to all 245 puzzles. `scripts/build_puzzles.py` g
 | `algo-6` | Forgotten Runner-Up | State update bug | 5 | `(3, 3)` | `(3, 7)` |
 | `b-algo-1` | Wrong Half | Binary search direction | 8 | `-1` | `3` |
 | `b-algo-2` | Mutated Original | In-place sort side effect | 2 | `(7, [3, 7, 9])` | `(7, [9, 3, 7])` |
-| `b-algo-3` | Zero Sum Recursion | Recursion base case | 3 | `7` | `6` |
 | `b-algo-4` | Shared Counter | Copy vs reference | 2 | `(85, 85)` | `(80, 85)` |
 | `b-algo-5` | One Step Short | Two-pointer bound | 7 | `IndexError (r moves right past end)` | `True` |
 | `b-algo-6` | Halfway Swap | Swap clobber | 4 | `(8, 8)` | `(8, 3)` |
 | `c-algo-1` | Short Midpoint | Binary search midpoint | 4 | `Infinite loop (mid stays at 0)` | `3` |
 | `c-algo-2` | Top Score Last | Sort direction | 2 | `55` | `92` |
-| `c-algo-3` | Double Count Base | Recursion base case | 3 | `11` | `10` |
 | `c-algo-4` | Aliased Matrix | Copy vs reference | 2 | `[[0, 1], [0, 1]]` | `[[0, 1], [0, 0]]` |
 | `c-algo-5` | Missed Duplicate | Linear scan condition | 3 | `True` | `False` |
 | `c-algo-6` | Where's the Winner | Value vs index | 5 | `IndexError (best_i became 9)` | `1` |
@@ -190,12 +187,19 @@ Spoilers: this lists the answer to all 245 puzzles. `scripts/build_puzzles.py` g
 | `d-algo-4` | Leaked Backup | Copy vs reference | 2 | `([1, 2], [1, 2])` | `([1, 2, 3], [1, 2])` |
 | `d-algo-5` | Headcount | Scan range | 3 | `1` | `2` |
 | `d-algo-6` | Lost Max Key | Comparison direction | 4 | `'ai'` | `'robotics'` |
-| `e-algo-1` | Nobody Home | Binary search bound | 2 | `-1` | `3` |
-| `e-algo-2` | Silver Medal | Sort direction | 2 | `20` | `30` |
-| `e-algo-3` | Extra Step Base | Recursion base case | 3 | `[2, 1, 0]` | `[2, 1]` |
-| `e-algo-4` | Twin Dictionaries | Copy vs reference | 2 | `(21, 21)` | `(20, 21)` |
 | `e-algo-5` | Odd Couple | Two-pointer check | 3 | `True` | `False` |
-| `e-algo-6` | Unupdated Best | Comparison direction | 4 | `8` | `2` |
+| `f-algo-1` | Common Ground | Wrong pair in gcd | 3 | `8` | `4` |
+| `f-algo-2` | Sliding Scale | Window never slides | 5 | `12` | `7` |
+| `f-algo-3` | Merge Conflict | Leftovers dropped | 8 | `[1, 2, 4]` | `[1, 2, 4, 9]` |
+| `f-algo-4` | Bubble Trouble | One pass only | 3 | `[2, 1, 3]` | `[1, 2, 3]` |
+| `f-algo-5` | Two Sum | Uses the same item twice | 3 | `True` | `False` |
+| `f-algo-6` | Stack Overflow | Closing bracket not matched | 7 | `True` | `False` |
+| `f-algo-7` | Prefix Panic | Prefix sum off by one | 5 | `2` | `5` |
+| `f-algo-8` | Staircase | Wrong recurrence | 4 | `4` | `5` |
+| `f-algo-9` | Quick Sorted | Equal items lost | 6 | `[1, 2]` | `[1, 2, 2]` |
+| `ok-algorithms-6` | Half Price Search | None, bluff: left < right | Ship it | `2` | `2` |
+| `ok-algorithms-7` | Euclid's Trick | None, bluff: Swapped arguments | Ship it | `4` | `4` |
+| `ok-algorithms-8` | Majority Report | None, bluff: Only one candidate kept | Ship it | `'a'` | `'a'` |
 | `ok-algorithms-1` | Phone Book | None, bluff: hi = len(nums) - 1 | Ship it | `3` | `3` |
 | `ok-algorithms-2` | Podium | None, bluff: Index 1 after sorting | Ship it | `70` | `70` |
 | `ok-algorithms-3` | Nesting Instinct | None, bluff: Recursion ending at 0 | Ship it | `10` | `10` |
@@ -213,11 +217,8 @@ Spoilers: this lists the answer to all 245 puzzles. `scripts/build_puzzles.py` g
 | `ml-5` | Vanishing Errors | MSE missing square | 2 | `0.0` | `4.0` |
 | `ml-6` | Precision or Recall? | Metric denominator | 2 | `0.75` | `0.6` |
 | `b-ml-1` | Inflated Accuracy | Wrong denominator | 2 | `4.0` | `0.8` |
-| `b-ml-2` | Chopped Probability | Integer division | 2 | `0` | `0.6` |
 | `b-ml-3` | Giant Leap | Missing learning rate | 2 | `-4.0` | `0.5` |
 | `b-ml-4` | Familiar Faces | Data leakage | 3 | `([1, 2], [2, 3, 4])` | `([1, 2], [3, 4])` |
-| `b-ml-5` | Too Good to Be True | MAE missing abs() | 2 | `0.0` | `3.0` |
-| `b-ml-6` | Total Recall | Metric denominator | 2 | `0.6` | `0.75` |
 | `c-ml-1` | Biased Variance | Wrong denominator | 4 | `2.67` | `4.0` |
 | `c-ml-2` | Truncated Ratio | Integer division | 3 | `0` | `1.5` |
 | `c-ml-3` | Uphill Battle | Gradient descent sign | 3 | `6.0` | `4.0` |
@@ -226,16 +227,25 @@ Spoilers: this lists the answer to all 245 puzzles. `scripts/build_puzzles.py` g
 | `c-ml-6` | Half-Normalized Softmax | Wrong denominator | 2 | `[0.33, 1.0]` | `[0.25, 0.75]` |
 | `d-ml-1` | Wrong Class Mean | Wrong denominator | 3 | `2.5` | `5.0` |
 | `d-ml-2` | Flatlined | Integer division | 3 | `0.0` | `0.25` |
-| `d-ml-3` | Overshot Weight | Wrong sign | 2 | `3.5` | `2.5` |
 | `d-ml-4` | Test Outlier Leak | Data leakage | 2 | `[-98, -96]` | `[-2, 0]` |
 | `d-ml-5` | Error Pile-up | Missing divisor | 3 | `6` | `3.0` |
 | `d-ml-6` | Flipped F1 Weight | Formula factor | 4 | `0.4` | `0.8` |
-| `e-ml-1` | Diluted Recall | Wrong denominator | 3 | `4.0` | `0.8` |
 | `e-ml-2` | Rounded Loss Weight | Integer division | 3 | `1` | `1.25` |
-| `e-ml-3` | Lost on the Slope | Gradient descent sign | 3 | `1.4` | `0.6` |
 | `e-ml-4` | Full-Dataset Mean | Data leakage | 3 | `48.0` | `3.0` |
 | `e-ml-5` | Zero Loss Club | SSE missing square | 3 | `0` | `8` |
 | `e-ml-6` | Long Odds | Wrong denominator | 3 | `0.25` | `0.2` |
+| `f-ml-1` | Soft Max | Not normalised | 4 | `[1.0, 1.0]` | `[0.5, 0.5]` |
+| `f-ml-2` | Best Guess | max() instead of its position | 3 | `1` | `2` |
+| `f-ml-3` | Harmonic Mix-up | Average instead of F1 | 5 | `0.6` | `0.33` |
+| `f-ml-4` | Sigmoid Slip | Sign in the exponent | 3 | `0.12` | `0.88` |
+| `f-ml-5` | One Hot Mess | Wrong position | 3 | `[0, 0, 1]` | `[1, 0, 0]` |
+| `f-ml-6` | Cosine Crime | Missing square root | 4 | `0.2` | `1.0` |
+| `f-ml-8` | Heavy Weights | Penalty has the wrong sign | 4 | `0.0` | `2.0` |
+| `f-ml-9` | Outlier Alert | Median of unsorted data | 2 | `1` | `5` |
+| `f-ml-10` | Percent Sign | Error divided by the guess | 3 | `50.0` | `100.0` |
+| `ok-ml-6` | Split Decision | None, bluff: Test set comes last | Ship it | `([1, 2, 3], [4])` | `([1, 2, 3], [4])` |
+| `ok-ml-7` | Clip Art | None, bluff: min() inside max() | Ship it | `10` | `10` |
+| `ok-ml-8` | Zero Division | None, bluff: Early return of 0.0 | Ship it | `0.0` | `0.0` |
 | `ok-ml-1` | Average Joe | None, bluff: sum / len | Ship it | `1.67` | `1.67` |
 | `ok-ml-2` | Downhill Run | None, bluff: Minus in the update | Ship it | `2.0` | `2.0` |
 | `ok-ml-3` | Level Field | None, bluff: hi - lo below | Ship it | `0.25` | `0.25` |
@@ -264,18 +274,25 @@ Spoilers: this lists the answer to all 245 puzzles. `scripts/build_puzzles.py` g
 | `c-boss-4` | Miscounted Group | 2 bugs: case + overwrite | 4, 5 | `{'A': 1, 'a': 1}` | `{'a': 3}` |
 | `c-boss-5` | Wrong Bonus Rule | 2 bugs: if/elif + op | 5, 7 | `108.0` | `144.0` |
 | `c-boss-6` | Mirrored Min-Max | 2 bugs: leakage + formula | 2, 3 | `[0.0, 0.1]` | `[0.0, 1.0]` |
-| `d-boss-1` | Offset Positive Mean | 2 bugs: filter + denom | 2, 3 | `2.5` | `5.0` |
 | `d-boss-2` | Broken Reverse Slice | 2 bugs: step + bound | 2, 3 | `'l'` | `'al'` |
 | `d-boss-3` | Reversed Discount | 2 bugs: op + boundary | 2, 3 | `50` | `45.0` |
-| `d-boss-4` | Double-Skewed MAE | 2 bugs: missing abs + denom | 2, 3 | `0.0` | `2.0` |
 | `d-boss-5` | Corrupt Word Tally | 2 bugs: immutability + overwrite | 4, 5 | `{'Py': 1, 'py': 1}` | `{'py': 2}` |
 | `d-boss-6` | Runaway Step | 2 bugs: int div + sign | 2, 3 | `2.0` | `1.5` |
 | `e-boss-1` | Twisted Top Score | 2 bugs: sort + slice | 2, 3 | `[10]` | `[40, 30]` |
 | `e-boss-2` | Stuck Min-Max | 2 bugs: int div + formula | 3, 4 | `0` | `0.5` |
-| `e-boss-3` | Drifting Loop Sum | 2 bugs: reset + bound | 2, 3 | `10` | `30` |
-| `e-boss-4` | Split Case Tally | 2 bugs: case + overwrite | 4, 5 | `{'B': 1, 'b': 1}` | `{'b': 3}` |
 | `e-boss-5` | Inflated Weight | 2 bugs: sign + unscaled grad | 2, 3 | `2.8` | `1.6` |
 | `e-boss-6` | Bad Power Loop | 2 bugs: init + op | 2, 4 | `6` | `8` |
+| `f-boss-1` | Leaky Bucket | 2 bugs: sign + reset | 6, 7 | `(3, -3)` | `(10, 6)` |
+| `f-boss-2` | Night Bus | 2 bugs: wrap + count | 3, 5 | `0` | `3` |
+| `f-boss-3` | Podium Finish | 2 bugs: direction + slice | 2, 4 | `['A', 'C']` | `['B', 'C', 'A']` |
+| `f-boss-4` | Vote Count | 2 bugs: spaces + default | 4, 5 | `{'mia': 2, 'mia ': 2}` | `{'mia': 2}` |
+| `f-boss-5` | Learning Curve | 2 bugs: sign + stale weight | 4, 5 | `-8.0` | `6.0` |
+| `f-boss-6` | Spiral Stairs | 2 bugs: base case + step | 3, 5 | `5` | `12` |
+| `f-boss-7` | Library Fines | 2 bugs: grace + cap | 4, 6 | `50` | `10` |
+| `f-boss-8` | Echo Server | 2 bugs: slice + separator | 3, 4 | `'shipit'` | `'on friday'` |
+| `ok-boss-6` | Change Machine | None, bluff: Greedy with a while inside a for | Ship it | `[10, 5, 2, 1]` | `[10, 5, 2, 1]` |
+| `ok-boss-7` | Run Length | None, bluff: Flush after the loop | Ship it | `'a2b1'` | `'a2b1'` |
+| `ok-boss-8` | Moving Average | None, bluff: Slice past the start? | Ship it | `[2.0, 3.0, 5.0]` | `[2.0, 3.0, 5.0]` |
 | `ok-boss-1` | Clean Sweep | None, bluff: Two filters in a row | Ship it | `60.0` | `60.0` |
 | `ok-boss-2` | Diagonal Alley | None, bluff: Grid built with a loop | Ship it | `[[1, 0], [0, 1]]` | `[[1, 0], [0, 1]]` |
 | `ok-boss-3` | Golden Spiral | None, bluff: Two base cases | Ship it | `8` | `8` |

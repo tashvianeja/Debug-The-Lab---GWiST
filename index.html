@@ -3,150 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E1118">
-<meta name="description" content="Find the bug before the timer runs out, or ship the code if it has none. A game by GWiST, Plaksha University.">
+<meta name="theme-color" content="#0B2B36">
+<meta name="description" content="Cut the wire on the broken line of code before time runs out. A game by GWiST, Plaksha University.">
 <title>Debug the Lab | GWiST, Plaksha University</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<svg class="wires" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <g class="traces">
-    <path d="M0 120h180l60 60v220l70 70h330l50-50h510"/>
-    <path d="M1200 90H880l-60 60v150l-80 80H420l-60 60v360"/>
-    <path d="M0 640h260l80-80h280l60 60v180"/>
-    <path d="M620 0v90l60 60h200l80 80v570"/>
-  </g>
-  <g class="pulses">
-    <path d="M0 120h180l60 60v220l70 70h330l50-50h510"/>
-    <path d="M1200 90H880l-60 60v150l-80 80H420l-60 60v360"/>
-    <path d="M0 640h260l80-80h280l60 60v180"/>
-    <path d="M620 0v90l60 60h200l80 80v570"/>
-  </g>
-</svg>
+<main id="home" class="title">
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
 
-<header class="top">
-  <button type="button" class="brand" id="btnHome" aria-label="Debug the Lab, back to the lab map">
-    <img src="assets/gwist-wordmark-transparent.png" alt="GWiST">
-    <img src="assets/plaksha-mark-transparent.png" alt="Plaksha University">
-  </button>
-  <button type="button" class="icon-btn" id="btnSound" aria-pressed="true">
-    <svg id="soundOn" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>
-    <svg id="soundOff" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6"/></svg>
-  </button>
-</header>
-
-<main id="home">
-  <section class="hero">
-    <div class="hero-text">
-      <h1>DEBUG <span>THE LAB</span></h1>
-      <div class="modes">
-        <button type="button" class="btn btn-go mode" id="btnDaily"><strong>Daily sprint</strong><span class="steps" id="dailyTiles" aria-hidden="true"></span></button>
-        <button type="button" class="btn mode" id="btnSurvival"><strong>Survival</strong><span class="hearts" id="survivalHearts" aria-hidden="true"></span><small id="survivalBest" hidden></small></button>
-        <button type="button" class="btn" id="btnResume" hidden>Resume</button>
-      </div>
+  <section class="menu" aria-labelledby="gameTitle">
+    <div class="logos">
+      <img src="assets/gwist-wordmark-transparent.png" alt="GWiST">
+      <img src="assets/plaksha-mark-transparent.png" alt="Plaksha University">
     </div>
-    <div class="console demo">
-      <h3>Tap the broken line</h3>
-      <div class="code" id="demoCode"></div>
-      <div class="demo-out">
-        <canvas id="demoScope" aria-hidden="true"></canvas>
-        <dl class="io">
-          <div class="io-want"><dt>Expected</dt><dd>15</dd></div>
-          <div class="io-got"><dt>Actual</dt><dd id="demoOut" aria-live="polite">10</dd></div>
-        </dl>
-      </div>
-    </div>
+    <h1 id="gameTitle">Debug the Lab</h1>
+    <p class="pitch">Cut the wire on the broken line of code before time runs out.</p>
+    <nav>
+      <button type="button" class="key key-go play" id="btnPlay"><span id="playText">Play</span><small id="playWhere"></small></button>
+      <button type="button" class="key mode" id="btnDaily"><span>Daily sprint</span><span class="tiles" id="dailyTiles" aria-hidden="true"></span></button>
+      <button type="button" class="key mode" id="btnSurvival"><span id="survivalText">Survival</span><span class="hearts" id="survivalHearts" aria-hidden="true"></span></button>
+      <button type="button" class="key small" id="btnBadges">Badges</button>
+      <button type="button" class="key small" id="btnSettings">Settings</button>
+    </nav>
   </section>
 
-  <section class="rank" aria-label="Your progress">
-    <strong id="rankName"></strong>
-    <div class="bar"><i id="rankFill"></i></div>
-  </section>
+  <header class="map-bar">
+    <button type="button" class="round" id="btnTitle" aria-label="Back to the title screen"></button>
+    <div class="rank"><strong id="rankName"></strong><div class="bar"><i id="rankFill"></i></div></div>
+    <span class="star-count" id="starCount"></span>
+  </header>
 
-  <h2>Pick a lab</h2>
-  <div class="map" id="labMap"></div>
+  <div class="tower" id="tower">
+    <div class="roof" aria-hidden="true"><i class="dish"></i><i class="pole"></i></div>
+    <div class="floors" id="floors"></div>
+    <div class="shaft"><div class="lift" id="lift"></div></div>
+  </div>
 </main>
 
 <main id="game" hidden>
-  <div class="hud">
-    <div class="steps" id="runSteps" role="img"></div>
-    <div class="health" id="health" hidden><span>Server health</span><span class="hearts" id="hearts" role="img"></span></div>
+  <header class="hud">
+    <button type="button" class="round" id="btnExit" aria-label="Leave this round"></button>
+    <div class="tiles" id="runSteps" role="img"></div>
+    <div class="hearts" id="hearts" role="img" hidden></div>
     <span class="charge-box" id="chargeBox"><span class="charge" id="charge" role="img"></span><b id="power"></b></span>
     <b class="score" id="score">0</b>
-  </div>
+    <button type="button" class="round" id="btnSound" aria-pressed="true"></button>
+  </header>
 
-  <div class="board">
-    <section class="case">
-      <div class="case-head">
-        <h2 id="puzzleTitle" tabindex="-1"></h2>
-        <span id="puzzleLab"></span>
-      </div>
-      <div class="arena">
-        <div class="scope-box" id="scopeBox">
-          <canvas id="scope" aria-hidden="true"></canvas>
-          <b class="clock" id="clock" role="timer"></b>
-          <span class="status" id="status" aria-hidden="true"></span>
-          <b class="pop" id="pop" aria-hidden="true"></b>
-        </div>
-        <dl class="io" id="io">
-          <div class="io-call"><dt>Input</dt><dd id="ioCall"></dd></div>
-          <div class="io-want"><dt>Expected</dt><dd id="ioWant"></dd></div>
-          <div class="io-got"><dt>Received</dt><dd id="ioGot"></dd></div>
-        </dl>
-      </div>
+  <div class="bench" id="bench">
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+
+    <section class="bomb" id="bomb" aria-label="Bomb">
+      <div class="face"><span class="clock" id="clock" role="timer"></span><b class="pop" id="pop" aria-hidden="true"></b><span class="lamps" id="lamps" aria-hidden="true"></span></div>
+      <dl class="io" id="io">
+        <div class="io-call"><dt>Input</dt><dd id="ioCall"></dd></div>
+        <div class="io-want"><dt>Expected</dt><dd id="ioWant"></dd></div>
+        <div class="io-got"><dt>Received</dt><dd id="ioGot"></dd></div>
+      </dl>
       <div class="fuse" id="fuse" aria-hidden="true"><i></i><b></b></div>
+    </section>
+
+    <section class="sheet" id="sheet">
+      <h2 id="puzzleTitle" tabindex="-1"></h2>
+      <div class="code" id="code" role="group" aria-labelledby="puzzleTitle"></div>
       <div class="report" id="report" hidden>
         <p id="reportWhy"></p>
         <div class="incident"><strong id="reportTitle"></strong><p id="reportText"></p></div>
       </div>
     </section>
 
-    <section class="console" id="console">
-      <h3 id="task"></h3>
-      <div class="code" id="code" role="group" aria-labelledby="task"></div>
-    </section>
+    <div class="scene" id="scene" aria-hidden="true"></div>
 
     <div class="dock">
       <p class="say" id="say" aria-live="polite" hidden></p>
       <div class="tools" id="tools">
-        <button type="button" class="btn tool" id="tool-log" title="Show what each variable holds as the code runs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 18h8"/></svg><span>console.log()</span><b></b></button>
-        <button type="button" class="btn tool" id="tool-test" title="Run the example and show what came back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.4 2h12.2a1.5 1.5 0 0 0 1.4-2L14 9V3M7.5 15h9"/></svg><span>Unit Test</span><b></b></button>
-        <button type="button" class="btn tool" id="tool-duck" title="Dim half of the safe lines"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 11a4.5 4.5 0 1 0-4-4.5H5l2 3.5h2.5c0 2-1.5 2-3.5 2H3c0 5 3 8 8 8h2c5 0 8-3 8-8-2.5 1.5-5 1-8-1zM12.5 6.5h.01"/></svg><span>Rubber Duck</span><b></b></button>
-        <button type="button" class="btn btn-ship" id="btnShip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 3 5 7 4 12H8C7 10 8 6 12 3zM8 11l-4 4v3l4-2M16 11l4 4v3l-4-2M10 18l2 3 2-3M12 9h.01"/></svg><span>Ship to Prod</span></button>
+        <button type="button" class="key tool" id="tool-log" title="Show what each variable holds as the code runs"><span>console.log()</span><b></b></button>
+        <button type="button" class="key tool" id="tool-test" title="Run the example and show what came back"><span>Unit Test</span><b></b></button>
+        <button type="button" class="key tool" id="tool-duck" title="Dim half of the safe lines"><span>Rubber Duck</span><b></b></button>
+        <button type="button" class="key key-ship" id="btnShip"><span>Ship to Prod</span></button>
       </div>
-      <button type="button" class="btn btn-go" id="btnContinue" hidden></button>
+      <button type="button" class="key key-go" id="btnContinue" hidden></button>
     </div>
   </div>
 </main>
 
 <main id="result" hidden>
-  <section class="score-card">
+  <div class="scene" id="resultScene" aria-hidden="true"></div>
+  <section class="outcome">
     <div id="resultStars"></div>
     <h2 id="resultTitle"></h2>
-    <div class="steps" id="resultRow" role="img"></div>
-    <p class="result-time" id="resultTime"></p>
     <p class="big-score"><b id="resultScore"></b> <span id="resultRecord">New best</span></p>
+    <div class="tiles" id="resultRow" role="img"></div>
+    <p class="result-time" id="resultTime"></p>
     <p class="rank-up" id="rankUp" hidden></p>
+    <div class="earned" id="earned"></div>
     <div class="actions">
-      <button type="button" class="btn btn-go" id="btnNextLab"></button>
-      <button type="button" class="btn" id="btnAgain">Play again</button>
-      <button type="button" class="btn" id="btnCopy">Share</button>
-      <button type="button" class="btn" id="btnMap">Lab map</button>
+      <button type="button" class="key key-go" id="btnNext"></button>
+      <button type="button" class="key" id="btnAgain">Play again</button>
+      <button type="button" class="key" id="btnCopy">Share</button>
+      <button type="button" class="key" id="btnBack"></button>
     </div>
-  </section>
-  <section class="review" id="review">
-    <h3>Try these again</h3>
-    <div class="actions" id="reviewList"></div>
+    <div id="review">
+      <h3>Try these again</h3>
+      <div class="actions" id="reviewList"></div>
+    </div>
   </section>
 </main>
 
-<footer>
+<dialog id="dailyDialog" aria-labelledby="dailyTitle">
+  <div class="tiles" id="dailyPopTiles" aria-hidden="true"></div>
+  <h2 id="dailyTitle">Today's sprint is ready</h2>
+  <p id="dailyText"></p>
+  <div class="actions">
+    <button type="button" class="key key-go" id="btnDailyStart">Start</button>
+    <button type="button" class="key" data-close>Later</button>
+  </div>
+</dialog>
+
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <h2 id="settingsTitle">Settings</h2>
+  <label class="switch">Sound<input type="checkbox" id="setSound" role="switch"></label>
+  <label class="switch">Motion<input type="checkbox" id="setMotion" role="switch"></label>
   <a id="clubLink" href="#" target="_blank" rel="noopener" hidden>GWiST website</a>
-  <button type="button" id="btnMotion"></button>
-  <button type="button" id="btnReset">Reset progress</button>
-</footer>
+  <div class="actions">
+    <button type="button" class="key key-go" data-close>Done</button>
+    <button type="button" class="key" id="btnReset"></button>
+  </div>
+</dialog>
+
+<dialog id="badgesDialog" aria-labelledby="badgesTitle">
+  <h2 id="badgesTitle" tabindex="-1">Badges</h2>
+  <ul id="badgeList"></ul>
+  <button type="button" class="key key-go" data-close>Done</button>
+</dialog>
 
 <div class="blast" aria-hidden="true"></div>
 <b class="over-text" id="overText" aria-hidden="true"></b>
@@ -155,6 +147,7 @@
 
 <script src="js/config.js"></script>
 <script src="js/puzzles.js"></script>
+<script src="js/art.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

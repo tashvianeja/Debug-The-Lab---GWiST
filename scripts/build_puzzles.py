@@ -3,7 +3,7 @@
 import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FILES = ["verified_puzzles", "verified_set_b", "verified_set_c", "verified_set_d", "verified_set_e", "verified_clean"]
+FILES = ["verified_puzzles", "verified_set_b", "verified_set_c", "verified_set_d", "verified_set_e", "verified_set_f", "verified_clean"]
 LABS = ["basics", "conditions", "loops", "strings", "algorithms", "ml", "boss"]
 NAMES = ["Basics", "Conditions", "Loops", "Strings and data", "Algorithms", "Numbers and ML", "Boss lab"]
 KEYS = ["id", "title", "concept", "lines", "bugLines", "input", "expected", "actual", "explanation", "nearMiss"]
@@ -73,10 +73,15 @@ with open(os.path.join(ROOT, "scripts", "incidents.txt"), encoding="utf-8") as f
             pid, text = row.strip().split(" | ", 1)
             incidents[pid] = text
 
+with open(os.path.join(ROOT, "scripts", "retired.txt"), encoding="utf-8") as f:
+    retired = {row.split(" | ")[0] for row in f if row.strip() and not row.startswith("#")}
+
 pool = {lab: [] for lab in LABS}
 for name in FILES:
     with open(os.path.join(ROOT, "scripts", name + ".json"), encoding="utf-8") as f:
         for p in json.load(f):
+            if p["id"] in retired:
+                continue
             out = {k: p[k] for k in KEYS if k in p}
             out["patch"] = p["fixed"]
             out["log"] = trace(p)

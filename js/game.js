@@ -4,16 +4,17 @@
   const $ = (id) => document.getElementById(id);
   const SAVE_KEY = "gwist_debug_the_lab_v6";
   const LABS = CONFIG.labs;
+  const { icon } = ART;
   const labById = (id) => LABS.find((l) => l.id === id);
   const byId = new Map();
   for (const lab of LABS) for (const p of [...PUZZLES[lab.id], ...CLEAN[lab.id]]) byId.set(p.id, { ...p, lab });
 
   /* ---------- Saved progress ---------- */
 
-  // daily: today's finished sprint. parked: a daily sprint left half done to play something else.
+  // sets: stars for each puzzle set, by lab. daily: today's finished sprint. parked: a daily sprint left half done.
   const fresh = () => ({
-    labs: {}, solved: [], seen: [], run: null, parked: null, daily: null,
-    survival: { rounds: 0, score: 0 }, muted: false, calm: null,
+    sets: {}, solved: [], seen: [], run: null, parked: null, daily: null, survival: { rounds: 0, score: 0 },
+    stats: { ships: 0, ducks: 0, days: 0, lastDay: "" }, badges: [], muted: false, calm: null,
   });
   let save = fresh();
   const count = (n) => (Number.isSafeInteger(n) && n > 0 ? n : 0);
@@ -26,7 +27,7 @@
       && goodResults(r.results) && Number.isInteger(r.i) && r.i >= 0 && r.i < r.ids.length
       && r.cur && Array.isArray(r.cur.found) && Array.isArray(r.cur.wrong) && Array.isArray(r.cur.cleared)
       && Array.isArray(r.cur.used) && Number.isFinite(r.cur.ms) && Number.isFinite(r.ms) && Boolean(r.charges)
-      && (r.mode !== "lab" || Boolean(labById(r.lab))) && (r.mode !== "survival" || r.hearts >= 0);
+      && (r.mode !== "lab" || (Boolean(labById(r.lab)) && r.set >= 0 && r.set < labById(r.lab).sets)) && (r.mode !== "survival" || r.hearts >= 0);
   }
 
   function load() {
@@ -40,9 +41,12 @@
       save.muted = d.muted === true;
       save.calm = typeof d.calm === "boolean" ? d.calm : null;
       for (const lab of LABS) {
-        const s = d.labs?.[lab.id];
-        if (s) save.labs[lab.id] = { stars: Math.min(3, count(s.stars)), best: count(s.best) };
+        const s = Array.isArray(d.sets?.[lab.id]) ? d.sets[lab.id] : d.labs?.[lab.id] ? [d.labs[lab.id].stars] : [];
+        save.sets[lab.id] = s.slice(0, lab.sets).map((n) => Math.min(3, count(n)));
       }
+      for (const k of ["ships", "ducks", "days"]) save.stats[k] = count(d.stats?.[k]);
+      if (typeof d.stats?.lastDay === "string") save.stats.lastDay = d.stats.lastDay;
+      save.badges = Array.isArray(d.badges) ? BADGES.map((b) => b.id).filter((id) => d.badges.includes(id)) : [];
       if (validRun(d.run)) save.run = d.run;
       if (validRun(d.parked)) save.parked = d.parked;
       if (typeof d.daily?.date === "string" && goodResults(d.daily.results)) {
@@ -55,86 +59,91 @@
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (_) { /* private mode: play on without saving */ }
   }
 
-  /* ---------- Lab icons ---------- */
-  // Line drawings on a 48 x 48 grid. The .flow path carries the moving pulse.
-  const ICONS = {
-    basics: '<rect x="5" y="8" width="38" height="32" rx="4"/><path class="flow" d="M13 18l7 6-7 6M25 31h10"/>',
-    conditions: '<path class="flow" d="M4 24h12L28 10h8M16 24l12 14h8"/><circle cx="40" cy="10" r="4"/><circle cx="40" cy="38" r="4"/><circle cx="16" cy="24" r="4"/>',
-    loops: '<path class="flow" d="M40 20A17 17 0 0 0 9 17M8 28a17 17 0 0 0 31 3"/><path d="M9 7v10h10M39 41V31H29"/>',
-    strings: '<path class="flow" d="M15 24h5M28 24h5"/><path d="M8 14H3v20h5M40 14h5v20h-5"/><rect x="8" y="19" width="8" height="10"/><rect x="20" y="19" width="8" height="10"/><rect x="32" y="19" width="8" height="10"/>',
-    algorithms: '<path class="flow" d="M24 12L13 23 7 35M13 23l6 12M24 12l11 11 6 12"/><circle cx="24" cy="9" r="4"/><circle cx="13" cy="23" r="4"/><circle cx="35" cy="23" r="4"/><circle cx="7" cy="38" r="4"/><circle cx="19" cy="38" r="4"/><circle cx="41" cy="38" r="4"/>',
-    ml: '<path d="M6 5v37h37"/><path class="flow" d="M11 9c3 20 10 26 31 27"/><circle cx="13" cy="19" r="2"/><circle cx="20" cy="26" r="2"/><circle cx="30" cy="38" r="2"/><circle cx="38" cy="32" r="2"/>',
-    boss: '<path d="M24 3l18 10.5v21L24 45 6 34.5v-21z"/><path class="flow" d="M27 11L16 26h8l-3 12 12-16h-8z"/>',
-  };
-  const icon = (id) => `<svg class="lab-icon" viewBox="0 0 48 48" aria-hidden="true">${ICONS[id]}</svg>`;
+  /* ---------- Progress up the tower ---------- */
 
-  /* ---------- Oscilloscope: noisy while the code has bugs, clean once it is fixed ---------- */
+  const starsOf = (lab, k) => save.sets[lab.id]?.[k] || 0;
+  const powered = (lab) => Array.from({ length: lab.sets }, (_, k) => starsOf(lab, k)).every(Boolean);
+  const reached = (lab) => LABS.slice(0, LABS.indexOf(lab)).every(powered);
+  const isOpen = (lab, k) => reached(lab) && (k === 0 || starsOf(lab, k - 1) > 0);
+  // The first set without a star is where the technician stands. Null once the whole tower is lit.
+  function nextStop() {
+    for (const lab of LABS) for (let k = 0; k < lab.sets; k += 1) if (!starsOf(lab, k)) return { lab, k };
+    return null;
+  }
+  const totalStars = () => LABS.reduce((sum, lab) => sum + (save.sets[lab.id] || []).reduce((a, b) => a + b, 0), 0);
 
-  function makeScope(canvas) {
-    const ctx = canvas.getContext("2d");
-    const scope = { faults: 1, flat: false, color: "#70C6FF", kick: 0, t: 0 };
-    let frame = 0;
-    let last = 0;
+  /* ---------- Badges ---------- */
 
-    function paint() {
-      const ratio = Math.min(2, window.devicePixelRatio || 1);
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      if (!w) return;
-      if (canvas.width !== Math.round(w * ratio)) canvas.width = Math.round(w * ratio);
-      if (canvas.height !== Math.round(h * ratio)) canvas.height = Math.round(h * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-      ctx.lineWidth = 2.5;
-      ctx.lineJoin = "round";
-      const centres = scope.faults === 2 ? [0.27, 0.73] : scope.faults === 1 ? [0.5] : [];
-      const reach = scope.faults === 2 ? 0.13 : 0.18;
-      const tick = Math.floor(scope.t * 14);
-      let bad = null;
-      let prev = null;
-      for (let x = 0; x <= w; x += 3) {
-        const u = x / w;
-        const near = Math.max(0, ...centres.map((c) => 1 - Math.abs(u - c) / reach));
-        const jitter = Math.sin(x * 12.9898 + tick * 78.233) * 43758.5453;
-        const noise = scope.flat ? 0 : (jitter - Math.floor(jitter) - 0.5) * (near ? 0.35 + near * 0.55 : 0);
-        const wave = scope.flat ? 0 : Math.sin(u * Math.PI * 4 - scope.t * 3) * 0.26 * (1 + scope.kick);
-        const y = h * Math.min(0.96, Math.max(0.04, 0.5 + wave * (near ? 0.4 : 1) + noise));
-        const isBad = near > 0;
-        if (isBad !== bad) {
-          if (prev) ctx.stroke();
-          ctx.beginPath();
-          ctx.strokeStyle = isBad || scope.flat ? "#FF7C8B" : scope.faults ? scope.color : "#4ADE94";
-          if (prev) ctx.moveTo(...prev);
-          bad = isBad;
-        }
-        ctx.lineTo(x, y);
-        prev = [x, y];
+  // Each badge has a goal and a way to read how far you are.
+  const BADGES = [
+    { id: "cut", icon: "cut", name: "First cut", how: "Defuse a bomb", at: () => save.solved.length, goal: 1 },
+    { id: "clean", icon: "star", name: "Spotless", how: "Get 3 stars on a set", at: () => Math.max(0, ...Object.values(save.sets).flat()), goal: 3 },
+    { id: "chain", icon: "chain", name: "On a roll", how: "Defuse 10 in a row", at: () => save.run?.streak || 0, goal: 10 },
+    { id: "ship", icon: "ship", name: "Good nerves", how: "Ship 10 clean snippets", at: () => save.stats.ships, goal: 10 },
+    { id: "fast", icon: "bolt", name: "Fast hands", how: "Defuse within 5 seconds", at: () => 0, goal: 1 },
+    { id: "close", icon: "clock", name: "Too close", how: "Defuse with 3 seconds left", at: () => 0, goal: 1 },
+    { id: "duck", icon: "duck", name: "Duck whisperer", how: "Ask the duck 10 times", at: () => save.stats.ducks, goal: 10 },
+    { id: "days", icon: "calendar", name: "Regular", how: "Play 3 daily sprints in a row", at: () => save.stats.days, goal: 3 },
+    { id: "week", icon: "log", name: "Full week", how: "Play 7 daily sprints in a row", at: () => save.stats.days, goal: 7 },
+    { id: "night", icon: "heart", name: "Night shift", how: "Survive 15 rounds", at: () => save.survival.rounds, goal: 15 },
+    { id: "hundred", icon: "wrench", name: "Hundred up", how: "Solve 100 puzzles", at: () => save.solved.length, goal: 100 },
+    { id: "tower", icon: "tower", name: "Lights on", how: "Power every floor", at: () => LABS.filter(powered).length, goal: LABS.length },
+  ];
+  function award(...ids) {
+    const won = BADGES.filter((b) => !save.badges.includes(b.id) && (ids.includes(b.id) || b.at() >= b.goal));
+    if (!won.length) return;
+    save.badges.push(...won.map((b) => b.id));
+    if (save.run) (save.run.won ||= []).push(...won.map((b) => b.id));
+    toast(`Badge: ${won.map((b) => b.name).join(", ")}`);
+  }
+  const chipFor = (b, got = true) => `<span class="badge${got ? " got" : ""}">${icon(b.icon)}</span>`;
+
+  /* ---------- Wires: one from the bomb to every line of code ---------- */
+
+  const WIRE_COLOURS = ["#FFBE3D", "#5CC8F2", "#EE92C6", "#F4F1E3", "#FF9B5E"];
+  function drawWires() {
+    const svg = $("wires");
+    if (screen !== "game") return;
+    const box = $("bench").getBoundingClientRect();
+    const bomb = $("bomb").getBoundingClientRect();
+    const rows = [...$("code").children];
+    const sheet = $("sheet").getBoundingClientRect();
+    const wide = sheet.left >= bomb.right; // side by side, or stacked on a phone
+    const live = !answered();
+    const parts = [];
+    svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+    if (live) rows.forEach((row, i) => {
+      const at = row.getBoundingClientRect();
+      const y = at.top - box.top + at.height / 2;
+      const x = sheet.left - box.left;
+      let d;
+      if (wide) {
+        const from = bomb.top - box.top + 36 + ((i + 0.5) * (bomb.height - 72)) / rows.length;
+        const x0 = bomb.right - box.left - 4;
+        const mid = (x0 + x) / 2;
+        d = `M${x0} ${from.toFixed(1)}C${mid + 14} ${from.toFixed(1)} ${mid - 14} ${(y + 10).toFixed(1)} ${x + 3} ${y.toFixed(1)}`;
+      } else {
+        const x0 = 3 + ((rows.length - 1 - i) * 19) / Math.max(1, rows.length - 1);
+        d = `M${x0.toFixed(1)} ${bomb.bottom - box.top - 6}V${(y - 8).toFixed(1)}Q${x0.toFixed(1)} ${y.toFixed(1)} ${(x0 + 8).toFixed(1)} ${y.toFixed(1)}H${x + 3}`;
       }
-      ctx.stroke();
-    }
-
-    function loop(now) {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      scope.t += dt;
-      scope.kick *= 0.94;
-      paint();
-      frame = requestAnimationFrame(loop);
-    }
-
-    scope.set = (faults, color, flat = false) => {
-      scope.flat = flat;
-      if (faults < scope.faults) scope.kick = 0.8;
-      scope.faults = faults;
-      if (color) scope.color = color;
-      if (!frame) paint();
-    };
-    scope.run = (on) => {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      if (on && !isCalm()) { last = performance.now(); frame = requestAnimationFrame(loop); } else if (on) { scope.kick = 0; paint(); }
-    };
-    return scope;
+      const n = i + 1;
+      const { cur } = save.run;
+      const state = cur.found.includes(n) ? "cut safe" : cur.wrong.includes(n) ? "cut dead" : cur.cleared.includes(n) ? "dead" : "";
+      parts.push(`<path class="back ${state}" pathLength="100" d="${d}"/><path class="${state}" data-wire="${n}" pathLength="100" stroke="${WIRE_COLOURS[i % 5]}" d="${d}"/>${
+        state ? "" : `<path class="pulse" style="animation-delay:${-i * 0.7}s" pathLength="100" d="${d}"/>`}`);
+    });
+    svg.innerHTML = parts.join("");
+  }
+  // Snip in place so the cut animates, then let the next redraw settle it.
+  function snip(n, cls) {
+    const wire = $("wires").querySelector(`[data-wire="${n}"]`);
+    if (!wire) return;
+    wire.previousElementSibling.remove();
+    if (wire.nextElementSibling?.classList.contains("pulse")) wire.nextElementSibling.remove();
+    wire.classList.add("cut", cls);
+    const mid = wire.getPointAtLength(wire.getTotalLength() / 2);
+    const box = $("bench").getBoundingClientRect();
+    burst(box.left + mid.x, box.top + mid.y, cls === "safe" ? "#5FDC93" : "#FFBE3D", 12);
   }
 
   /* ---------- Motion and sound ---------- */
@@ -187,15 +196,15 @@
     node.classList.add(cls);
   }
 
-  function burst(node, color, bits = 16) {
+  const centre = (node) => { const b = node.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; };
+  function burst(x, y, color, bits = 16) {
     if (isCalm()) return;
-    const box = node.getBoundingClientRect();
     for (let i = 0; i < bits; i += 1) {
       const bit = document.createElement("i");
       bit.className = "bit";
       bit.style.background = i % 4 ? color : "#fff";
-      bit.style.left = `${box.left + box.width / 2}px`;
-      bit.style.top = `${box.top + box.height / 2}px`;
+      bit.style.left = `${x}px`;
+      bit.style.top = `${y}px`;
       document.body.appendChild(bit);
       const angle = (i / bits) * Math.PI * 2;
       const reach = 40 + Math.random() * 60;
@@ -203,6 +212,21 @@
         { transform: "translate(-50%, -50%)", opacity: 1 },
         { transform: `translate(${Math.cos(angle) * reach}px, ${Math.sin(angle) * reach + 30}px) rotate(200deg)`, opacity: 0 },
       ], { duration: 500 + Math.random() * 300, easing: "cubic-bezier(.15,.7,.4,1)" }).onfinish = () => bit.remove();
+    }
+  }
+
+  function smoke(node) {
+    if (isCalm()) return;
+    const [x, y] = centre(node);
+    const box = $("bench").getBoundingClientRect();
+    for (let i = 0; i < 9; i += 1) {
+      const puff = document.createElement("i");
+      puff.className = "smoke";
+      const size = 24 + Math.random() * 46;
+      puff.style.cssText = `width:${size}px;height:${size}px;left:${x - box.left - size / 2 + (Math.random() - 0.5) * 90}px;top:${y - box.top - size / 2}px`;
+      $("bench").appendChild(puff);
+      puff.animate([{ opacity: 0.75, transform: "scale(.4)" }, { opacity: 0, transform: `translate(${(Math.random() - 0.5) * 80}px, ${-110 - Math.random() * 90}px) scale(1.7)` }],
+        { duration: 1300 + Math.random() * 900, delay: i * 70, easing: "ease-out", fill: "backwards" }).onfinish = () => puff.remove();
     }
   }
 
@@ -216,69 +240,142 @@
 
   /* ---------- Screens ---------- */
 
-  const demoScope = makeScope($("demoScope"));
-  const gameScope = makeScope($("scope"));
   let screen = "";
   function show(name, focusEl) {
     screen = name;
-    if (name === "home") document.body.classList.remove("overdrive");
-    clearInterval(glitchTimer);
-    for (const s of ["home", "game", "result"]) $(s).hidden = s !== name;
+    const main = name === "title" || name === "map" ? "home" : name;
+    for (const s of ["home", "game", "result"]) $(s).hidden = s !== main;
+    if (main === "home") $("home").className = name;
+    document.body.classList.remove("boom");
     window.scrollTo(0, 0);
     if (focusEl) focusEl.focus({ preventScroll: true });
-    syncScopes();
+    roam();
+  }
+  // Move the camera between the title and the map: measure the tower, change the screen, then animate from the old size.
+  function glide(change) {
+    const tower = $("tower");
+    const a = tower.getBoundingClientRect();
+    change();
+    if (isCalm() || !tower.animate) return;
+    const b = tower.getBoundingClientRect();
+    tower.animate([
+      { transformOrigin: "0 0", transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` },
+      { transformOrigin: "0 0", transform: "none" },
+    ], { duration: 700, easing: "cubic-bezier(.6, 0, .2, 1)" });
   }
 
-  const stars = (n) => `<span class="stars" role="img" aria-label="${n} of 3 stars">${
-    [1, 2, 3].map((i) => `<svg viewBox="0 0 10 10" class="${i <= n ? "on" : ""}" aria-hidden="true"><path d="M5 .6 6.4 3.6 9.6 4 7.2 6.2 7.9 9.4 5 7.8 2.1 9.4 2.8 6.2 .4 4 3.6 3.6z"/></svg>`).join("")
-  }</span>`;
-
-  let justLit = null; // lab that just earned its first star
-
+  const stars = (n) => `<span class="stars" role="img" aria-label="${n} of 3 stars">${[1, 2, 3].map((i) => icon("star", i <= n ? "on" : "")).join("")}</span>`;
   const clockText = (ms) => {
     const s = Math.max(0, Math.ceil(ms / 1000));
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   };
-  const tiles = (results, plain) => results.map((r) => `<i class="${plain && r.kind === "ok" ? "clean" : r.kind}"></i>`).join("");
-  const heart = (on) => `<svg class="heart${on ? " on" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.5 12.3a5.5 5.5 0 0 1 7.800-7.800l.7.8.7-.8a5.5 5.5 0 0 1 7.800 7.800z"/></svg>`;
+  // Green: right first time. Amber: needed a second go or a lifeline. Red: missed.
+  const tiles = (results) => results.map((r) => `<i class="${r.kind}"></i>`).join("");
+  const heart = (on, cls = "") => icon("heart", `heart${on ? " on" : ""} ${cls}`);
 
-  function goHome(focus = true) {
+  /* ---------- The tower ---------- */
+
+  const floorAt = (i) => $("floors").children[LABS.length - 1 - i];
+  function renderTower() {
+    const here = nextStop();
+    $("floors").replaceChildren(...LABS.map((lab, i) => {
+      const f = document.createElement("div");
+      const open = reached(lab);
+      f.className = `floor${powered(lab) ? " on" : ""}${open ? "" : " shut"}${here?.lab === lab ? " next" : ""}`;
+      f.style.setProperty("--hue", lab.color);
+      f.style.setProperty("--dim", lab.dark);
+      f.innerHTML = `${ART.machine(lab.id)}<h2 class="plate">${lab.name}</h2><div class="doors"></div>`;
+      f.onclick = () => { if (screen === "title") visit(i); };
+      f.lastChild.append(...Array.from({ length: lab.sets }, (_, k) => {
+        const b = document.createElement("button");
+        const at = here?.lab === lab && here.k === k;
+        const can = isOpen(lab, k);
+        b.type = "button";
+        b.className = `door${at ? " here" : ""}`;
+        b.disabled = !can;
+        b.setAttribute("aria-label", `${lab.name}, set ${k + 1}${can ? `, ${starsOf(lab, k)} of 3 stars` : ", locked"}`);
+        b.innerHTML = can ? `${k + 1}${stars(starsOf(lab, k))}` : icon("lock");
+        b.onclick = () => startSet(lab, k);
+        return b;
+      }));
+      return f;
+    }).reverse());
+    ride(here ? LABS.indexOf(here.lab) : LABS.length - 1);
+  }
+  const ride = (i) => $("tower").style.setProperty("--at", i);
+
+  // On the title screen the lift wanders between floors. Tap a floor to call it.
+  let roamer = 0;
+  function visit(i) {
+    ride(i);
+    replay(floorAt(i), "lit");
+    sound("tick");
+  }
+  function roam() {
+    clearInterval(roamer);
+    if (screen !== "title" || isCalm()) return;
+    roamer = setInterval(() => { if (!document.hidden) ride(Math.floor(Math.random() * LABS.length)); }, 4200);
+  }
+
+  const paused = () => (save.run && save.run.mode !== "daily" ? save.run : null);
+  function goTitle(focus = true) {
+    pauseTimer();
+    store();
+    renderTower();
+    const run = paused();
+    const here = nextStop();
+    const lab = run?.mode === "lab" ? labById(run.lab) : here?.lab;
+    const k = run?.mode === "lab" ? run.set : here?.k;
+    $("playText").textContent = run?.mode === "lab" ? "Resume" : "Play";
+    $("playWhere").textContent = lab && (run?.mode === "lab" || totalStars()) ? `${lab.name} ${k + 1}` : "";
+    const done = save.daily?.date === today() ? save.daily.results : dailyInProgress()?.results || [];
+    $("dailyTiles").innerHTML = tiles(done) + "<i></i>".repeat(Math.max(0, CONFIG.dailyRounds - done.length));
+    $("survivalHearts").innerHTML = Array.from({ length: CONFIG.hearts }, (_, i) => heart(i < (run?.mode === "survival" ? run.hearts : CONFIG.hearts))).join("")
+      + (save.survival.rounds ? `<small>Best ${save.survival.rounds}</small>` : "");
+    $("survivalText").textContent = run?.mode === "survival" ? "Resume survival" : "Survival";
+    show("title", focus ? $("btnPlay") : null);
+  }
+
+  // from: the floor the lift was on before the last set, so it can ride up.
+  function goMap(from) {
     pauseTimer();
     store();
     const n = save.solved.length;
     const at = CONFIG.ranks.findLastIndex(([min]) => n >= min);
-    const [from, rank] = CONFIG.ranks[at];
     const to = CONFIG.ranks[at + 1]?.[0];
-    $("rankName").textContent = rank;
-    $("rankFill").style.transform = `scaleX(${to ? (n - from) / (to - from) : 1})`;
-
-    const done = save.daily?.date === today() ? save.daily.results : dailyInProgress()?.results || [];
-    $("dailyTiles").innerHTML = tiles(done, true) + "<i></i>".repeat(Math.max(0, CONFIG.dailyRounds - done.length));
-    $("survivalHearts").innerHTML = heart(true).repeat(CONFIG.hearts);
-    $("survivalBest").hidden = !save.survival.rounds;
-    $("survivalBest").textContent = `Best ${save.survival.rounds}`;
-    const paused = save.run && save.run.mode !== "daily";
-    $("btnResume").hidden = !paused;
-
-    $("labMap").replaceChildren(...LABS.map((lab) => {
-      const rec = save.labs[lab.id];
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = `lab${lab.id === "boss" ? " lab-boss" : ""}${rec?.stars ? " powered" : ""}${justLit === lab.id ? " lit" : ""}`;
-      b.style.setProperty("--hue", lab.color);
-      b.innerHTML = `${icon(lab.id)}<strong>${lab.name}</strong>${stars(rec?.stars || 0)}`;
-      b.onclick = () => startLab(lab.id);
-      return b;
-    }));
-    justLit = null;
-    show("home", focus ? (paused ? $("btnResume") : $("btnDaily")) : null);
+    $("rankName").textContent = CONFIG.ranks[at][1];
+    $("rankFill").style.transform = `scaleX(${to ? (n - CONFIG.ranks[at][0]) / (to - CONFIG.ranks[at][0]) : 1})`;
+    $("starCount").innerHTML = `${icon("star")}${totalStars()}<span class="sr-only"> stars</span>`;
+    renderTower();
+    show("map");
+    const stop = nextStop();
+    const target = stop ? LABS.indexOf(stop.lab) : LABS.length - 1;
+    const look = (i, smooth) => {
+      const b = floorAt(i).getBoundingClientRect();
+      window.scrollTo({ top: window.scrollY + b.top + b.height / 2 - window.innerHeight * 0.55, behavior: smooth && !isCalm() ? "smooth" : "auto" });
+    };
+    if (from >= 0 && from < target) {
+      $("lift").style.transition = "none";
+      ride(from);
+      look(from);
+      void $("lift").offsetWidth;
+      $("lift").style.transition = "";
+      replay(floorAt(from), "lit");
+      sound("ship");
+      setTimeout(() => { if (screen === "map") { ride(target); look(target, true); } }, isCalm() ? 0 : 900);
+    } else look(target);
+    ($("floors").querySelector(".door.here") || $("btnTitle")).focus({ preventScroll: true });
   }
 
   /* ---------- Runs ---------- */
 
-  // Pick puzzles you haven't seen lately, from the buggy pool or the bluffs.
-  function draw(labId, n, source = PUZZLES) {
-    const pool = source[labId].map((p) => p.id);
+  // Pick puzzles you haven't seen lately, from the buggy pool or the bluffs. Later sets use longer snippets.
+  const bySize = (a, b) => a.lines.length - b.lines.length || a.lines.join("").length - b.lines.join("").length;
+  function draw(labId, n, source = PUZZLES, part = 0, parts = 1) {
+    const all = [...source[labId]].sort(bySize);
+    const size = Math.max(n, Math.ceil(all.length / parts));
+    const start = Math.min(all.length - size, Math.floor((part * all.length) / parts));
+    const pool = all.slice(Math.max(0, start), start + size).map((p) => p.id);
     let left = shuffle(pool.filter((id) => !save.seen.includes(id)));
     if (left.length < n) {
       save.seen = save.seen.filter((id) => !pool.includes(id));
@@ -302,7 +399,7 @@
 
   function begin(mode, ids, extra = {}) {
     if (save.run?.mode === "daily" && mode !== "daily") save.parked = save.run;
-    const n = mode === "lab" ? CONFIG.lifelinesPerLab : 1;
+    const n = 1;
     save.run = {
       mode, ids, i: 0, score: 0, streak: 0, results: [], ms: 0, cur: blank(),
       before: save.solved.length, charges: { log: n, test: n, duck: n }, ...extra,
@@ -310,14 +407,23 @@
     renderPuzzle();
   }
 
-  function startLab(id) {
-    const bluffs = Math.random() < 0.5 ? 1 : 2;
-    begin("lab", shuffle([...draw(id, CONFIG.puzzlesPerLab - bluffs), ...draw(id, bluffs, CLEAN)]), { lab: id });
+  function startSet(lab, k) {
+    const n = CONFIG.roundsPerSet;
+    const bluffs = Math.floor(Math.random() * 3);
+    let ids = shuffle([...draw(lab.id, n - bluffs, PUZZLES, k, lab.sets), ...draw(lab.id, bluffs, CLEAN)]);
+    // The very first round is a gentle one, and the last set on a floor ends with a boss.
+    if (!save.solved.length && lab === LABS[0] && k === 0) ids = [CONFIG.firstPuzzle, ...ids.filter((id) => id !== CONFIG.firstPuzzle)].slice(0, n);
+    if (k === lab.sets - 1 && lab.id !== "boss") ids[n - 1] = draw("boss", 1)[0];
+    begin("lab", ids, { lab: lab.id, set: k });
+  }
+  function play() {
+    if (paused()?.mode === "lab") return resume();
+    glide(() => goMap());
   }
 
   // Daily sprint: the date seeds the draw, so everyone gets the same five on the same day.
-  function today() {
-    const d = new Date();
+  const today = () => dateText(new Date());
+  function dateText(d) {
     return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
   }
   function seeded(text) {
@@ -400,7 +506,8 @@
     $("fuse").style.setProperty("--left", left);
     $("game").classList.toggle("urgent", second <= 10 && !answered());
     if (second !== lastSecond) {
-      $("clock").textContent = clockText(second * 1000);
+      $("clock").innerHTML = ART.digits(clockText(second * 1000));
+      $("clock").setAttribute("aria-label", `${second} seconds left`);
       if (startedAt && second > 0 && second <= 10 && lastSecond > 0) sound("tick");
       lastSecond = second;
     }
@@ -409,9 +516,8 @@
 
   document.addEventListener("visibilitychange", () => {
     if (screen === "game" && !answered()) {
-      if (document.hidden) { pauseTimer(); store(); } else runTimer();
+      if (document.hidden) { pauseTimer(); store(); } else if (!coaching) runTimer();
     }
-    syncScopes();
   });
   window.addEventListener("pagehide", () => {
     if (screen === "game" && !answered()) pauseTimer();
@@ -437,26 +543,29 @@
 
   const TOOLS = ["log", "test", "duck"];
 
+  let coaching = false; // the first round ever waits for the player before the fuse is lit
   function renderPuzzle() {
     const run = save.run;
     const p = puzzle();
     const boss = isBoss();
-    $("game").className = boss ? "boss" : "";
+    $("game").style.removeProperty("--wall");
+    coaching = run.mode === "lab" && !save.solved.length && !run.results.length && !run.cur.ms;
+    $("game").className = `${boss ? "boss" : ""} ${coaching ? "coach" : ""}`;
     $("game").style.setProperty("--hue", p.lab.color);
+    $("game").style.setProperty("--dim", p.lab.dark);
+    $("scene").className = "scene";
+    $("scene").innerHTML = ART.machine(p.lab.id) + ART.tech;
     $("runSteps").hidden = run.mode === "survival";
-    $("health").hidden = run.mode !== "survival";
+    $("hearts").hidden = run.mode !== "survival";
     if (run.mode !== "survival") {
       $("runSteps").innerHTML = run.ids.map((_, i) => `<i class="${run.results[i]?.kind || (i === run.i ? "now" : "")}"></i>`).join("");
       $("runSteps").setAttribute("aria-label", `Round ${run.i + 1} of ${run.ids.length}`);
     }
     $("puzzleTitle").textContent = p.title;
-    $("puzzleLab").innerHTML = `${icon(p.lab.id)}<span class="sr-only">${p.lab.name}</span>`;
-    $("scopeBox").className = "scope-box";
     $("ioCall").innerHTML = highlight(p.input);
     $("ioWant").textContent = p.expected;
     $("ioGot").textContent = "?";
     $("io").className = "io";
-    $("task").textContent = boss ? "Find 2 bugs, or ship it" : "Find the bug, or ship it";
 
     $("code").className = "code";
     $("code").replaceChildren(...p.lines.map((line, i) => {
@@ -465,7 +574,6 @@
       b.type = "button";
       b.className = "line";
       b.dataset.line = n;
-      b.style.animationDelay = `${i * 45}ms`;
       b.innerHTML = `<span class="num">${n}</span><code>${highlight(line)}</code><span class="mark"></span>`;
       b.onclick = () => tapLine(n);
       if (run.cur.found.includes(n)) markLine(b, "hit", "Bug");
@@ -478,7 +586,7 @@
 
     renderHud();
     renderScore();
-    renderStatus();
+    renderLamps();
     renderTools();
     $("say").hidden = true;
     $("tools").hidden = false;
@@ -486,8 +594,15 @@
     $("report").hidden = true;
     show("game");
     $("puzzleTitle").focus({ preventScroll: true });
-    runTimer();
-    syncGlitch();
+    if (coaching) {
+      speak("Tap the line that is wrong. If they are all fine, ship it.");
+      lastSecond = -1;
+      renderTimer();
+    } else {
+      if (boss) speak("This one has two bugs, or none.");
+      runTimer();
+    }
+    drawWires();
     store();
   }
 
@@ -505,8 +620,9 @@
 
   function renderHealth() {
     const { hearts } = save.run;
-    $("hearts").innerHTML = Array.from({ length: CONFIG.hearts }, (_, i) => heart(i < hearts)).join("");
-    $("hearts").setAttribute("aria-label", `${hearts} of ${CONFIG.hearts} hearts left`);
+    const lost = answered() && save.run.results.at(-1).kind === "miss";
+    $("hearts").innerHTML = Array.from({ length: CONFIG.hearts }, (_, i) => heart(i < hearts, lost && i === hearts ? "lost" : "")).join("");
+    $("hearts").setAttribute("aria-label", `Server health: ${hearts} of ${CONFIG.hearts}`);
   }
 
   const power = () => (save.run.streak >= 5 ? 3 : save.run.streak >= 3 ? 2 : 1);
@@ -516,8 +632,8 @@
     if (save.run.mode === "survival") renderHealth();
     $("charge").innerHTML = [1, 2, 3, 4, 5].map((i) => `<i class="${i <= streak ? "on" : ""}"></i>`).join("");
     $("charge").setAttribute("aria-label", `Streak ${streak}, score times ${power()}`);
-    $("power").textContent = `×${power()}`;
-    document.body.classList.toggle("overdrive", screen !== "home" && power() > 1);
+    $("power").textContent = power() > 1 ? `×${power()}` : "";
+    $("game").classList.toggle("power2", power() > 1);
   }
 
   let shownScore = 0;
@@ -536,13 +652,9 @@
     shownScore = save.run.score;
   }
 
-  // The scope stays equally noisy for bugs and bluffs, so it never gives the answer away.
-  function renderStatus() {
-    const total = isBoss() ? 2 : 1;
-    const left = total - save.run.cur.found.length;
-    $("status").hidden = !isBoss();
-    $("status").innerHTML = Array.from({ length: total }, (_, i) => `<i class="${i < left ? "" : "ok"}"></i>`).join("");
-    gameScope.set(left, puzzle().lab.color);
+  // Boss bombs have a lamp for each possible bug. The lamps look the same on a bluff.
+  function renderLamps() {
+    $("lamps").innerHTML = isBoss() ? [0, 1].map((i) => `<i class="${i < save.run.cur.found.length ? "ok" : ""}"></i>`).join("") : "";
   }
 
   const bugType = (p) => {
@@ -568,14 +680,16 @@
     if (!p.bugLines.includes(n)) {
       const cost = CONFIG.timer.wrongTapSeconds;
       cur.wrong.push(n);
-      cur.ms += cost * 1000;
+      if (!coaching) cur.ms += cost * 1000;
       run.streak = 0;
       markLine(row, "fine", "OK");
       replay(row, "shake");
-      replay($("scopeBox"), "shake");
-      pop(`−${cost}s`, true);
-      $("live").textContent = `Line ${n} is fine. ${cost} seconds lost`;
-      if (p.nearMiss?.[n]) speak(p.nearMiss[n]);
+      replay($("bomb"), "shake");
+      snip(n, "dead");
+      if (!coaching) pop(`−${cost}s`, true);
+      $("live").textContent = `Line ${n} is fine.${coaching ? "" : ` ${cost} seconds lost`}`;
+      if (coaching) speak("That line is fine. Compare the expected result with the loop.");
+      else if (p.nearMiss?.[n]) speak(p.nearMiss[n]);
       buzz(60);
       renderHud();
       sound("wrong");
@@ -585,11 +699,10 @@
     }
 
     cur.found.push(n);
-    renderStatus();
+    renderLamps();
+    snip(n, "safe");
     if (cur.found.length < p.bugLines.length) {
       markLine(row, "hit", "Bug");
-      burst($("scopeBox"), p.lab.color);
-      replay($("console"), "shake");
       $("live").textContent = "One bug found, one left";
       buzz(30);
       sound("hit");
@@ -609,7 +722,24 @@
   function ship() {
     if (answered()) return;
     if (puzzle().bugLines.length) explode("ship");
-    else { sound("ship"); defuse(); }
+    else {
+      sound("ship");
+      save.stats.ships += 1;
+      launch();
+      defuse();
+    }
+  }
+
+  // The snippet leaves for production.
+  function launch() {
+    if (isCalm()) return;
+    const rocket = document.createElement("div");
+    rocket.innerHTML = icon("ship");
+    const [x, y] = centre($("btnShip"));
+    rocket.style.cssText = `position:fixed;z-index:20;left:${x - 40}px;top:${y - 40}px;color:#5FDC93;pointer-events:none`;
+    rocket.firstChild.style.cssText = "width:80px;height:80px;fill:#0C5030;stroke-width:1.5";
+    document.body.appendChild(rocket);
+    rocket.animate([{ transform: "none" }, { transform: "translateY(16px)", offset: 0.2 }, { transform: `translateY(${-y - 120}px)` }], { duration: 1000, easing: "cubic-bezier(.6,0,.9,.4)" }).onfinish = () => rocket.remove();
   }
 
   function defuse() {
@@ -621,8 +751,11 @@
     const points = (s.base + (isBoss() ? s.bossBonus : 0) + speedBonus()) * power();
     run.score += points;
     if (!save.solved.includes(p.id)) save.solved.push(p.id);
-    gameScope.set(0);
-    burst($("scopeBox"), p.lab.color);
+    const left = (timeLeft() * limitMs()) / 1000;
+    if (!coaching) award(...(run.cur.ms < 5000 ? ["fast"] : []), ...(left <= 3 ? ["close"] : []));
+    burst(...centre($("clock")), p.lab.color, 20);
+    $("scene").classList.add("on");
+    $("game").style.setProperty("--wall", `color-mix(in oklab, ${p.lab.color} 38%, ${p.lab.dark})`);
     pop(`+${points}`);
     replay($("chargeBox"), "bump");
     if (run.streak === 3 || run.streak === 5) slam(`×${power()}`);
@@ -644,10 +777,11 @@
     pauseTimer();
     run.streak = 0;
     if (run.mode === "survival") run.hearts -= 1;
-    gameScope.set(0, null, true);
     slam("BOOM", true);
     replay(document.body, "boom");
-    burst($("scopeBox"), "#FF7C8B", 36);
+    burst(...centre($("clock")), "#FF9B5E", 40);
+    smoke($("clock"));
+    $("game").style.setProperty("--wall", "#08222B");
     buzz([80, 40, 160]);
     sound("boom");
     endRound("miss", false, cause);
@@ -662,17 +796,16 @@
   function endRound(kind, saved, cause) {
     const { run } = save;
     const p = puzzle();
-    const buggy = p.bugLines.length > 0;
     run.ms += run.cur.ms;
     run.results.push({ id: p.id, kind });
     if (run.mode !== "survival") $("runSteps").children[run.i].className = kind;
-    syncGlitch();
+    coaching = false;
     renderHud();
     renderScore();
     showPatch(p);
-    $("game").classList.remove("urgent");
+    $("game").classList.remove("urgent", "coach");
     $("game").classList.add("answered", saved ? "saved" : "lost");
-    $("task").textContent = buggy ? bugType(p) : "No bug in this one";
+    $("puzzleTitle").textContent = p.bugLines.length ? bugType(p) : "No bug in this one";
     $("tools").hidden = true;
     $("say").hidden = true;
 
@@ -686,6 +819,8 @@
     $("btnContinue").hidden = false;
     $("btnContinue").textContent = over ? "Finish" : "Next";
     $("btnContinue").focus({ preventScroll: true });
+    drawWires();
+    award();
     store();
   }
 
@@ -699,8 +834,9 @@
       if (!next.includes(line)) rows.push(["cut", i + 1, line]);
       next.forEach((l) => rows.push(l === line ? ["", i + 1, l] : ["add", "+", l]));
     });
-    $("code").innerHTML = rows.map(([cls, n, line]) =>
-      `<div class="line ${cls}"><span class="num">${n}</span><code>${highlight(line)}</code>${
+    $("code").className = "code running";
+    $("code").innerHTML = rows.map(([cls, n, line], i) =>
+      `<div class="line ${cls}" style="--n:${i}"><span class="num">${n}</span><code>${highlight(line)}</code>${
         cls ? `<span class="mark">${cls === "cut" ? "Bug" : "Fix"}</span>` : ""}</div>`).join("");
     // Keep the fix above the sticky button on phones.
     $("code").querySelector(".cut, .add")?.scrollIntoView({ block: "nearest", behavior: isCalm() ? "auto" : "smooth" });
@@ -724,6 +860,7 @@
     const p = puzzle();
     if (answered() || !run.charges[tool] || run.cur.used.includes(tool)) return;
     run.charges[tool] -= 1;
+    if (tool === "duck") save.stats.ducks += 1;
     run.cur.used.push(tool);
     renderTools();
     sound("tool");
@@ -738,20 +875,24 @@
       // Dim half of the snippet. The count depends only on its length, so it can't expose a bluff.
       const safe = shuffle(p.lines.map((_, i) => i + 1).filter((n) => !p.bugLines.includes(n) && !run.cur.wrong.includes(n)));
       run.cur.cleared = safe.slice(0, Math.max(0, Math.floor(p.lines.length / 2) - run.cur.wrong.length));
-      replay($("console"), "scanning");
       for (const n of run.cur.cleared) markLine($("code").querySelector(`[data-line="${n}"]`), "duck", "");
       $("live").textContent = `Safe lines: ${run.cur.cleared.join(", ")}`;
     }
+    award();
+    drawWires();
     store();
   }
 
   function showLog(p) {
+    let step = 0;
     for (const row of $("code").children) {
       const text = p.log[row.dataset.line];
       if (!text) continue;
       const out = document.createElement("span");
       out.className = "log";
       out.textContent = text;
+      out.style.animationDelay = `${step * 140}ms`;
+      step += 1;
       row.appendChild(out);
     }
   }
@@ -759,26 +900,6 @@
   function showTest(p) {
     $("ioGot").textContent = p.actual;
     $("io").classList.add(p.actual === p.expected ? "pass" : "fail");
-  }
-
-  // Boss code flickers now and then until the round ends.
-  let glitchTimer = 0;
-  function syncGlitch() {
-    clearInterval(glitchTimer);
-    if (screen !== "game" || answered() || !isBoss() || isCalm()) return;
-    glitchTimer = setInterval(() => {
-      const rows = [...$("code").querySelectorAll("button:not(:disabled) code")];
-      const row = rows[Math.floor(Math.random() * rows.length)];
-      if (!row || document.hidden) return;
-      const html = row.innerHTML;
-      const text = row.textContent;
-      let left = 5;
-      const flicker = setInterval(() => {
-        left -= 1;
-        if (left) row.textContent = text.replace(/\S/g, (c) => (Math.random() < 0.35 ? "#%&/<>01"[Math.floor(Math.random() * 8)] : c));
-        else { clearInterval(flicker); row.innerHTML = html; }
-      }, 70);
-    }, 4500);
   }
 
   function advance() {
@@ -813,12 +934,21 @@
       record = t.solved > save.survival.rounds;
       save.survival = { rounds: Math.max(save.survival.rounds, t.solved), score: Math.max(save.survival.score, run.score) };
     } else if (run.mode === "lab") {
-      const old = save.labs[run.lab] || { stars: 0, best: 0 };
+      const lab = labById(run.lab);
+      const old = starsOf(lab, run.set);
       const earned = starsFor(t);
-      record = run.score > old.best;
-      if (!old.stars && earned) justLit = run.lab;
-      save.labs[run.lab] = { stars: Math.max(old.stars, earned), best: Math.max(old.best, run.score) };
+      record = earned > old && old > 0;
+      const row = (save.sets[run.lab] ||= []);
+      while (row.length < run.set) row.push(0);
+      row[run.set] = Math.max(old, earned);
     }
+    if (run.mode === "daily") {
+      const before = new Date();
+      before.setDate(before.getDate() - 1);
+      save.stats.days = save.stats.lastDay === dateText(before) ? save.stats.days + 1 : 1;
+      save.stats.lastDay = run.date;
+    }
+    award();
     save.run = null;
     store();
     showResult(run, true, record);
@@ -829,12 +959,17 @@
     const lab = run.mode === "lab";
     const daily = run.mode === "daily";
     const earned = lab ? starsFor(t) : 0;
-    $("result").style.setProperty("--hue", lab ? labById(run.lab).color : "#FFD24A");
+    const hue = lab ? labById(run.lab) : LABS[daily ? 2 : 6];
+    $("result").style.setProperty("--hue", hue.color);
+    $("result").style.setProperty("--dim", hue.dark);
+    $("result").className = t.solved ? "saved" : "lost";
+    $("resultScene").className = `scene${t.solved ? " on" : ""}`;
+    $("resultScene").innerHTML = ART.tech + ART.machine(hue.id);
     $("resultStars").hidden = !lab;
     $("resultStars").innerHTML = lab ? stars(earned) : "";
     $("resultTitle").textContent = run.mode === "survival" ? `Survived ${t.solved} ${t.solved === 1 ? "round" : "rounds"}`
       : t.solved === t.total ? "Prod is safe" : t.solved ? `${t.solved} of ${t.total} defused` : "Prod is down";
-    $("resultRow").innerHTML = tiles(run.results.slice(-30), !lab);
+    $("resultRow").innerHTML = tiles(run.results.slice(-30));
     $("resultRow").setAttribute("aria-label", `${t.solved} of ${t.total} defused`);
     $("resultTime").hidden = !daily;
     $("resultTime").textContent = clockText(run.ms);
@@ -845,38 +980,42 @@
     $("rankUp").hidden = before === rankAt(save.solved.length);
     $("rankUp").textContent = `Rank up: ${rankAt(save.solved.length)}`;
 
+    const won = justPlayed ? BADGES.filter((b) => run.won?.includes(b.id)) : [];
+    $("earned").innerHTML = won.map((b) => `<div>${chipFor(b)}${b.name}</div>`).join("")
+      + (daily && save.stats.days > 1 ? `<div>${chipFor(BADGES.find((b) => b.id === "days"))}${save.stats.days} days in a row</div>` : "");
+
     const review = run.results.filter((r) => r.kind === "miss").slice(-6);
     $("review").hidden = !review.length;
     $("reviewList").replaceChildren(...review.map((r) => {
       const p = byId.get(r.id);
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "btn";
-      b.style.setProperty("--hue", p.lab.color);
-      b.innerHTML = `${icon(p.lab.id)}${esc(p.title)}`;
+      b.className = "key";
+      b.textContent = p.title;
       b.onclick = () => begin("retry", [r.id]);
       return b;
     }));
 
-    const nextLab = lab ? LABS[LABS.findIndex((l) => l.id === run.lab) + 1] : null;
-    $("btnNextLab").hidden = !nextLab;
-    if (nextLab) {
-      $("btnNextLab").textContent = `Next: ${nextLab.name}`;
-      $("btnNextLab").onclick = () => startLab(nextLab.id);
-    }
+    const passed = lab && earned > 0;
+    const from = lab ? LABS.findIndex((l) => l.id === run.lab) : -1;
+    $("btnNext").hidden = !passed;
+    $("btnNext").textContent = powered(hue) && lab ? "Go up" : "Continue";
+    $("btnNext").onclick = () => goMap(from);
     $("btnAgain").hidden = daily; // one sprint a day
-    $("btnAgain").className = nextLab ? "btn" : "btn btn-go";
-    $("btnAgain").onclick = () => (lab ? startLab(run.lab) : run.mode === "survival" ? startSurvival() : begin("retry", run.results.map((r) => r.id)));
-    $("btnCopy").className = daily ? "btn btn-go" : "btn";
+    $("btnAgain").className = passed ? "key" : "key key-go";
+    $("btnAgain").onclick = () => (lab ? startSet(hue, run.set) : run.mode === "survival" ? startSurvival() : begin("retry", run.results.map((r) => r.id)));
+    $("btnCopy").className = daily ? "key key-go" : "key";
     $("btnCopy").onclick = () => share(run, t);
-    document.body.classList.remove("overdrive");
-    show("result", nextLab ? $("btnNextLab") : daily ? $("btnCopy") : $("btnAgain"));
+    $("btnBack").hidden = passed;
+    $("btnBack").textContent = lab ? "Map" : "Home";
+    $("btnBack").onclick = () => (lab ? goMap() : goTitle());
+    show("result", passed ? $("btnNext") : daily ? $("btnCopy") : $("btnAgain"));
     if (justPlayed && t.solved) sound("finish");
-    if (justPlayed && t.clean === t.total) burst($("resultRow"), "#FFD24A", 28);
+    if (justPlayed && t.clean === t.total) burst(...centre($("resultRow")), "#FFBE3D", 28);
   }
 
   function shareText(run, t) {
-    const squares = run.results.map((r) => (r.kind === "miss" ? "🟥" : "🟩"));
+    const squares = run.results.map((r) => ({ clean: "🟩", ok: "🟨", miss: "🟥" })[r.kind]);
     const rows = [];
     while (squares.length) rows.push(squares.splice(0, 10).join(""));
     const name = { daily: `Daily ${run.date}`, survival: "Survival", retry: "Retry" }[run.mode] || labById(run.lab).name;
@@ -906,60 +1045,45 @@
     toast(ok ? "Copied. Paste it anywhere" : "Could not copy on this device");
   }
 
-  /* ---------- Home screen demo: one puzzle to try before playing ---------- */
+  /* ---------- Dialogs and settings ---------- */
 
-  const DEMO = ["def sum_to_n(n):", "    total = 0", "    for i in range(1, n):", "        total += i", "    return total"];
-  const DEMO_BUG = 3;
-
-  function renderDemo() {
-    $("demoCode").replaceChildren(...DEMO.map((line, i) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "line";
-      b.innerHTML = `<span class="num">${i + 1}</span><code>${highlight(line)}</code><span class="mark"></span>`;
-      b.onclick = () => {
-        if (i + 1 !== DEMO_BUG) {
-          markLine(b, "fine", "OK");
-          replay(b, "shake");
-          sound("wrong");
-          return;
-        }
-        b.querySelector("code").innerHTML = highlight("    for i in range(1, n + 1):");
-        markLine(b, "add", "Fixed");
-        for (const other of $("demoCode").children) other.disabled = true;
-        $("demoOut").textContent = "15";
-        $("demoOut").className = "good";
-        demoScope.set(0);
-        burst($("demoScope"), "#4ADE94");
-        replay($("btnDaily"), "bump");
-        sound("solve");
-      };
-      return b;
-    }));
+  function renderBadges() {
+    $("badgeList").innerHTML = BADGES.map((b) => {
+      const got = save.badges.includes(b.id);
+      const at = Math.min(b.at(), b.goal);
+      return `<li>${chipFor(b, got)}<strong>${b.name}</strong><small>${b.how}${!got && b.goal > 1 && at ? ` (${at} of ${b.goal})` : ""}</small></li>`;
+    }).join("");
   }
 
-  function syncScopes() {
-    demoScope.run(screen === "home" && !document.hidden);
-    gameScope.run(screen === "game" && !document.hidden);
+  // Every time the game opens, offer today's sprint until it is done.
+  function offerDaily() {
+    if (screen !== "title" || save.daily?.date === today() || document.querySelector("dialog[open]")) return;
+    const run = dailyInProgress();
+    const done = run?.results || [];
+    $("dailyPopTiles").innerHTML = tiles(done) + "<i></i>".repeat(CONFIG.dailyRounds - done.length);
+    $("dailyTitle").textContent = run ? "Finish today's sprint" : "Today's sprint is ready";
+    const kept = Math.round((new Date(`${today()}T00:00`) - new Date(`${save.stats.lastDay}T00:00`)) / 864e5) === 1;
+    $("dailyText").textContent = kept && save.stats.days > 0
+      ? `Five bombs, the same for everyone today. Keep your ${save.stats.days}-day streak going.` : "Five bombs, the same for everyone today.";
+    $("btnDailyStart").textContent = run ? "Resume" : "Start";
+    $("dailyDialog").showModal();
   }
-
-  /* ---------- Settings ---------- */
 
   function syncSettings() {
     document.body.classList.toggle("calm", isCalm());
-    $("btnMotion").textContent = isCalm() ? "Motion: off" : "Motion: on";
+    $("setMotion").checked = !isCalm();
+    $("setSound").checked = !save.muted;
     $("btnSound").setAttribute("aria-pressed", String(!save.muted));
     $("btnSound").setAttribute("aria-label", save.muted ? "Turn sound on" : "Turn sound off");
-    $("soundOn").toggleAttribute("hidden", save.muted);
-    $("soundOff").toggleAttribute("hidden", !save.muted);
-    syncScopes();
+    $("btnSound").innerHTML = icon(save.muted ? "soundOff" : "soundOn");
+    roam();
   }
 
   let resetTimer = 0;
   function disarmReset() {
     clearTimeout(resetTimer);
     $("btnReset").classList.remove("armed");
-    $("btnReset").textContent = "Reset";
+    $("btnReset").textContent = "Reset progress";
   }
   function reset() {
     if (!$("btnReset").classList.contains("armed")) {
@@ -971,28 +1095,44 @@
     disarmReset();
     pauseTimer();
     save = { ...fresh(), muted: save.muted, calm: save.calm };
-    goHome();
+    $("settingsDialog").close();
+    goTitle();
     toast("Progress erased");
   }
 
   /* ---------- Controls ---------- */
 
-  $("btnHome").onclick = () => goHome();
+  $("backdrop").innerHTML = ART.city;
+  $("lift").innerHTML = ART.tech;
+  $("btnTitle").innerHTML = icon("back");
+  $("btnExit").innerHTML = icon("close");
+  for (const t of TOOLS) $(`tool-${t}`).insertAdjacentHTML("afterbegin", icon(t));
+  $("btnShip").insertAdjacentHTML("afterbegin", icon("ship"));
+
+  const leave = () => (save.run?.mode === "lab" ? goMap() : goTitle());
+  $("btnPlay").onclick = play;
+  $("btnTitle").onclick = () => glide(() => goTitle());
+  $("btnExit").onclick = leave;
   $("btnDaily").onclick = openDaily;
-  $("btnSurvival").onclick = startSurvival;
-  $("btnResume").onclick = resume;
+  $("btnDailyStart").onclick = () => { $("dailyDialog").close(); openDaily(); };
+  $("btnSurvival").onclick = () => (paused()?.mode === "survival" ? resume() : startSurvival());
+  $("btnBadges").onclick = () => { renderBadges(); $("badgesDialog").showModal(); $("badgesTitle").focus(); $("badgesDialog").scrollTop = 0; };
+  $("btnSettings").onclick = () => { disarmReset(); $("settingsDialog").showModal(); };
+  for (const b of document.querySelectorAll("[data-close]")) b.onclick = () => b.closest("dialog").close();
+  new ResizeObserver(() => drawWires()).observe($("bench"));
+  new ResizeObserver(() => drawWires()).observe($("code"));
   for (const t of TOOLS) $(`tool-${t}`).onclick = () => useTool(t);
   $("btnShip").onclick = ship;
   $("btnContinue").onclick = advance;
-  $("btnMap").onclick = () => goHome();
   $("btnReset").onclick = reset;
-  $("btnMotion").onclick = () => { save.calm = !isCalm(); syncSettings(); store(); };
+  $("setMotion").onchange = () => { save.calm = !$("setMotion").checked; syncSettings(); store(); };
+  $("setSound").onchange = () => { save.muted = !$("setSound").checked; syncSettings(); store(); sound("tool"); };
   $("btnSound").onclick = () => { save.muted = !save.muted; syncSettings(); store(); sound("tool"); };
   osCalm.addEventListener?.("change", syncSettings);
 
   document.addEventListener("keydown", (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || screen === "home") return;
-    if (e.key === "Escape") return goHome();
+    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
+    if (e.key === "Escape" && screen !== "title") return screen === "map" ? $("btnTitle").click() : screen === "game" ? leave() : $("btnBack").onclick();
     if (screen !== "game" || answered()) return;
     if (/^[1-9]$/.test(e.key)) $("code").querySelector(`[data-line="${e.key}"]`)?.click();
     else if (e.key.toLowerCase() === "s") ship();
@@ -1013,7 +1153,14 @@
   }
 
   load();
-  renderDemo();
   syncSettings();
-  goHome(false);
+  disarmReset();
+  goTitle(false);
+  // Opening scene: the whole tower is running, then the power goes out from the top floor down.
+  const lights = isCalm() ? [] : [...$("floors").children].filter((f) => !f.classList.contains("on"));
+  lights.forEach((f, i) => {
+    f.classList.add("on");
+    setTimeout(() => { f.classList.remove("on"); }, 700 + i * 110);
+  });
+  setTimeout(offerDaily, lights.length ? 1900 : 300);
 })();

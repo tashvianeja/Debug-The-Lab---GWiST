@@ -1,0 +1,1938 @@
+[
+  {
+    "level": 0,
+    "id": "f-basics-1",
+    "title": "Split the Bill",
+    "concept": "Rounding too early",
+    "lines": [
+      "def per_person(total, people):",
+      "    share = round(total / people)",
+      "    tip = share * 0.1",
+      "    return round(share + tip, 2)"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    share = total / people"
+    },
+    "call": "per_person(50, 4)",
+    "input": "per_person(50, 4)",
+    "expected": "13.75",
+    "actual": "13.2",
+    "explanation": "round() ran before the tip was added, so 12.5 became 12. Keep full precision and round once at the end.",
+    "incident": "The restaurant lost 55 paise a head and blamed the paneer."
+  },
+  {
+    "level": 0,
+    "id": "f-basics-3",
+    "title": "Room Tour",
+    "concept": "Wrong unit",
+    "lines": [
+      "def tour_hours(rooms, minutes):",
+      "    total = rooms * minutes",
+      "    hours = total / 100",
+      "    return hours"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    hours = total / 60"
+    },
+    "call": "tour_hours(6, 20)",
+    "input": "tour_hours(6, 20)",
+    "expected": "2.0",
+    "actual": "1.2",
+    "explanation": "An hour has 60 minutes, not 100.",
+    "incident": "The museum tour ended in the gift shop's broom cupboard, 48 minutes ahead of the guide."
+  },
+  {
+    "level": 0,
+    "id": "f-basics-4",
+    "title": "Pizza Night",
+    "concept": "Rounded down",
+    "lines": [
+      "def pizzas(people, slices_each):",
+      "    slices = people * slices_each",
+      "    boxes = slices // 8",
+      "    return boxes"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    boxes = (slices + 7) // 8"
+    },
+    "call": "pizzas(5, 3)",
+    "input": "pizzas(5, 3)",
+    "expected": "2",
+    "actual": "1",
+    "explanation": "// rounds down, so 15 slices got one 8-slice pizza. Adding 7 first rounds up.",
+    "incident": "Five people, one pizza, and a friendship group that now communicates through lawyers."
+  },
+  {
+    "level": 0,
+    "id": "f-basics-5",
+    "title": "Minus Touch",
+    "concept": "Extra minus sign",
+    "lines": [
+      "def square(n):",
+      "    result = n ** 2",
+      "    return result",
+      "def negate_square(n):",
+      "    return -square(-n) * -1"
+    ],
+    "bugLines": [
+      5
+    ],
+    "fixed": {
+      "5": "    return -square(n)"
+    },
+    "call": "negate_square(3)",
+    "input": "negate_square(3)",
+    "expected": "-9",
+    "actual": "9",
+    "explanation": "The extra * -1 flips the sign back, so the answer is positive again.",
+    "incident": "The freezer display said 9 degrees, and the ice cream believed it."
+  },
+  {
+    "level": 0,
+    "id": "f-basics-6",
+    "title": "Round Trip",
+    "concept": "Missing factor",
+    "lines": [
+      "def trip_cost(km, per_km):",
+      "    one_way = km * per_km",
+      "    toll = 50",
+      "    both = one_way + toll * 2",
+      "    return both"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "    both = (one_way + toll) * 2"
+    },
+    "call": "trip_cost(100, 5)",
+    "input": "trip_cost(100, 5)",
+    "expected": "1100",
+    "actual": "600",
+    "explanation": "Only the toll was doubled. The brackets must cover the whole one-way cost.",
+    "incident": "The cab company paid drivers to go but never to come back, and Goa is now full of them."
+  },
+  {
+    "level": 0,
+    "id": "f-basics-7",
+    "title": "Clock Wrap",
+    "concept": "Missing %",
+    "lines": [
+      "def add_hours(now, extra):",
+      "    later = now + extra",
+      "    return later"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    return later % 24"
+    },
+    "call": "add_hours(22, 5)",
+    "input": "add_hours(22, 5)",
+    "expected": "3",
+    "actual": "27",
+    "explanation": "22 + 5 runs past midnight. % 24 wraps the result back onto the clock.",
+    "incident": "The alarm was set for 27 o'clock, and the pilot slept beautifully."
+  },
+  {
+    "level": 0,
+    "id": "f-basics-9",
+    "title": "Middle Seat",
+    "concept": "Wrong midpoint",
+    "lines": [
+      "def middle(low, high):",
+      "    gap = high - low",
+      "    mid = gap // 2",
+      "    return mid"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    mid = low + gap // 2"
+    },
+    "call": "middle(10, 20)",
+    "input": "middle(10, 20)",
+    "expected": "15",
+    "actual": "5",
+    "explanation": "Half the gap is a distance. It has to be added to low to become a position.",
+    "incident": "The middle seat was assigned to row 5 of a plane that starts at row 10, so somebody is on the wing."
+  },
+  {
+    "level": 0,
+    "id": "f-basics-10",
+    "title": "Old Champion",
+    "concept": "Updated in the wrong order",
+    "lines": [
+      "def update(best, new):",
+      "    old = best",
+      "    best = max(best, new)",
+      "    gain = best - best",
+      "    return gain"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "    gain = best - old"
+    },
+    "call": "update(40, 55)",
+    "input": "update(40, 55)",
+    "expected": "15",
+    "actual": "0",
+    "explanation": "best was subtracted from itself, which is always 0. The saved copy in old was never used.",
+    "incident": "Every athlete's improvement was zero, including the one who learned to fly."
+  },
+  {
+    "level": 1,
+    "id": "f-cond-1",
+    "title": "Text Weights",
+    "concept": "Comparing text, not numbers",
+    "lines": [
+      "def heavier(a, b):",
+      "    if a > b:",
+      "        return a",
+      "    return b"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    if int(a) > int(b):"
+    },
+    "call": "heavier('9', '10')",
+    "input": "heavier('9', '10')",
+    "expected": "'10'",
+    "actual": "'9'",
+    "explanation": "As text, '9' comes after '1', so '9' > '10'. Convert to int before comparing.",
+    "incident": "The lift let in a 9 tonne truck because it looked lighter than 10 kilos of rice."
+  },
+  {
+    "level": 1,
+    "id": "f-cond-2",
+    "title": "Yes Man",
+    "concept": "or with a bare value",
+    "lines": [
+      "def is_yes(answer):",
+      "    if answer == 'y' or 'yes':",
+      "        return True",
+      "    return False"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    if answer == 'y' or answer == 'yes':"
+    },
+    "call": "is_yes('no')",
+    "input": "is_yes('no')",
+    "expected": "False",
+    "actual": "True",
+    "explanation": "'yes' on its own always counts as true, so the check never fails. Compare answer both times.",
+    "incident": "Everyone who typed no was subscribed to a goat."
+  },
+  {
+    "level": 1,
+    "id": "f-cond-3",
+    "title": "Penny Off",
+    "concept": "Exact match on decimals",
+    "lines": [
+      "def paid_in_full(parts, price):",
+      "    paid = sum(parts)",
+      "    return paid == price"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    return abs(paid - price) < 0.01"
+    },
+    "call": "paid_in_full([0.1, 0.2], 0.3)",
+    "input": "paid_in_full([0.1, 0.2], 0.3)",
+    "expected": "True",
+    "actual": "False",
+    "explanation": "0.1 + 0.2 is 0.30000000000000004 in binary, so == fails. Allow a tiny gap.",
+    "incident": "A customer was chased across two states for 0.00000000000000004 rupees."
+  },
+  {
+    "level": 1,
+    "id": "f-cond-4",
+    "title": "Zero Hero",
+    "concept": "0 treated as missing",
+    "lines": [
+      "def show_score(score):",
+      "    if not score:",
+      "        return 'absent'",
+      "    return str(score)"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    if score is None:"
+    },
+    "call": "show_score(0)",
+    "input": "show_score(0)",
+    "expected": "'0'",
+    "actual": "'absent'",
+    "explanation": "not 0 is True, so a real score of 0 looked missing. Check for None instead.",
+    "incident": "The students who tried and got zero were marked absent, and demanded their attendance back."
+  },
+  {
+    "level": 1,
+    "id": "f-cond-5",
+    "title": "Triangle Test",
+    "concept": "Missing check",
+    "lines": [
+      "def is_triangle(a, b, c):",
+      "    first = a + b > c",
+      "    second = b + c > a",
+      "    return first and second"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "    return first and second and a + c > b"
+    },
+    "call": "is_triangle(1, 5, 2)",
+    "input": "is_triangle(1, 5, 2)",
+    "expected": "False",
+    "actual": "True",
+    "explanation": "All three pairs must beat the third side. 1 + 2 is less than 5, and that pair was never checked.",
+    "incident": "The bridge had a triangle that met everywhere except the middle."
+  },
+  {
+    "level": 1,
+    "id": "f-cond-6",
+    "title": "Traffic Light",
+    "concept": "Wrong default",
+    "lines": [
+      "def action(light):",
+      "    if light == 'green':",
+      "        return 'go'",
+      "    if light == 'yellow':",
+      "        return 'slow'",
+      "    return 'go'"
+    ],
+    "bugLines": [
+      6
+    ],
+    "fixed": {
+      "6": "    return 'stop'"
+    },
+    "call": "action('red')",
+    "input": "action('red')",
+    "expected": "'stop'",
+    "actual": "'go'",
+    "explanation": "Red falls through to the last line, which should be the safe choice.",
+    "incident": "Four self-driving cars met at one crossing and are now one self-driving sculpture."
+  },
+  {
+    "level": 1,
+    "id": "f-cond-7",
+    "title": "Tie Breaker",
+    "concept": "Ties ignored",
+    "lines": [
+      "def winner(a, b):",
+      "    if a >= b:",
+      "        return 'A'",
+      "    elif a == b:",
+      "        return 'draw'",
+      "    return 'B'"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    if a > b:"
+    },
+    "call": "winner(2, 2)",
+    "input": "winner(2, 2)",
+    "expected": "'draw'",
+    "actual": "'A'",
+    "explanation": "a >= b catches the tie before the draw check can run.",
+    "incident": "Team A won every draw for a season and Team B learned chess."
+  },
+  {
+    "level": 1,
+    "id": "f-cond-9",
+    "title": "Seat Belt",
+    "concept": "Condition on the wrong thing",
+    "lines": [
+      "def can_start(speed, belts, people):",
+      "    all_in = belts > 0",
+      "    parked = speed == 0",
+      "    return parked and all_in"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    all_in = belts == people"
+    },
+    "call": "can_start(0, 1, 4)",
+    "input": "can_start(0, 1, 4)",
+    "expected": "False",
+    "actual": "True",
+    "explanation": "One fastened belt was enough. The count has to match the number of people.",
+    "incident": "The rollercoaster left with one belt fastened. It belonged to a handbag."
+  },
+  {
+    "level": 2,
+    "id": "f-loops-1",
+    "title": "Lopsided Pairs",
+    "concept": "zip() stops early",
+    "lines": [
+      "def total_gap(a, b):",
+      "    gap = 0",
+      "    for x, y in zip(a, b[1:]):",
+      "        gap += abs(x - y)",
+      "    return gap"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    for x, y in zip(a, b):"
+    },
+    "call": "total_gap([1, 2, 3], [1, 2, 3])",
+    "input": "total_gap([1, 2, 3], [1, 2, 3])",
+    "expected": "0",
+    "actual": "2",
+    "explanation": "b[1:] shifts one list, so each x was paired with the wrong y and the last was dropped.",
+    "incident": "Every sock was matched with its neighbour's, and the laundry called it fashion."
+  },
+  {
+    "level": 2,
+    "id": "f-loops-2",
+    "title": "Head Count",
+    "concept": "enumerate() starts at 0",
+    "lines": [
+      "def rank_list(names):",
+      "    out = []",
+      "    for i, name in enumerate(names):",
+      "        out.append(f'{i}. {name}')",
+      "    return out"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    for i, name in enumerate(names, 1):"
+    },
+    "call": "rank_list(['Asha', 'Bo'])",
+    "input": "rank_list(['Asha', 'Bo'])",
+    "expected": "['1. Asha', '2. Bo']",
+    "actual": "['0. Asha', '1. Bo']",
+    "explanation": "enumerate counts from 0 unless you give it a start.",
+    "incident": "The gold medal went to first place, who was told she came zeroth."
+  },
+  {
+    "level": 2,
+    "id": "f-loops-3",
+    "title": "Last Word",
+    "concept": "Loop variable after the loop",
+    "lines": [
+      "def longest(words):",
+      "    best = ''",
+      "    for w in words:",
+      "        if len(w) > len(best):",
+      "            best = w",
+      "    return w"
+    ],
+    "bugLines": [
+      6
+    ],
+    "fixed": {
+      "6": "    return best"
+    },
+    "call": "longest(['tea', 'coffee', 'milk'])",
+    "input": "longest(['tea', 'coffee', 'milk'])",
+    "expected": "'coffee'",
+    "actual": "'milk'",
+    "explanation": "w still holds the last word after the loop. The answer was kept in best.",
+    "incident": "The naming contest was won by whoever emailed last."
+  },
+  {
+    "level": 2,
+    "id": "f-loops-4",
+    "title": "Rocket Science",
+    "concept": "Countdown direction",
+    "lines": [
+      "def countdown(n):",
+      "    out = []",
+      "    for i in range(n, 0):",
+      "        out.append(i)",
+      "    return out"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    for i in range(n, 0, -1):"
+    },
+    "call": "countdown(3)",
+    "input": "countdown(3)",
+    "expected": "[3, 2, 1]",
+    "actual": "[]",
+    "explanation": "range counts up by default, so going from 3 to 0 gives nothing. It needs a step of -1.",
+    "incident": "Mission control skipped the countdown and the astronaut was still in the car park."
+  },
+  {
+    "level": 2,
+    "id": "f-loops-5",
+    "title": "Compound It",
+    "concept": "Same base every time",
+    "lines": [
+      "def grow(money, rate, years):",
+      "    total = money",
+      "    for y in range(years):",
+      "        total = money + money * rate",
+      "    return round(total, 2)"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "        total = total + total * rate"
+    },
+    "call": "grow(100, 0.1, 3)",
+    "input": "grow(100, 0.1, 3)",
+    "expected": "133.1",
+    "actual": "110.0",
+    "explanation": "Each year started again from the original money, so only one year of interest was kept.",
+    "incident": "Grandma's 40 year deposit earned one year of interest and a strongly worded letter."
+  },
+  {
+    "level": 2,
+    "id": "f-loops-6",
+    "title": "Double Booking",
+    "concept": "Inner loop repeats pairs",
+    "lines": [
+      "def handshakes(people):",
+      "    count = 0",
+      "    for i in range(people):",
+      "        for j in range(people):",
+      "            count += 1",
+      "    return count"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "        for j in range(i + 1, people):"
+    },
+    "call": "handshakes(4)",
+    "input": "handshakes(4)",
+    "expected": "6",
+    "actual": "16",
+    "explanation": "Everyone shook their own hand and each pair was counted twice. Starting j at i + 1 counts each pair once.",
+    "incident": "The conference ran out of hand sanitiser before the first coffee break."
+  },
+  {
+    "level": 2,
+    "id": "f-loops-7",
+    "title": "Skipping Stairs",
+    "concept": "Counter changed twice",
+    "lines": [
+      "def every_step(n):",
+      "    out = []",
+      "    i = 0",
+      "    while i < n:",
+      "        i += 1",
+      "        out.append(i)",
+      "        i += 1",
+      "    return out"
+    ],
+    "bugLines": [
+      7
+    ],
+    "fixed": {
+      "7": ""
+    },
+    "call": "every_step(4)",
+    "input": "every_step(4)",
+    "expected": "[1, 2, 3, 4]",
+    "actual": "[1, 3]",
+    "explanation": "i goes up twice in each pass, so every second step is skipped.",
+    "incident": "The staircase was installed with every other step missing. Legs of all lengths complained."
+  },
+  {
+    "level": 2,
+    "id": "f-loops-8",
+    "title": "Savings Goal",
+    "concept": "Checked too late",
+    "lines": [
+      "def weeks_to(goal, weekly):",
+      "    saved = 0",
+      "    weeks = 0",
+      "    while saved <= goal:",
+      "        saved += weekly",
+      "        weeks += 1",
+      "    return weeks"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "    while saved < goal:"
+    },
+    "call": "weeks_to(100, 25)",
+    "input": "weeks_to(100, 25)",
+    "expected": "4",
+    "actual": "5",
+    "explanation": "At exactly 100 the goal is met, but <= runs the loop once more.",
+    "incident": "The rocket was fuelled for one extra week and is still going up."
+  },
+  {
+    "level": 2,
+    "id": "f-loops-9",
+    "title": "Odd Jobs",
+    "concept": "continue skips the update",
+    "lines": [
+      "def sum_odds(nums):",
+      "    total = 0",
+      "    seen = 0",
+      "    for x in nums:",
+      "        if x % 2 == 0:",
+      "            seen += 1",
+      "            continue",
+      "        total += seen",
+      "    return total"
+    ],
+    "bugLines": [
+      8
+    ],
+    "fixed": {
+      "8": "        total += x"
+    },
+    "call": "sum_odds([1, 2, 3, 4])",
+    "input": "sum_odds([1, 2, 3, 4])",
+    "expected": "4",
+    "actual": "1",
+    "explanation": "The loop added the number of evens seen so far instead of the odd number itself.",
+    "incident": "Overtime was paid by the number of colleagues who had already gone home."
+  },
+  {
+    "level": 3,
+    "id": "f-str-2",
+    "title": "Trim Trouble",
+    "concept": "strip() takes letters, not words",
+    "lines": [
+      "def file_name(path):",
+      "    name = path.strip('.txt')",
+      "    return name"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    name = path.removesuffix('.txt')"
+    },
+    "call": "file_name('text.txt')",
+    "input": "file_name('text.txt')",
+    "expected": "'text'",
+    "actual": "'e'",
+    "explanation": "strip('.txt') removes any of the characters . t x from both ends. removesuffix takes off the exact ending.",
+    "incident": "Every file called text became e, and e is now 400 gigabytes."
+  },
+  {
+    "level": 3,
+    "id": "f-str-3",
+    "title": "Shared Shelf",
+    "concept": "Copies of one list",
+    "lines": [
+      "def make_grid(rows, cols):",
+      "    row = [0] * cols",
+      "    grid = [row] * rows",
+      "    grid[0][0] = 1",
+      "    return grid"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    grid = [list(row) for _ in range(rows)]"
+    },
+    "call": "make_grid(2, 2)",
+    "input": "make_grid(2, 2)",
+    "expected": "[[1, 0], [0, 0]]",
+    "actual": "[[1, 0], [1, 0]]",
+    "explanation": "[row] * rows repeats the same list, so changing one row changes them all.",
+    "incident": "One tenant painted a door blue and the whole building woke up blue."
+  },
+  {
+    "level": 3,
+    "id": "f-str-4",
+    "title": "Number Order",
+    "concept": "Sorting numbers as text",
+    "lines": [
+      "def in_order(items):",
+      "    ranked = sorted(items)",
+      "    return ranked"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    ranked = sorted(items, key=int)"
+    },
+    "call": "in_order(['10', '9', '2'])",
+    "input": "in_order(['10', '9', '2'])",
+    "expected": "['2', '9', '10']",
+    "actual": "['10', '2', '9']",
+    "explanation": "Text sorts one character at a time, so '10' comes before '2'. Sort by the number instead.",
+    "incident": "Platform 10 was built between 1 and 2, and only one owl found it."
+  },
+  {
+    "level": 3,
+    "id": "f-str-5",
+    "title": "Palindrome Party",
+    "concept": "Spaces and capitals left in",
+    "lines": [
+      "def is_palindrome(text):",
+      "    clean = text.lower()",
+      "    flipped = clean[::-1]",
+      "    return clean == flipped"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    clean = text.lower().replace(' ', '')"
+    },
+    "call": "is_palindrome('Never odd or even')",
+    "input": "is_palindrome('Never odd or even')",
+    "expected": "True",
+    "actual": "False",
+    "explanation": "The spaces fall in different places when the text is reversed, so they must be removed first.",
+    "incident": "The palindrome club refused its own motto at the door."
+  },
+  {
+    "level": 3,
+    "id": "f-str-7",
+    "title": "Initial Reaction",
+    "concept": "Wrong slice",
+    "lines": [
+      "def initials(name):",
+      "    out = ''",
+      "    for part in name.split():",
+      "        out += part[:-1]",
+      "    return out"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "        out += part[0]"
+    },
+    "call": "initials('Ada Lovelace')",
+    "input": "initials('Ada Lovelace')",
+    "expected": "'AL'",
+    "actual": "'AdLovelac'",
+    "explanation": "part[:-1] is everything except the last letter. The first letter is part[0].",
+    "incident": "Monogrammed towels arrived saying AdLovelac, and she kept them out of spite."
+  },
+  {
+    "level": 3,
+    "id": "f-str-8",
+    "title": "Phone Book",
+    "concept": "Keys and values mixed up",
+    "lines": [
+      "def owner_of(book, number):",
+      "    for name, digits in book.items():",
+      "        if digits == number:",
+      "            return digits",
+      "    return None"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "            return name"
+    },
+    "call": "owner_of({'Mia': '12'}, '12')",
+    "input": "owner_of({'Mia': '12'}, '12')",
+    "expected": "'Mia'",
+    "actual": "'12'",
+    "explanation": "The number was found, but the function handed the number back instead of the name.",
+    "incident": "Caller ID announced that 98 was calling on behalf of 98."
+  },
+  {
+    "level": 3,
+    "id": "f-str-9",
+    "title": "Censor Bar",
+    "concept": "Only the last change kept",
+    "lines": [
+      "def hide(text, words):",
+      "    out = text",
+      "    for w in words:",
+      "        out = text.replace(w, '*')",
+      "    return out"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "        out = out.replace(w, '*')"
+    },
+    "call": "hide('tea and cake', ['tea', 'cake'])",
+    "input": "hide('tea and cake', ['tea', 'cake'])",
+    "expected": "'* and *'",
+    "actual": "'tea and *'",
+    "explanation": "Each pass started again from the original text, so only the last word stayed hidden.",
+    "incident": "The secret recipe was published with only the salt redacted."
+  },
+  {
+    "level": 3,
+    "id": "f-str-10",
+    "title": "Missing Middle",
+    "concept": "Key error hidden by a default",
+    "lines": [
+      "def stock(shelf, item):",
+      "    count = shelf.get(item, 1)",
+      "    return count"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    count = shelf.get(item, 0)"
+    },
+    "call": "stock({'pen': 3}, 'ink')",
+    "input": "stock({'pen': 3}, 'ink')",
+    "expected": "0",
+    "actual": "1",
+    "explanation": "An item that isn't on the shelf has 0 in stock. The default of 1 invented one.",
+    "incident": "The shop sold one unicorn to every customer who asked."
+  },
+  {
+    "level": 4,
+    "id": "f-algo-1",
+    "title": "Common Ground",
+    "concept": "Wrong pair in gcd",
+    "lines": [
+      "def gcd(a, b):",
+      "    while b:",
+      "        a, b = b, a // b",
+      "    return a"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "        a, b = b, a % b"
+    },
+    "call": "gcd(12, 8)",
+    "input": "gcd(12, 8)",
+    "expected": "4",
+    "actual": "8",
+    "explanation": "Euclid's method carries the remainder forward, not the quotient.",
+    "incident": "The tiles were cut to the greatest common mistake."
+  },
+  {
+    "level": 4,
+    "id": "f-algo-2",
+    "title": "Sliding Scale",
+    "concept": "Window never slides",
+    "lines": [
+      "def best_window(nums, k):",
+      "    total = sum(nums[:k])",
+      "    best = total",
+      "    for i in range(k, len(nums)):",
+      "        total += nums[i]",
+      "        best = max(best, total)",
+      "    return best"
+    ],
+    "bugLines": [
+      5
+    ],
+    "fixed": {
+      "5": "        total += nums[i] - nums[i - k]"
+    },
+    "call": "best_window([4, 1, 5, 2], 2)",
+    "input": "best_window([4, 1, 5, 2], 2)",
+    "expected": "7",
+    "actual": "12",
+    "explanation": "A new number joins the window but the oldest never leaves, so it keeps growing.",
+    "incident": "The weekly step count included every step since birth."
+  },
+  {
+    "level": 4,
+    "id": "f-algo-3",
+    "title": "Merge Conflict",
+    "concept": "Leftovers dropped",
+    "lines": [
+      "def merge(a, b):",
+      "    out = []",
+      "    while a and b:",
+      "        src = a if a[0] < b[0] else b",
+      "        out.append(src[0])",
+      "        if out[-1] in a: a = a[1:]",
+      "        else: b = b[1:]",
+      "    return out"
+    ],
+    "bugLines": [
+      8
+    ],
+    "fixed": {
+      "8": "    return out + a + b"
+    },
+    "call": "merge([1, 4], [2, 9])",
+    "input": "merge([1, 4], [2, 9])",
+    "expected": "[1, 2, 4, 9]",
+    "actual": "[1, 2, 4]",
+    "explanation": "The loop stops when one list is empty. Whatever is left in the other still has to be added.",
+    "incident": "Two queues became one, and the last person in line is still in the car park."
+  },
+  {
+    "level": 4,
+    "id": "f-algo-4",
+    "title": "Bubble Trouble",
+    "concept": "One pass only",
+    "lines": [
+      "def bubble(nums):",
+      "    a = list(nums)",
+      "    for end in range(1):",
+      "        for i in range(len(a) - 1):",
+      "            if a[i] > a[i + 1]:",
+      "                a[i], a[i + 1] = a[i + 1], a[i]",
+      "    return a"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    for end in range(len(a)):"
+    },
+    "call": "bubble([3, 2, 1])",
+    "input": "bubble([3, 2, 1])",
+    "expected": "[1, 2, 3]",
+    "actual": "[2, 1, 3]",
+    "explanation": "One pass only moves the largest number to the end. It takes one pass per item.",
+    "incident": "The bookshelf was alphabetical from Z onwards."
+  },
+  {
+    "level": 4,
+    "id": "f-algo-5",
+    "title": "Two Sum",
+    "concept": "Uses the same item twice",
+    "lines": [
+      "def has_pair(nums, target):",
+      "    for i in range(len(nums)):",
+      "        for j in range(i, len(nums)):",
+      "            if nums[i] + nums[j] == target:",
+      "                return True",
+      "    return False"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "        for j in range(i + 1, len(nums)):"
+    },
+    "call": "has_pair([5, 1], 10)",
+    "input": "has_pair([5, 1], 10)",
+    "expected": "False",
+    "actual": "True",
+    "explanation": "j starts at i, so 5 was paired with itself.",
+    "incident": "The dating app matched everyone with themselves and got five star reviews."
+  },
+  {
+    "level": 4,
+    "id": "f-algo-6",
+    "title": "Stack Overflow",
+    "concept": "Closing bracket not matched",
+    "lines": [
+      "def balanced(text):",
+      "    depth = 0",
+      "    for ch in text:",
+      "        depth += 1 if ch == '(' else -1",
+      "        if depth < 0:",
+      "            return False",
+      "    return True"
+    ],
+    "bugLines": [
+      7
+    ],
+    "fixed": {
+      "7": "    return depth == 0"
+    },
+    "call": "balanced('(()')",
+    "input": "balanced('(()')",
+    "expected": "False",
+    "actual": "True",
+    "explanation": "Brackets that are opened and never closed leave depth above 0 at the end.",
+    "incident": "A single open bracket swallowed the rest of the contract, including the signatures."
+  },
+  {
+    "level": 4,
+    "id": "f-algo-7",
+    "title": "Prefix Panic",
+    "concept": "Prefix sum off by one",
+    "lines": [
+      "def range_sum(nums, lo, hi):",
+      "    pre = [0]",
+      "    for x in nums:",
+      "        pre.append(pre[-1] + x)",
+      "    return pre[hi] - pre[lo]"
+    ],
+    "bugLines": [
+      5
+    ],
+    "fixed": {
+      "5": "    return pre[hi + 1] - pre[lo]"
+    },
+    "call": "range_sum([1, 2, 3], 1, 2)",
+    "input": "range_sum([1, 2, 3], 1, 2)",
+    "expected": "5",
+    "actual": "2",
+    "explanation": "pre starts with an extra 0, so the total up to index hi is stored at hi + 1.",
+    "incident": "The electricity bill left out today, every day, forever."
+  },
+  {
+    "level": 4,
+    "id": "f-algo-8",
+    "title": "Staircase",
+    "concept": "Wrong recurrence",
+    "lines": [
+      "def ways(n):",
+      "    a, b = 1, 2",
+      "    for _ in range(n - 1):",
+      "        a, b = b, a + a",
+      "    return a"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "        a, b = b, a + b"
+    },
+    "call": "ways(4)",
+    "input": "ways(4)",
+    "expected": "5",
+    "actual": "4",
+    "explanation": "You reach a step from the one below or the one below that, so the next count is a + b.",
+    "incident": "The architect counted one route too few and walled someone in."
+  },
+  {
+    "level": 4,
+    "id": "f-algo-9",
+    "title": "Quick Sorted",
+    "concept": "Equal items lost",
+    "lines": [
+      "def quick(a):",
+      "    if len(a) < 2:",
+      "        return a",
+      "    p = a[0]",
+      "    low = [x for x in a if x < p]",
+      "    high = [x for x in a if x > p]",
+      "    return quick(low) + [p] + quick(high)"
+    ],
+    "bugLines": [
+      6
+    ],
+    "fixed": {
+      "6": "    high = [x for x in a[1:] if x >= p]"
+    },
+    "call": "quick([2, 1, 2])",
+    "input": "quick([2, 1, 2])",
+    "expected": "[1, 2, 2]",
+    "actual": "[1, 2]",
+    "explanation": "Numbers equal to the pivot are in neither list, so duplicates disappear.",
+    "incident": "The guest list was sorted, and only one Rahul was let in."
+  },
+  {
+    "level": 5,
+    "id": "f-ml-1",
+    "title": "Soft Max",
+    "concept": "Not normalised",
+    "lines": [
+      "def softmax(scores):",
+      "    e = 2.718",
+      "    exps = [e ** s for s in scores]",
+      "    total = max(exps)",
+      "    return [round(x / total, 2) for x in exps]"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "    total = sum(exps)"
+    },
+    "call": "softmax([1, 1])",
+    "input": "softmax([1, 1])",
+    "expected": "[0.5, 0.5]",
+    "actual": "[1.0, 1.0]",
+    "explanation": "Probabilities must add up to 1, so divide by the sum and not the largest value.",
+    "incident": "The weather app was 100% sure of rain and 100% sure of sun, and it was right."
+  },
+  {
+    "level": 5,
+    "id": "f-ml-2",
+    "title": "Best Guess",
+    "concept": "max() instead of its position",
+    "lines": [
+      "def predict(probs):",
+      "    best = max(probs)",
+      "    label = round(best)",
+      "    return label"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    label = probs.index(best)"
+    },
+    "call": "predict([0.1, 0.2, 0.7])",
+    "input": "predict([0.1, 0.2, 0.7])",
+    "expected": "2",
+    "actual": "1",
+    "explanation": "The class is the position of the highest probability, not the probability itself.",
+    "incident": "The vet's app diagnosed every pet as 0.7 of a cat."
+  },
+  {
+    "level": 5,
+    "id": "f-ml-3",
+    "title": "Harmonic Mix-up",
+    "concept": "Average instead of F1",
+    "lines": [
+      "def f1(precision, recall):",
+      "    both = precision + recall",
+      "    if both == 0:",
+      "        return 0.0",
+      "    score = both / 2",
+      "    return round(score, 2)"
+    ],
+    "bugLines": [
+      5
+    ],
+    "fixed": {
+      "5": "    score = 2 * precision * recall / both"
+    },
+    "call": "f1(1.0, 0.2)",
+    "input": "f1(1.0, 0.2)",
+    "expected": "0.33",
+    "actual": "0.6",
+    "explanation": "F1 is 2 * P * R / (P + R). A plain average hides how bad the weaker number is.",
+    "incident": "A detector that missed four fires in five was given a solid pass and a plaque."
+  },
+  {
+    "level": 5,
+    "id": "f-ml-4",
+    "title": "Sigmoid Slip",
+    "concept": "Sign in the exponent",
+    "lines": [
+      "def sigmoid(z):",
+      "    e = 2.718",
+      "    bottom = 1 + e ** z",
+      "    return round(1 / bottom, 2)"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    bottom = 1 + e ** -z"
+    },
+    "call": "sigmoid(2)",
+    "input": "sigmoid(2)",
+    "expected": "0.88",
+    "actual": "0.12",
+    "explanation": "The formula is 1 / (1 + e ** -z). Without the minus sign, confident yes becomes confident no.",
+    "incident": "The smoke alarm stayed calm during the fire and panicked about toast."
+  },
+  {
+    "level": 5,
+    "id": "f-ml-5",
+    "title": "One Hot Mess",
+    "concept": "Wrong position",
+    "lines": [
+      "def one_hot(label, size):",
+      "    row = [0] * size",
+      "    row[size - 1] = 1",
+      "    return row"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    row[label] = 1"
+    },
+    "call": "one_hot(0, 3)",
+    "input": "one_hot(0, 3)",
+    "expected": "[1, 0, 0]",
+    "actual": "[0, 0, 1]",
+    "explanation": "The 1 belongs at the label's position. This always marked the last class.",
+    "incident": "The fruit sorter labelled everything mango, and nobody complained until the onions."
+  },
+  {
+    "level": 5,
+    "id": "f-ml-6",
+    "title": "Cosine Crime",
+    "concept": "Missing square root",
+    "lines": [
+      "def cosine(a, b):",
+      "    dot = sum(x * y for x, y in zip(a, b))",
+      "    na = sum(x * x for x in a) ** 0.5",
+      "    nb = sum(y * y for y in b)",
+      "    return round(dot / (na * nb), 2)"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "    nb = sum(y * y for y in b) ** 0.5"
+    },
+    "call": "cosine([3, 4], [3, 4])",
+    "input": "cosine([3, 4], [3, 4])",
+    "expected": "1.0",
+    "actual": "0.2",
+    "explanation": "Both lengths need the square root. Identical vectors should score exactly 1.",
+    "incident": "The plagiarism checker found a copied essay only 20% similar to itself."
+  },
+  {
+    "level": 5,
+    "id": "f-ml-8",
+    "title": "Heavy Weights",
+    "concept": "Penalty has the wrong sign",
+    "lines": [
+      "def loss_with_penalty(loss, weights):",
+      "    rate = 0.1",
+      "    size = sum(w * w for w in weights)",
+      "    return round(loss - rate * size, 2)"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "    return round(loss + rate * size, 2)"
+    },
+    "call": "loss_with_penalty(1.0, [3, 1])",
+    "input": "loss_with_penalty(1.0, [3, 1])",
+    "expected": "2.0",
+    "actual": "0.0",
+    "explanation": "Regularisation adds a cost for big weights. Subtracting it rewards them instead.",
+    "incident": "The model was paid to put on weight and broke the server rack."
+  },
+  {
+    "level": 5,
+    "id": "f-ml-9",
+    "title": "Outlier Alert",
+    "concept": "Median of unsorted data",
+    "lines": [
+      "def median(values):",
+      "    ranked = list(values)",
+      "    mid = len(ranked) // 2",
+      "    return ranked[mid]"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    ranked = sorted(values)"
+    },
+    "call": "median([9, 1, 5])",
+    "input": "median([9, 1, 5])",
+    "expected": "5",
+    "actual": "1",
+    "explanation": "The median is the middle of the sorted values, not of the order they arrived in.",
+    "incident": "The average house price was decided by whoever filled in the form second."
+  },
+  {
+    "level": 5,
+    "id": "f-ml-10",
+    "title": "Percent Sign",
+    "concept": "Error divided by the guess",
+    "lines": [
+      "def percent_off(real, guess):",
+      "    gap = abs(real - guess)",
+      "    return round(100 * gap / guess, 1)"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    return round(100 * gap / real, 1)"
+    },
+    "call": "percent_off(50, 100)",
+    "input": "percent_off(50, 100)",
+    "expected": "100.0",
+    "actual": "50.0",
+    "explanation": "Percentage error compares the gap with the real value, not with the guess.",
+    "incident": "The forecast was twice too high and reported itself as only half wrong."
+  },
+  {
+    "level": 6,
+    "id": "f-boss-1",
+    "title": "Leaky Bucket",
+    "concept": "2 bugs: sign + reset",
+    "lines": [
+      "def fill(bucket, drops, size):",
+      "    lost = 0",
+      "    for d in drops:",
+      "        bucket += d",
+      "        if bucket > size:",
+      "            lost += size - bucket",
+      "            bucket = 0",
+      "    return (bucket, lost)"
+    ],
+    "bugLines": [
+      6,
+      7
+    ],
+    "fixed": {
+      "6": "            lost += bucket - size",
+      "7": "            bucket = size"
+    },
+    "call": "fill(0, [4, 9, 3], 10)",
+    "input": "fill(0, [4, 9, 3], 10)",
+    "expected": "(10, 6)",
+    "actual": "(3, -3)",
+    "explanation": "The spill is bucket - size, not the other way round. An overflowing bucket stays full and doesn't empty.",
+    "incident": "The dam emptied itself each time it was full, which the village noticed."
+  },
+  {
+    "level": 6,
+    "id": "f-boss-2",
+    "title": "Night Bus",
+    "concept": "2 bugs: wrap + count",
+    "lines": [
+      "def buses(start, end, every):",
+      "    count = 0",
+      "    span = end - start",
+      "    t = 0",
+      "    while t < span:",
+      "        count += 1",
+      "        t += every",
+      "    return count"
+    ],
+    "bugLines": [
+      3,
+      5
+    ],
+    "fixed": {
+      "3": "    span = (end - start) % 24",
+      "5": "    while t <= span:"
+    },
+    "call": "buses(22, 2, 2)",
+    "input": "buses(22, 2, 2)",
+    "expected": "3",
+    "actual": "0",
+    "explanation": "The trip crosses midnight, so the span needs % 24. The bus at the end time counts too, so use <=.",
+    "incident": "The night bus ran at every hour except night."
+  },
+  {
+    "level": 6,
+    "id": "f-boss-3",
+    "title": "Podium Finish",
+    "concept": "2 bugs: direction + slice",
+    "lines": [
+      "def podium(scores):",
+      "    ranked = sorted(scores.items(), key=lambda kv: kv[1])",
+      "    names = [name for name, _ in ranked]",
+      "    return names[1:3]"
+    ],
+    "bugLines": [
+      2,
+      4
+    ],
+    "fixed": {
+      "2": "    ranked = sorted(scores.items(), key=lambda kv: -kv[1])",
+      "4": "    return names[:3]"
+    },
+    "call": "podium({'A': 5, 'B': 9, 'C': 7, 'D': 1})",
+    "input": "podium({'A': 5, 'B': 9, 'C': 7, 'D': 1})",
+    "expected": "['B', 'C', 'A']",
+    "actual": "['A', 'C']",
+    "explanation": "Highest scores come first, so negate the key. The top three are names[:3], since the slice starts at 0.",
+    "incident": "Gold went to nobody, and the slowest runner thanked her family."
+  },
+  {
+    "level": 6,
+    "id": "f-boss-4",
+    "title": "Vote Count",
+    "concept": "2 bugs: spaces + default",
+    "lines": [
+      "def tally(votes):",
+      "    counts = {}",
+      "    for v in votes:",
+      "        name = v.lower()",
+      "        counts[name] = counts.get(name, 1) + 1",
+      "    return counts"
+    ],
+    "bugLines": [
+      4,
+      5
+    ],
+    "fixed": {
+      "4": "        name = v.lower().strip()",
+      "5": "        counts[name] = counts.get(name, 0) + 1"
+    },
+    "call": "tally(['Mia', 'mia '])",
+    "input": "tally(['Mia', 'mia '])",
+    "expected": "{'mia': 2}",
+    "actual": "{'mia': 2, 'mia ': 2}",
+    "explanation": "Extra spaces made a second Mia, and a default of 1 gave every name a free vote.",
+    "incident": "Turnout was 200% and the space bar won a seat."
+  },
+  {
+    "level": 6,
+    "id": "f-boss-5",
+    "title": "Learning Curve",
+    "concept": "2 bugs: sign + stale weight",
+    "lines": [
+      "def train(w, target, steps):",
+      "    start = w",
+      "    for _ in range(steps):",
+      "        grad = 2 * (start - target)",
+      "        w = w + 0.25 * grad",
+      "    return w"
+    ],
+    "bugLines": [
+      4,
+      5
+    ],
+    "fixed": {
+      "4": "        grad = 2 * (w - target)",
+      "5": "        w = w - 0.25 * grad"
+    },
+    "call": "train(0, 8, 2)",
+    "input": "train(0, 8, 2)",
+    "expected": "6.0",
+    "actual": "-8.0",
+    "explanation": "The gradient must use the current w, and the step goes against it, so subtract.",
+    "incident": "The robot learned to walk confidently, backwards, into the sea."
+  },
+  {
+    "level": 6,
+    "id": "f-boss-6",
+    "title": "Spiral Stairs",
+    "concept": "2 bugs: base case + step",
+    "lines": [
+      "def digits_sum(n):",
+      "    if n < 10:",
+      "        return 0",
+      "    last = n % 10",
+      "    return last + digits_sum(n // 100)"
+    ],
+    "bugLines": [
+      3,
+      5
+    ],
+    "fixed": {
+      "3": "        return n",
+      "5": "    return last + digits_sum(n // 10)"
+    },
+    "call": "digits_sum(345)",
+    "input": "digits_sum(345)",
+    "expected": "12",
+    "actual": "5",
+    "explanation": "A single digit is its own sum, and // 10 removes one digit where // 100 removes two.",
+    "incident": "The lottery checked every other digit and declared eleven winners."
+  },
+  {
+    "level": 6,
+    "id": "f-boss-7",
+    "title": "Library Fines",
+    "concept": "2 bugs: grace + cap",
+    "lines": [
+      "def fine(days_late):",
+      "    grace = 3",
+      "    rate = 5",
+      "    owed = days_late * rate",
+      "    if days_late > grace:",
+      "        owed = max(owed, 50)",
+      "    return owed"
+    ],
+    "bugLines": [
+      4,
+      6
+    ],
+    "fixed": {
+      "4": "    owed = max(0, days_late - grace) * rate",
+      "6": "        owed = min(owed, 50)"
+    },
+    "call": "fine(5)",
+    "input": "fine(5)",
+    "expected": "10",
+    "actual": "50",
+    "explanation": "The grace days have to come off before charging, and min() is what caps a fine at 50.",
+    "incident": "A comic returned on Friday cost more than the library."
+  },
+  {
+    "level": 6,
+    "id": "f-boss-8",
+    "title": "Echo Server",
+    "concept": "2 bugs: slice + separator",
+    "lines": [
+      "def last_words(text, n):",
+      "    words = text.split()",
+      "    tail = words[:n]",
+      "    return ''.join(tail)"
+    ],
+    "bugLines": [
+      3,
+      4
+    ],
+    "fixed": {
+      "3": "    tail = words[-n:]",
+      "4": "    return ' '.join(tail)"
+    },
+    "call": "last_words('ship it on friday', 2)",
+    "input": "last_words('ship it on friday', 2)",
+    "expected": "'on friday'",
+    "actual": "'shipit'",
+    "explanation": "words[:n] takes the first words, not the last, and joining on '' removes the spaces.",
+    "incident": "The emergency broadcast said shipit, so they did."
+  },
+  {
+    "level": 0,
+    "id": "ok-basics-6",
+    "title": "Round Up",
+    "concept": "Strange + and - 1",
+    "lines": [
+      "def pages(items, per_page):",
+      "    full = items + per_page - 1",
+      "    return full // per_page"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "pages(11, 5)",
+    "input": "pages(11, 5)",
+    "expected": "3",
+    "actual": "3",
+    "explanation": "Adding per_page - 1 before // is a standard way to round up.",
+    "incident": "A tidy-minded editor removed the - 1 and every book gained a blank last page. Critics loved it."
+  },
+  {
+    "level": 0,
+    "id": "ok-basics-7",
+    "title": "Swap Shop",
+    "concept": "Swap with no spare variable",
+    "lines": [
+      "def swap(a, b):",
+      "    a, b = b, a",
+      "    return (a, b)"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "swap(1, 2)",
+    "input": "swap(1, 2)",
+    "expected": "(2, 1)",
+    "actual": "(2, 1)",
+    "explanation": "The right side is worked out first, so both values are safe.",
+    "incident": "Someone added a temp variable for safety, and it has since been promoted to manager."
+  },
+  {
+    "level": 0,
+    "id": "ok-basics-8",
+    "title": "Backwards Clock",
+    "concept": "% with a negative number",
+    "lines": [
+      "def hours_ago(now, back):",
+      "    then = now - back",
+      "    return then % 24"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "hours_ago(2, 5)",
+    "input": "hours_ago(2, 5)",
+    "expected": "21",
+    "actual": "21",
+    "explanation": "In Python, -3 % 24 is 21, so % wraps backwards past midnight too.",
+    "incident": "An extra if for negative hours created a 25th hour, and management scheduled a meeting in it."
+  },
+  {
+    "level": 1,
+    "id": "ok-conditions-6",
+    "title": "Empty Handed",
+    "concept": "if with a bare list",
+    "lines": [
+      "def first_or_none(items):",
+      "    if items:",
+      "        return items[0]",
+      "    return None"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "first_or_none([])",
+    "input": "first_or_none([])",
+    "expected": "None",
+    "actual": "None",
+    "explanation": "An empty list counts as false, so items[0] is never reached when there is nothing there.",
+    "incident": "The rewrite checked items[0] first and crashed the vending machine whenever it was empty."
+  },
+  {
+    "level": 1,
+    "id": "ok-conditions-7",
+    "title": "In Between",
+    "concept": "Chained comparison",
+    "lines": [
+      "def in_range(x, low, high):",
+      "    ok = low <= x < high",
+      "    return ok"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "in_range(10, 0, 10)",
+    "input": "in_range(10, 0, 10)",
+    "expected": "False",
+    "actual": "False",
+    "explanation": "Python allows low <= x < high, and leaving out the top end is the usual convention.",
+    "incident": "The top end was let in as a favour, and floor 10 of a 10 floor building opened onto the sky."
+  },
+  {
+    "level": 1,
+    "id": "ok-conditions-8",
+    "title": "Opposite Day",
+    "concept": "!= between two booleans",
+    "lines": [
+      "def lamp_on(switch_a, switch_b):",
+      "    lit = switch_a != switch_b",
+      "    return lit"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "lamp_on(True, True)",
+    "input": "lamp_on(True, True)",
+    "expected": "False",
+    "actual": "False",
+    "explanation": "Two switches on one lamp: it is lit exactly when they differ, which is what != says.",
+    "incident": "It was replaced with or, and the hallway has been lit since 2019."
+  },
+  {
+    "level": 2,
+    "id": "ok-loops-6",
+    "title": "Early Bird",
+    "concept": "else on a for loop",
+    "lines": [
+      "def find_gap(nums):",
+      "    for i in range(1, len(nums)):",
+      "        if nums[i] != nums[i - 1] + 1:",
+      "            return i",
+      "    else:",
+      "        return -1"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "find_gap([4, 5, 6])",
+    "input": "find_gap([4, 5, 6])",
+    "expected": "-1",
+    "actual": "-1",
+    "explanation": "A for loop's else runs when the loop finishes without leaving early.",
+    "incident": "The else was deleted for being weird, and the parking sensor began finding gaps in walls."
+  },
+  {
+    "level": 2,
+    "id": "ok-loops-7",
+    "title": "Halving Time",
+    "concept": "Loop with no counter",
+    "lines": [
+      "def halvings(n):",
+      "    steps = 0",
+      "    while n > 1:",
+      "        n = n // 2",
+      "        steps += 1",
+      "    return steps"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "halvings(20)",
+    "input": "halvings(20)",
+    "expected": "4",
+    "actual": "4",
+    "explanation": "n gets smaller every pass, so the loop always ends.",
+    "incident": "A panicked break was added, and the tournament ended after the first round with sixteen champions."
+  },
+  {
+    "level": 2,
+    "id": "ok-loops-8",
+    "title": "Reverse Gear",
+    "concept": "Deleting while looping",
+    "lines": [
+      "def drop_zeros(nums):",
+      "    a = list(nums)",
+      "    for i in range(len(a) - 1, -1, -1):",
+      "        if a[i] == 0:",
+      "            del a[i]",
+      "    return a"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "drop_zeros([0, 0, 3])",
+    "input": "drop_zeros([0, 0, 3])",
+    "expected": "[3]",
+    "actual": "[3]",
+    "explanation": "Going from the end means deleting an item never moves the ones still to be checked.",
+    "incident": "The loop was turned to face forwards and half the zeros escaped into the wild."
+  },
+  {
+    "level": 3,
+    "id": "ok-strings-6",
+    "title": "Mirror Mirror",
+    "concept": "Slice with a step of -1",
+    "lines": [
+      "def flip_words(text):",
+      "    words = text.split()",
+      "    return ' '.join(words[::-1])"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "flip_words('ship it now')",
+    "input": "flip_words('ship it now')",
+    "expected": "'now it ship'",
+    "actual": "'now it ship'",
+    "explanation": "[::-1] reverses the list of words and leaves each word alone.",
+    "incident": "It was replaced with a loop that reversed the letters too, and the road signs said POTS."
+  },
+  {
+    "level": 3,
+    "id": "ok-strings-7",
+    "title": "Set Dressing",
+    "concept": "set() loses the order",
+    "lines": [
+      "def count_unique(items):",
+      "    seen = set()",
+      "    for x in items:",
+      "        seen.add(x.lower())",
+      "    return len(seen)"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "count_unique(['Tea', 'tea', 'Jam'])",
+    "input": "count_unique(['Tea', 'tea', 'Jam'])",
+    "expected": "2",
+    "actual": "2",
+    "explanation": "Only the number of different items matters here, so losing the order is fine.",
+    "incident": "The set was swapped for a list to keep things in order, and the zoo reported nine different same giraffes."
+  },
+  {
+    "level": 3,
+    "id": "ok-strings-8",
+    "title": "Safe Copy",
+    "concept": "Changes a list argument?",
+    "lines": [
+      "def add_item(cart, item):",
+      "    new = cart[:]",
+      "    new.append(item)",
+      "    return new"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "add_item(['pen'], 'ink')",
+    "input": "add_item(['pen'], 'ink')",
+    "expected": "['pen', 'ink']",
+    "actual": "['pen', 'ink']",
+    "explanation": "cart[:] makes a copy, so the original cart is untouched.",
+    "incident": "The copy was removed as wasteful, and strangers began paying for each other's shopping."
+  },
+  {
+    "level": 4,
+    "id": "ok-algorithms-6",
+    "title": "Half Price Search",
+    "concept": "left < right",
+    "lines": [
+      "def lowest_true(flags):",
+      "    left, right = 0, len(flags) - 1",
+      "    while left < right:",
+      "        mid = (left + right) // 2",
+      "        if flags[mid]:",
+      "            right = mid",
+      "        else:",
+      "            left = mid + 1",
+      "    return left"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "lowest_true([False, False, True])",
+    "input": "lowest_true([False, False, True])",
+    "expected": "2",
+    "actual": "2",
+    "explanation": "right = mid keeps the candidate, so the loop must stop when both ends meet. <= would never finish.",
+    "incident": "Changing < to <= sent the search into a loop that is still running, and has tenure."
+  },
+  {
+    "level": 4,
+    "id": "ok-algorithms-7",
+    "title": "Euclid's Trick",
+    "concept": "Swapped arguments",
+    "lines": [
+      "def gcd(a, b):",
+      "    if b == 0:",
+      "        return a",
+      "    return gcd(b, a % b)"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "gcd(8, 12)",
+    "input": "gcd(8, 12)",
+    "expected": "4",
+    "actual": "4",
+    "explanation": "If a is smaller, the first call just swaps them round, so the order doesn't matter.",
+    "incident": "The arguments were unswapped and the gears now meet once every ice age."
+  },
+  {
+    "level": 4,
+    "id": "ok-algorithms-8",
+    "title": "Majority Report",
+    "concept": "Only one candidate kept",
+    "lines": [
+      "def majority(votes):",
+      "    pick, lead = None, 0",
+      "    for v in votes:",
+      "        if lead == 0:",
+      "            pick = v",
+      "        lead += 1 if v == pick else -1",
+      "    return pick"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "majority(['a', 'b', 'a'])",
+    "input": "majority(['a', 'b', 'a'])",
+    "expected": "'a'",
+    "actual": "'a'",
+    "explanation": "Votes cancel out in pairs, so a true majority is always the one left standing.",
+    "incident": "They replaced it with a recount, then a recount of the recount, then a king."
+  },
+  {
+    "level": 5,
+    "id": "ok-ml-6",
+    "title": "Split Decision",
+    "concept": "Test set comes last",
+    "lines": [
+      "def split(rows, share):",
+      "    cut = int(len(rows) * share)",
+      "    train = rows[:cut]",
+      "    test = rows[cut:]",
+      "    return (train, test)"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "split([1, 2, 3, 4], 0.75)",
+    "input": "split([1, 2, 3, 4], 0.75)",
+    "expected": "([1, 2, 3], [4])",
+    "actual": "([1, 2, 3], [4])",
+    "explanation": "Both slices use the same cut, so no row is lost and none is in both sets.",
+    "incident": "A + 1 was added to be safe, and one row sat its own exam with the answers."
+  },
+  {
+    "level": 5,
+    "id": "ok-ml-7",
+    "title": "Clip Art",
+    "concept": "min() inside max()",
+    "lines": [
+      "def clip(x, low, high):",
+      "    top = min(x, high)",
+      "    return max(top, low)"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "clip(12, 0, 10)",
+    "input": "clip(12, 0, 10)",
+    "expected": "10",
+    "actual": "10",
+    "explanation": "min() enforces the upper limit and max() the lower one. It reads backwards but works.",
+    "incident": "min and max were swapped to match their names, and every volume knob went to 11."
+  },
+  {
+    "level": 5,
+    "id": "ok-ml-8",
+    "title": "Zero Division",
+    "concept": "Early return of 0.0",
+    "lines": [
+      "def precision(tp, fp):",
+      "    called = tp + fp",
+      "    if called == 0:",
+      "        return 0.0",
+      "    return tp / called"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "precision(0, 0)",
+    "input": "precision(0, 0)",
+    "expected": "0.0",
+    "actual": "0.0",
+    "explanation": "With no positive calls there is nothing to divide by, so 0.0 is a sensible answer.",
+    "incident": "The guard was removed and the dashboard divided the company by zero."
+  },
+  {
+    "level": 6,
+    "id": "ok-boss-6",
+    "title": "Change Machine",
+    "concept": "Greedy with a while inside a for",
+    "lines": [
+      "def coins(amount):",
+      "    used = []",
+      "    for c in [10, 5, 2, 1]:",
+      "        while amount >= c:",
+      "            amount -= c",
+      "            used.append(c)",
+      "    return used"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "coins(18)",
+    "input": "coins(18)",
+    "expected": "[10, 5, 2, 1]",
+    "actual": "[10, 5, 2, 1]",
+    "explanation": "Taking the largest coin first works for 10, 5, 2 and 1, and >= allows exact matches.",
+    "incident": "The machine was rewritten to be fair to small coins and now pays salaries in ones."
+  },
+  {
+    "level": 6,
+    "id": "ok-boss-7",
+    "title": "Run Length",
+    "concept": "Flush after the loop",
+    "lines": [
+      "def squeeze(text):",
+      "    out, run = '', 0",
+      "    for i, ch in enumerate(text):",
+      "        run += 1",
+      "        if i + 1 == len(text) or text[i + 1] != ch:",
+      "            out += ch + str(run)",
+      "            run = 0",
+      "    return out"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "squeeze('aab')",
+    "input": "squeeze('aab')",
+    "expected": "'a2b1'",
+    "actual": "'a2b1'",
+    "explanation": "The i + 1 check comes first, so the last run is written out and the index never overflows.",
+    "incident": "The check order was flipped and the compressor made files so small they were gone."
+  },
+  {
+    "level": 6,
+    "id": "ok-boss-8",
+    "title": "Moving Average",
+    "concept": "Slice past the start?",
+    "lines": [
+      "def smooth(xs, k):",
+      "    out = []",
+      "    for i in range(len(xs)):",
+      "        window = xs[max(0, i - k + 1): i + 1]",
+      "        out.append(sum(window) / len(window))",
+      "    return out"
+    ],
+    "bugLines": [],
+    "fixed": {},
+    "call": "smooth([2, 4, 6], 2)",
+    "input": "smooth([2, 4, 6], 2)",
+    "expected": "[2.0, 3.0, 5.0]",
+    "actual": "[2.0, 3.0, 5.0]",
+    "explanation": "max(0, ...) keeps early windows short, and dividing by their real length keeps them honest.",
+    "incident": "The divisor was fixed to k, and day one of every heatwave was reported as winter."
+  }
+]

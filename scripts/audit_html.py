@@ -30,10 +30,12 @@ for lab, items in json.loads(re.search(r"const CLEAN = (\{.*?\n\});", data, re.S
         issues.append(f"{lab}: a bluff round has a bug")
     pool[lab] = pool[lab] + items
 built = {p["id"]: p for items in pool.values() for p in items}
+retired = {r.split(" | ")[0] for r in read("scripts/retired.txt").splitlines() if r and not r.startswith("#")}
 source = {}
-for name in ["verified_puzzles", "verified_set_b", "verified_set_c", "verified_set_d", "verified_set_e", "verified_clean"]:
+for name in ["verified_puzzles", "verified_set_b", "verified_set_c", "verified_set_d", "verified_set_e", "verified_set_f", "verified_clean"]:
     for p in json.loads(read(f"scripts/{name}.json")):
-        source[p["id"]] = p
+        if p["id"] not in retired:
+            source[p["id"]] = p
 if sum(map(len, pool.values())) != len(built):
     issues.append("Duplicate puzzle IDs")
 if set(built) != set(source):
@@ -49,7 +51,7 @@ for lab, items in pool.items():
             issues.append(f"{p['id']}: wrong number of bug lines")
 
 node = shutil.which("node")
-for f in ("js/config.js", "js/puzzles.js", "js/game.js"):
+for f in ("js/config.js", "js/puzzles.js", "js/art.js", "js/game.js"):
     if node:
         r = subprocess.run([node, "--check", os.path.join(ROOT, f)], capture_output=True, text=True)
         if r.returncode:
