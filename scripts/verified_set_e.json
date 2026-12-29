@@ -81,7 +81,7 @@
   {
     "level": 0,
     "id": "e-basics-4",
-    "title": "Wrong Tip Order",
+    "title": "Tip Jar",
     "concept": "Swapped variables",
     "lines": [
       "def percent_of(part, whole):",
@@ -107,7 +107,7 @@
   {
     "level": 0,
     "id": "e-basics-5",
-    "title": "Mixed Order Math",
+    "title": "Heat Check",
     "concept": "Operator precedence",
     "lines": [
       "def c_to_f(c):",
@@ -486,7 +486,7 @@
   {
     "level": 3,
     "id": "e-str-1",
-    "title": "One Char Short",
+    "title": "Monogram",
     "concept": "Slice bound",
     "lines": [
       "def initials_two(word):",
@@ -512,7 +512,7 @@
   {
     "level": 3,
     "id": "e-str-2",
-    "title": "Upper Vowel Miss",
+    "title": "Letter Radar",
     "concept": "Case sensitivity",
     "lines": [
       "def has_e(word):",
@@ -589,7 +589,7 @@
   {
     "level": 3,
     "id": "e-str-5",
-    "title": "Discarded Strip",
+    "title": "Sticky Hashtag",
     "concept": "String immutability",
     "lines": [
       "def clean_tag(tag):",
@@ -613,7 +613,7 @@
   {
     "level": 3,
     "id": "e-str-6",
-    "title": "Joined With Dash",
+    "title": "Paper Chain",
     "concept": "join separator",
     "lines": [
       "def make_path(parts):",
@@ -638,7 +638,7 @@
   {
     "level": 4,
     "id": "e-algo-1",
-    "title": "Off-by-One High",
+    "title": "Nobody Home",
     "concept": "Binary search bound",
     "lines": [
       "def bsearch(nums, target):",
@@ -670,7 +670,7 @@
   {
     "level": 4,
     "id": "e-algo-2",
-    "title": "Lowest Returned",
+    "title": "Silver Medal",
     "concept": "Sort direction",
     "lines": [
       "def second_highest(scores):",
@@ -744,7 +744,7 @@
   {
     "level": 4,
     "id": "e-algo-5",
-    "title": "Wrong Pointer Stop",
+    "title": "Odd Couple",
     "concept": "Two-pointer check",
     "lines": [
       "def pair_sum_exists(sorted_nums, target):",
@@ -854,7 +854,7 @@
   {
     "level": 5,
     "id": "e-ml-3",
-    "title": "Added Gradient",
+    "title": "Lost on the Slope",
     "concept": "Gradient descent sign",
     "lines": [
       "def update_theta(theta, g, lr):",
@@ -906,7 +906,7 @@
   {
     "level": 5,
     "id": "e-ml-5",
-    "title": "Squared Missing",
+    "title": "Zero Loss Club",
     "concept": "SSE missing square",
     "lines": [
       "def sse(preds, ys):",
@@ -931,7 +931,7 @@
   {
     "level": 5,
     "id": "e-ml-6",
-    "title": "Odds Instead of Prob",
+    "title": "Long Odds",
     "concept": "Wrong denominator",
     "lines": [
       "def error_rate(wrong, right):",

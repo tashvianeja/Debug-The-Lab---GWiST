@@ -81,7 +81,7 @@ PUZZLES = [
         "input": "percent(40, 50)",
         "expected": "80", "actual": "125",
         "hint": "A percentage shouldn't exceed 100% when you scored 40 out of 50.",
-        "explanation": "The numerator and denominator are swapped — total / scored gives 1.25 instead of 0.8. Divide scored by total.",
+        "explanation": "The numerator and denominator are swapped, so total / scored gives 1.25 instead of 0.8. Divide scored by total.",
         "fix": "ratio = scored / total",
     },
     {
@@ -181,7 +181,7 @@ PUZZLES = [
         "hint": "Which branch catches a score of 95 before the others even run?",
         "explanation": "Because 95 >= 70 is checked first, Python returns 'C' immediately and never reaches the >= 90 check. Put the strictest threshold first.",
         "fix": "if score >= 90: return 'A'  # check before >= 70",
-        "nearMiss": {"4": "Great instinct — line 4 is never reached because an earlier line already grabbed 95."},
+        "nearMiss": {"4": "So close. Line 4 is never reached because an earlier line already grabbed 95."},
     },
     {
         "level": 1, "id": "cond-4",
@@ -322,7 +322,7 @@ PUZZLES = [
         "hint": "What happens to the next item's index right after you delete one?",
         "explanation": "Calling nums.remove(x) while iterating shifts 4 into index 0, so Python jumps straight over it to 6. Build a new filtered list instead.",
         "fix": "return [x for x in nums if x % 2 != 0]",
-        "nearMiss": {"2": "Close. Looping over nums is fine — tap the line that mutates nums mid-loop."},
+        "nearMiss": {"2": "Close. Looping over nums is fine. Find the line that mutates nums mid-loop."},
     },
     {
         "level": 2, "id": "loops-5",

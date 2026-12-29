@@ -99,7 +99,7 @@
     "expected": "80",
     "actual": "125",
     "hint": "A percentage shouldn't exceed 100% when you scored 40 out of 50.",
-    "explanation": "The numerator and denominator are swapped \u2014 total / scored gives 1.25 instead of 0.8. Divide scored by total.",
+    "explanation": "The numerator and denominator are swapped, so total / scored gives 1.25 instead of 0.8. Divide scored by total.",
     "fix": "ratio = scored / total"
   },
   {
@@ -236,7 +236,7 @@
     "explanation": "Because 95 >= 70 is checked first, Python returns 'C' immediately and never reaches the >= 90 check. Put the strictest threshold first.",
     "fix": "if score >= 90: return 'A'  # check before >= 70",
     "nearMiss": {
-      "4": "Great instinct \u2014 line 4 is never reached because an earlier line already grabbed 95."
+      "4": "So close. Line 4 is never reached because an earlier line already grabbed 95."
     }
   },
   {
@@ -431,7 +431,7 @@
     "explanation": "Calling nums.remove(x) while iterating shifts 4 into index 0, so Python jumps straight over it to 6. Build a new filtered list instead.",
     "fix": "return [x for x in nums if x % 2 != 0]",
     "nearMiss": {
-      "2": "Close. Looping over nums is fine \u2014 tap the line that mutates nums mid-loop."
+      "2": "Close. Looping over nums is fine. Find the line that mutates nums mid-loop."
     }
   },
   {

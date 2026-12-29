@@ -96,7 +96,7 @@ PUZZLES_B = [
     },
     {
         "level": 0, "id": "b-basics-6",
-        "title": "Off by One Step", "concept": "Wrong assignment",
+        "title": "Goldfish Total", "concept": "Wrong assignment",
         "lines": [
             "def sum_evens(nums):",
             "    total = 0",
@@ -480,11 +480,11 @@ PUZZLES_B = [
             "        elif nums[mid] < target:",
             "            hi = mid - 1",
             "        else:",
-            "            lo = mid + 1",
+            "            hi = mid - 1",
             "    return -1",
         ],
         "bugLines": [8],
-        "fixed": {8: "            lo = mid + 1", 10: "            hi = mid - 1"},
+        "fixed": {8: "            lo = mid + 1"},
         "call": "bsearch([1, 3, 5, 7, 9], 7)",
         "input": "bsearch([1, 3, 5, 7, 9], 7)",
         "expected": "3", "actual": "-1",
@@ -573,18 +573,19 @@ PUZZLES_B = [
         "title": "Halfway Swap", "concept": "Swap clobber",
         "lines": [
             "def swap_pair(a, b):",
+            "    temp = a",
             "    a = b",
             "    b = a",
             "    return (a, b)",
         ],
-        "bugLines": [2],
-        "fixed": {2: "    a, b = b, a", 3: ""},
+        "bugLines": [4],
+        "fixed": {4: "    b = temp"},
         "call": "swap_pair(3, 8)",
         "input": "swap_pair(3, 8)",
         "expected": "(8, 3)", "actual": "(8, 8)",
-        "hint": "Trace what value a still holds before line 3 runs.",
-        "explanation": "a = b overwrites 3 before it can be moved into b, so both end up 8. Use tuple unpacking a, b = b, a.",
-        "fix": "a, b = b, a",
+        "hint": "What value does a hold by the time line 4 runs?",
+        "explanation": "By line 4, a has already been overwritten with 8, so b gets 8 again. The original value is saved in temp, so use b = temp.",
+        "fix": "b = temp",
     },
 
     # ================= LEVEL 6: NUMBERS & ML =================
@@ -641,7 +642,7 @@ PUZZLES_B = [
     },
     {
         "level": 5, "id": "b-ml-4",
-        "title": "Overlapping Split", "concept": "Data leakage",
+        "title": "Familiar Faces", "concept": "Data leakage",
         "lines": [
             "def split_data(items, train_n):",
             "    train = items[:train_n]",
@@ -659,7 +660,7 @@ PUZZLES_B = [
     },
     {
         "level": 5, "id": "b-ml-5",
-        "title": "L1 Missing Abs", "concept": "MAE missing abs()",
+        "title": "Too Good to Be True", "concept": "MAE missing abs()",
         "lines": [
             "def mae(preds, targets):",
             "    errs = [p - t for p, t in zip(preds, targets)]",
@@ -676,7 +677,7 @@ PUZZLES_B = [
     },
     {
         "level": 5, "id": "b-ml-6",
-        "title": "Swapped Recall", "concept": "Metric denominator",
+        "title": "Total Recall", "concept": "Metric denominator",
         "lines": [
             "def recall(tp, fp, fn):",
             "    denom = tp + fp",

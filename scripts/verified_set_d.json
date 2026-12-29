@@ -2,7 +2,7 @@
   {
     "level": 0,
     "id": "d-basics-1",
-    "title": "Off by One Slice",
+    "title": "Short Shelf",
     "concept": "Off-by-one",
     "lines": [
       "def first_k(nums, k):",
@@ -54,7 +54,7 @@
   {
     "level": 0,
     "id": "d-basics-3",
-    "title": "Remainder Mix-up",
+    "title": "High Five",
     "concept": "Wrong operator",
     "lines": [
       "def is_multiple_of_5(n):",
@@ -80,7 +80,7 @@
   {
     "level": 0,
     "id": "d-basics-4",
-    "title": "Inverted Ratio",
+    "title": "Heavy Metal",
     "concept": "Swapped variables",
     "lines": [
       "def density(mass, volume):",
@@ -106,7 +106,7 @@
   {
     "level": 0,
     "id": "d-basics-5",
-    "title": "Unbracketed Mean",
+    "title": "Mean Machine",
     "concept": "Operator precedence",
     "lines": [
       "def mean_three(a, b, c):",
@@ -537,7 +537,7 @@
   {
     "level": 3,
     "id": "d-str-3",
-    "title": "Overwritten Count",
+    "title": "Echo Chamber",
     "concept": "Dict overwrite",
     "lines": [
       "def word_freq(words):",
@@ -563,7 +563,7 @@
   {
     "level": 3,
     "id": "d-str-4",
-    "title": "Nested Tag List",
+    "title": "Nesting Dolls",
     "concept": "append vs extend",
     "lines": [
       "def add_tags(tags, extra):",
@@ -612,7 +612,7 @@
   {
     "level": 3,
     "id": "d-str-6",
-    "title": "Split on Wrong Char",
+    "title": "Column Trouble",
     "concept": "Wrong delimiter",
     "lines": [
       "def csv_parts(line):",
@@ -638,7 +638,7 @@
   {
     "level": 4,
     "id": "d-algo-1",
-    "title": "Skipped Index Zero",
+    "title": "Front Door",
     "concept": "Binary search bound",
     "lines": [
       "def bsearch(nums, target):",
@@ -746,7 +746,7 @@
   {
     "level": 4,
     "id": "d-algo-5",
-    "title": "Missing First Check",
+    "title": "Headcount",
     "concept": "Scan range",
     "lines": [
       "def count_target(nums, target):",
@@ -824,7 +824,7 @@
   {
     "level": 5,
     "id": "d-ml-2",
-    "title": "Zeroed Learning Rate",
+    "title": "Flatlined",
     "concept": "Integer division",
     "lines": [
       "def decay_lr(lr, epoch):",
@@ -897,7 +897,7 @@
   {
     "level": 5,
     "id": "d-ml-5",
-    "title": "Unnormalized Dot",
+    "title": "Error Pile-up",
     "concept": "Missing divisor",
     "lines": [
       "def avg_error(preds, targets):",

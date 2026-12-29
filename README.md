@@ -1,132 +1,44 @@
-# Debug the Lab — GWiST × Plaksha University
+# Debug the Lab
 
-A fun, smart, mobile-first **"spot the logic bug"** coding game built for **GWiST (Girls & Women in STEM) at Plaksha University**.
+A browser game for GWiST (Girls and Women in STEM) at Plaksha University. Each round shows a short Python snippet that runs but returns the wrong answer. Tap the broken line to fix it.
 
-Every snippet runs without syntax errors — it just produces the wrong answer. Your job is to inspect the **Input**, **Expected**, and **Actual** outputs, then tap the buggy line!
+To play, open `index.html` in a browser. There is nothing to install, and it works offline.
 
----
+## How it plays
 
-## Quick Play
+- **Play** is a 7-puzzle run with one puzzle from each lab.
+- **Labs** are 6-puzzle runs on one topic: basics, conditions, loops, strings and data, algorithms, numbers and ML, and the boss lab. Boss snippets have two bugs.
+- **The scope** shows a noisy signal while the code is broken and a clean one once it is fixed.
+- **Streaks** charge a score multiplier: ×2 at 3 in a row and ×3 at 5. A wrong tap or a skip resets it.
+- **Hint** gives a clue and **Scan** rules out half of the lines that are fine. Each costs 30 points.
+- **The time bar** adds up to 50 points for speed. When it runs out you can keep playing.
+- **Stars:** 3 for solving every puzzle first try without Hint or Scan. 2 if you miss at most one and get half of them first try. 1 for solving half.
 
-Open [`index.html`](index.html) in any browser on your phone or laptop.  
-No server, install, or internet connection required — the game uses bundled local assets, with zero external libraries or CDN requests.
+Puzzles don't repeat within a lab until you have seen all 30. The browser saves progress and unfinished runs.
 
-### Highlights
-- **One shared pool of 210 verified Python puzzles (30 per lab)**
-  - Each run randomly draws 6 unique questions per lab from the full pool for that lab, avoiding recently seen questions where possible.
-  - Questions are shuffled within each lab, and progress is saved in `localStorage`.
-  1. **Basics** — off-by-one, wrong initialisation, wrong operator, swapped variables, precedence, comparisons
-  2. **Conditions** — `and`/`or` mix-ups, inverted checks, branch order, edge cases, De Morgan's trap, `if` vs `elif`
-  3. **Loops** — accumulator resets, early return, infinite loops, mutating while looping, premature `break`, stale outer state
-  4. **Strings & Data** — slice bounds, case sensitivity, dict overwrites, `append` vs `extend`, string immutability, grouping
-  5. **Algorithms** — binary search bounds, sorting direction, recursion base case, copy vs reference, merge leftovers, state updates
-  6. **Numbers & ML** — wrong denominator, integer division, flipped gradient descent sign, data leakage, MSE missing square, precision vs recall
-  7. **Boss Lab** — **2-tap mechanic**: each snippet hides **two interacting bugs**; tap both lines to solve!
-- **Mobile-first & encouraging** — generous 48px tap targets, friendly per-puzzle speed-bonus timer (never kicks you out or punishes), unlimited retries with near-miss nudges, optional Hint button (`-1 streak`), and a synthesized sound toggle.
-- **Dark arcade lab design** — graphite panels, syntax-colored Python snippets, restrained neon accents, and local Orbitron display lettering.
-- **100% offline & GitHub Pages ready** — club logos are embedded in `index.html`; the Orbitron display font is bundled locally under its SIL Open Font License.
+Keyboard: `1` to `9` or the arrow keys pick a line, `H` is Hint, `S` is Scan and `Esc` returns to the lab map.
 
----
+## Change things
 
-## Customizing the Game (No Logic Changes Needed)
+- **GWiST website link:** set `websiteUrl` in `js/config.js`. The footer link is hidden until you do.
+- **Scoring, timers, ranks, lab names and colours:** also in `js/config.js`.
+- **Puzzles:** see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
-Open [`index.html`](index.html) and scroll to the `GAME_DATA` block near the very top of the file:
-
-### 1. Add the GWiST Website URL
-```js
-club: {
-  name: "GWiST",
-  fullName: "Girls & Women in STEM",
-  university: "Plaksha University",
-  websiteUrl: "https://your-gwist-link-here", // ← replace "#"
-  websiteLabel: "Back to GWiST",
-}
-```
-While `websiteUrl` is `"#"`, clicking **Back to GWiST** shows a friendly placeholder notice instead of jumping to the top of the page.
-
-### 2. Change Colors Anytime
-Every major color lives in `GAME_DATA.theme` (and mirrors CSS custom properties at the top of `<style>`). Updating any hex value automatically re-themes the entire game on load:
-
-| Key | Default | Source |
-|---|---|---|
-| `paper` | `#F4E9DA` | Derived from GWiST logo parchment (`#F0E0CD`) |
-| `ink` | `#044544` | Exact GWiST logo pine ink |
-| `brandTeal` | `#027978` | Exact Plaksha logo canopy teal |
-| `brandCyan` | `#03A2B5` | Exact Plaksha logo lagoon cyan |
-| `bugCoral` | `#C84B31` | Bug stamp & Boss Lab accent |
-| `okSage` | `#1D7A57` | Solved / expected output accent |
-| `hintOchre` | `#B5710A` | Hints & hot streak accent |
-
-### 3. Edit or Add Puzzles
-Add entries inside `GAME_DATA.levels[i].puzzles`. Each puzzle specifies `id`, `title`, `concept`, `lines`, `bugLines` (1-based line numbers), `input`, `expected`, `actual`, `hint`, `explanation`, `fix`, and optional `nearMiss` tips.
-
----
-
-## Keyboard Shortcuts (Bonus)
-While tap is primary, desktop players can also use:
-- `1`–`9` — select a code line
-- `H` — unlock hint
-- `Enter` / `Space` — advance to the next puzzle after solving
-- `Esc` — close the Labs modal
-
----
-
-## Project Structure
+## Files
 
 ```text
-.
-├── index.html                  # Game entry point (GitHub Pages)
-├── assets/
-│   ├── Orbitron-Variable.ttf   # Open-license sci-fi display font
-│   ├── OFL-Orbitron.txt        # Orbitron font license
-│   ├── gwist-logo.jpg          # Original GWiST logo provided by club
-│   ├── plaksha-logo.png        # Original Plaksha mark provided by club
-│   ├── gwist-wordmark-transparent.png
-│   └── plaksha-mark-transparent.png
-├── scripts/
-│   ├── verify_puzzles.py       # Runs all 42 Set A buggy & fixed Python snippets
-│   ├── verified_puzzles.json   # Verified Set A puzzle source
-│   ├── verify_set_b.py         # Runs all 42 Set B (Campus) buggy & fixed snippets
-│   ├── verified_set_b.json     # Verified Set B puzzle source
-│   ├── verify_set_c.py         # Runs all 42 Set C (Field) buggy & fixed snippets
-│   ├── verified_set_c.json     # Verified Set C puzzle source
-│   ├── verify_set_d.py         # Runs all 42 Set D (Studio) buggy & fixed snippets
-│   ├── verified_set_d.json     # Verified Set D puzzle source
-│   ├── verify_set_e.py         # Runs all 42 Set E (Sprint) buggy & fixed snippets
-│   ├── verified_set_e.json     # Verified Set E puzzle source
-│   ├── build_html.py           # Original single-set HTML generator (reference)
-│   └── audit_html.py           # Checks zero external URLs, JS syntax, and data integrity
-├── docs/
-│   ├── DESIGN.md               # Visual system, brand tokens & anti-AI-slop rationale
-│   ├── PUZZLES.md              # Full 42-puzzle curriculum table & bug taxonomy
-│   └── CONTRIBUTING.md         # Club contributor guide for adding puzzles or themes
-└── .gitignore
+index.html           page structure
+css/style.css        all styling
+js/config.js         settings
+js/puzzles.js        puzzle data, generated
+js/game.js           game code
+assets/              logos, icon and fonts
+scripts/             puzzle sources, checks and the puzzle build
+docs/                design notes, contributor guide, answer list
 ```
 
----
+## Put it online with GitHub Pages
 
-## Verification Scripts
+In the repository, open Settings, then Pages. Choose "Deploy from a branch", then `main` and `/ (root)`.
 
-To verify that every puzzle executes cleanly in Python and produces its exact documented outputs:
-
-```bash
-python scripts/verify_puzzles.py
-python scripts/verify_set_b.py
-python scripts/verify_set_c.py
-python scripts/verify_set_d.py
-python scripts/verify_set_e.py
-python scripts/audit_html.py
-```
-
----
-
-## Deploying to GitHub Pages
-
-1. Push this folder to a GitHub repository.
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**, branch `main`, folder `/ (root)`.
-4. Your game will be live immediately at `https://<username>.github.io/<repo>/`.
-
----
-
-Built with care for **GWiST × Plaksha University**.
+The fonts (Orbitron, Chakra Petch and JetBrains Mono) use the SIL Open Font License. Copies are in `assets/fonts/`.

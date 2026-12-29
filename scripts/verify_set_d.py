@@ -6,7 +6,7 @@ PUZZLES_D = [
     # ================= LEVEL 1: BASICS =================
     {
         "level": 0, "id": "d-basics-1",
-        "title": "Off by One Slice", "concept": "Off-by-one",
+        "title": "Short Shelf", "concept": "Off-by-one",
         "lines": [
             "def first_k(nums, k):",
             "    start = 0",
@@ -44,7 +44,7 @@ PUZZLES_D = [
     },
     {
         "level": 0, "id": "d-basics-3",
-        "title": "Remainder Mix-up", "concept": "Wrong operator",
+        "title": "High Five", "concept": "Wrong operator",
         "lines": [
             "def is_multiple_of_5(n):",
             "    divisor = 5",
@@ -63,7 +63,7 @@ PUZZLES_D = [
     },
     {
         "level": 0, "id": "d-basics-4",
-        "title": "Inverted Ratio", "concept": "Swapped variables",
+        "title": "Heavy Metal", "concept": "Swapped variables",
         "lines": [
             "def density(mass, volume):",
             "    numerator = mass",
@@ -82,7 +82,7 @@ PUZZLES_D = [
     },
     {
         "level": 0, "id": "d-basics-5",
-        "title": "Unbracketed Mean", "concept": "Operator precedence",
+        "title": "Mean Machine", "concept": "Operator precedence",
         "lines": [
             "def mean_three(a, b, c):",
             "    subtotal = a + b",
@@ -399,7 +399,7 @@ PUZZLES_D = [
     },
     {
         "level": 3, "id": "d-str-3",
-        "title": "Overwritten Count", "concept": "Dict overwrite",
+        "title": "Echo Chamber", "concept": "Dict overwrite",
         "lines": [
             "def word_freq(words):",
             "    freq = {}",
@@ -418,7 +418,7 @@ PUZZLES_D = [
     },
     {
         "level": 3, "id": "d-str-4",
-        "title": "Nested Tag List", "concept": "append vs extend",
+        "title": "Nesting Dolls", "concept": "append vs extend",
         "lines": [
             "def add_tags(tags, extra):",
             "    out = list(tags)",
@@ -453,7 +453,7 @@ PUZZLES_D = [
     },
     {
         "level": 3, "id": "d-str-6",
-        "title": "Split on Wrong Char", "concept": "Wrong delimiter",
+        "title": "Column Trouble", "concept": "Wrong delimiter",
         "lines": [
             "def csv_parts(line):",
             "    delimiter = ' '",
@@ -474,7 +474,7 @@ PUZZLES_D = [
     # ================= LEVEL 5: ALGORITHMS =================
     {
         "level": 4, "id": "d-algo-1",
-        "title": "Skipped Index Zero", "concept": "Binary search bound",
+        "title": "Front Door", "concept": "Binary search bound",
         "lines": [
             "def bsearch(nums, target):",
             "    lo, hi = 1, len(nums) - 1",
@@ -554,7 +554,7 @@ PUZZLES_D = [
     },
     {
         "level": 4, "id": "d-algo-5",
-        "title": "Missing First Check", "concept": "Scan range",
+        "title": "Headcount", "concept": "Scan range",
         "lines": [
             "def count_target(nums, target):",
             "    c = 0",
@@ -613,7 +613,7 @@ PUZZLES_D = [
     },
     {
         "level": 5, "id": "d-ml-2",
-        "title": "Zeroed Learning Rate", "concept": "Integer division",
+        "title": "Flatlined", "concept": "Integer division",
         "lines": [
             "def decay_lr(lr, epoch):",
             "    next_epoch = epoch + 1",
@@ -665,7 +665,7 @@ PUZZLES_D = [
     },
     {
         "level": 5, "id": "d-ml-5",
-        "title": "Unnormalized Dot", "concept": "Missing divisor",
+        "title": "Error Pile-up", "concept": "Missing divisor",
         "lines": [
             "def avg_error(preds, targets):",
             "    errs = [abs(p - t) for p, t in zip(preds, targets)]",

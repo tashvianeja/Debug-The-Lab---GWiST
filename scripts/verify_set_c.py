@@ -62,7 +62,7 @@ PUZZLES_C = [
     },
     {
         "level": 0, "id": "c-basics-4",
-        "title": "Swapped Rectangle", "concept": "Swapped variables",
+        "title": "Speed Trap", "concept": "Swapped variables",
         "lines": [
             "def speed(distance, time):",
             "    rate = time / distance",
@@ -96,7 +96,7 @@ PUZZLES_C = [
     },
     {
         "level": 0, "id": "c-basics-6",
-        "title": "Minus Instead of Plus", "concept": "Wrong operator",
+        "title": "Tax Refund", "concept": "Wrong operator",
         "lines": [
             "def add_tax(price, tax_pct):",
             "    tax = price * (tax_pct / 100)",
@@ -189,7 +189,7 @@ PUZZLES_C = [
     },
     {
         "level": 1, "id": "c-cond-5",
-        "title": "Leap Year Century", "concept": "Missing edge case",
+        "title": "Year 1900", "concept": "Missing edge case",
         "lines": [
             "def is_leap(year):",
             "    if year % 4 == 0:",
@@ -230,7 +230,7 @@ PUZZLES_C = [
     # ================= LEVEL 3: LOOPS =================
     {
         "level": 2, "id": "c-loops-1",
-        "title": "Resetting Product", "concept": "Accumulator reset",
+        "title": "Shrinking Factorial", "concept": "Accumulator reset",
         "lines": [
             "def factorial_iter(n):",
             "    for i in range(1, n + 1):",
@@ -310,7 +310,7 @@ PUZZLES_C = [
     },
     {
         "level": 2, "id": "c-loops-5",
-        "title": "Missing Last Element", "concept": "Loop bound",
+        "title": "Almost There", "concept": "Loop bound",
         "lines": [
             "def sum_list(nums):",
             "    total = 0",
@@ -390,7 +390,7 @@ PUZZLES_C = [
     },
     {
         "level": 3, "id": "c-str-3",
-        "title": "Missing Default", "concept": "Dict overwrite",
+        "title": "Word Sizer", "concept": "Dict overwrite",
         "lines": [
             "def word_len_map(words):",
             "    out = {}",
@@ -409,7 +409,7 @@ PUZZLES_C = [
     },
     {
         "level": 3, "id": "c-str-4",
-        "title": "Joined With Commas", "concept": "join separator",
+        "title": "String Theory", "concept": "join separator",
         "lines": [
             "def make_sentence(words):",
             "    text = ''.join(words)",
@@ -443,7 +443,7 @@ PUZZLES_C = [
     },
     {
         "level": 3, "id": "c-str-6",
-        "title": "Dict Keys vs Values", "concept": "Dict iteration",
+        "title": "Piggy Bank", "concept": "Dict iteration",
         "lines": [
             "def sum_values(d):",
             "    total = 0",
@@ -562,7 +562,7 @@ PUZZLES_C = [
     },
     {
         "level": 4, "id": "c-algo-6",
-        "title": "Wrong Index Returned", "concept": "Value vs index",
+        "title": "Where's the Winner", "concept": "Value vs index",
         "lines": [
             "def index_of_max(nums):",
             "    best_i = 0",
@@ -622,7 +622,7 @@ PUZZLES_C = [
     },
     {
         "level": 5, "id": "c-ml-3",
-        "title": "Ascending Weight", "concept": "Gradient descent sign",
+        "title": "Uphill Battle", "concept": "Gradient descent sign",
         "lines": [
             "def descend(w, grad, lr):",
             "    if grad != 0:",
@@ -640,7 +640,7 @@ PUZZLES_C = [
     },
     {
         "level": 5, "id": "c-ml-4",
-        "title": "Target in Features", "concept": "Data leakage",
+        "title": "Answer Sheet", "concept": "Data leakage",
         "lines": [
             "def feature_mean(row):",
             "    # row = [x1, x2, label]",

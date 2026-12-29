@@ -79,7 +79,7 @@
   {
     "level": 0,
     "id": "c-basics-4",
-    "title": "Swapped Rectangle",
+    "title": "Speed Trap",
     "concept": "Swapped variables",
     "lines": [
       "def speed(distance, time):",
@@ -127,7 +127,7 @@
   {
     "level": 0,
     "id": "c-basics-6",
-    "title": "Minus Instead of Plus",
+    "title": "Tax Refund",
     "concept": "Wrong operator",
     "lines": [
       "def add_tax(price, tax_pct):",
@@ -256,7 +256,7 @@
   {
     "level": 1,
     "id": "c-cond-5",
-    "title": "Leap Year Century",
+    "title": "Year 1900",
     "concept": "Missing edge case",
     "lines": [
       "def is_leap(year):",
@@ -309,7 +309,7 @@
   {
     "level": 2,
     "id": "c-loops-1",
-    "title": "Resetting Product",
+    "title": "Shrinking Factorial",
     "concept": "Accumulator reset",
     "lines": [
       "def factorial_iter(n):",
@@ -421,7 +421,7 @@
   {
     "level": 2,
     "id": "c-loops-5",
-    "title": "Missing Last Element",
+    "title": "Almost There",
     "concept": "Loop bound",
     "lines": [
       "def sum_list(nums):",
@@ -528,7 +528,7 @@
   {
     "level": 3,
     "id": "c-str-3",
-    "title": "Missing Default",
+    "title": "Word Sizer",
     "concept": "Dict overwrite",
     "lines": [
       "def word_len_map(words):",
@@ -554,7 +554,7 @@
   {
     "level": 3,
     "id": "c-str-4",
-    "title": "Joined With Commas",
+    "title": "String Theory",
     "concept": "join separator",
     "lines": [
       "def make_sentence(words):",
@@ -602,7 +602,7 @@
   {
     "level": 3,
     "id": "c-str-6",
-    "title": "Dict Keys vs Values",
+    "title": "Piggy Bank",
     "concept": "Dict iteration",
     "lines": [
       "def sum_values(d):",
@@ -761,7 +761,7 @@
   {
     "level": 4,
     "id": "c-algo-6",
-    "title": "Wrong Index Returned",
+    "title": "Where's the Winner",
     "concept": "Value vs index",
     "lines": [
       "def index_of_max(nums):",
@@ -840,7 +840,7 @@
   {
     "level": 5,
     "id": "c-ml-3",
-    "title": "Ascending Weight",
+    "title": "Uphill Battle",
     "concept": "Gradient descent sign",
     "lines": [
       "def descend(w, grad, lr):",
@@ -865,7 +865,7 @@
   {
     "level": 5,
     "id": "c-ml-4",
-    "title": "Target in Features",
+    "title": "Answer Sheet",
     "concept": "Data leakage",
     "lines": [
       "def feature_mean(row):",

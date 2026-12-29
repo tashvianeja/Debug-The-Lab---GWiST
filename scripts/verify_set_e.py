@@ -64,7 +64,7 @@ PUZZLES_E = [
     },
     {
         "level": 0, "id": "e-basics-4",
-        "title": "Wrong Tip Order", "concept": "Swapped variables",
+        "title": "Tip Jar", "concept": "Swapped variables",
         "lines": [
             "def percent_of(part, whole):",
             "    numerator = part",
@@ -83,7 +83,7 @@ PUZZLES_E = [
     },
     {
         "level": 0, "id": "e-basics-5",
-        "title": "Mixed Order Math", "concept": "Operator precedence",
+        "title": "Heat Check", "concept": "Operator precedence",
         "lines": [
             "def c_to_f(c):",
             "    scale = 9 / 5",
@@ -362,7 +362,7 @@ PUZZLES_E = [
     # ================= LEVEL 4: STRINGS & DATA =================
     {
         "level": 3, "id": "e-str-1",
-        "title": "One Char Short", "concept": "Slice bound",
+        "title": "Monogram", "concept": "Slice bound",
         "lines": [
             "def initials_two(word):",
             "    start = 0",
@@ -381,7 +381,7 @@ PUZZLES_E = [
     },
     {
         "level": 3, "id": "e-str-2",
-        "title": "Upper Vowel Miss", "concept": "Case sensitivity",
+        "title": "Letter Radar", "concept": "Case sensitivity",
         "lines": [
             "def has_e(word):",
             "    normalized = word",
@@ -437,7 +437,7 @@ PUZZLES_E = [
     },
     {
         "level": 3, "id": "e-str-5",
-        "title": "Discarded Strip", "concept": "String immutability",
+        "title": "Sticky Hashtag", "concept": "String immutability",
         "lines": [
             "def clean_tag(tag):",
             "    tag.strip('#')",
@@ -454,7 +454,7 @@ PUZZLES_E = [
     },
     {
         "level": 3, "id": "e-str-6",
-        "title": "Joined With Dash", "concept": "join separator",
+        "title": "Paper Chain", "concept": "join separator",
         "lines": [
             "def make_path(parts):",
             "    separator = '-'",
@@ -474,7 +474,7 @@ PUZZLES_E = [
     # ================= LEVEL 5: ALGORITHMS =================
     {
         "level": 4, "id": "e-algo-1",
-        "title": "Off-by-One High", "concept": "Binary search bound",
+        "title": "Nobody Home", "concept": "Binary search bound",
         "lines": [
             "def bsearch(nums, target):",
             "    lo, hi = 0, len(nums) - 2",
@@ -499,7 +499,7 @@ PUZZLES_E = [
     },
     {
         "level": 4, "id": "e-algo-2",
-        "title": "Lowest Returned", "concept": "Sort direction",
+        "title": "Silver Medal", "concept": "Sort direction",
         "lines": [
             "def second_highest(scores):",
             "    s = sorted(scores)",
@@ -507,10 +507,10 @@ PUZZLES_E = [
         ],
         "bugLines": [2],
         "fixed": {2: "    s = sorted(scores, reverse=True)"},
-        "call": "second_highest([10, 50, 30])",
-        "input": "second_highest([10, 50, 30])",
-        "expected": "30", "actual": "30",
-        "hint": "Wait — try [10, 50, 30, 20]!",
+        "call": "second_highest([10, 50, 30, 20])",
+        "input": "second_highest([10, 50, 30, 20])",
+        "expected": "30", "actual": "20",
+        "hint": "Which end of the sorted list holds the biggest scores?",
         "explanation": "sorted() defaults to ascending order. Use reverse=True so index 1 is the second highest.",
         "fix": "s = sorted(scores, reverse=True)",
     },
@@ -552,7 +552,7 @@ PUZZLES_E = [
     },
     {
         "level": 4, "id": "e-algo-5",
-        "title": "Wrong Pointer Stop", "concept": "Two-pointer check",
+        "title": "Odd Couple", "concept": "Two-pointer check",
         "lines": [
             "def pair_sum_exists(sorted_nums, target):",
             "    l, r = 0, len(sorted_nums) - 1",
@@ -636,7 +636,7 @@ PUZZLES_E = [
     },
     {
         "level": 5, "id": "e-ml-3",
-        "title": "Added Gradient", "concept": "Gradient descent sign",
+        "title": "Lost on the Slope", "concept": "Gradient descent sign",
         "lines": [
             "def update_theta(theta, g, lr):",
             "    step = lr * g",
@@ -674,7 +674,7 @@ PUZZLES_E = [
     },
     {
         "level": 5, "id": "e-ml-5",
-        "title": "Squared Missing", "concept": "SSE missing square",
+        "title": "Zero Loss Club", "concept": "SSE missing square",
         "lines": [
             "def sse(preds, ys):",
             "    errors = [p - y for p, y in zip(preds, ys)]",
@@ -692,7 +692,7 @@ PUZZLES_E = [
     },
     {
         "level": 5, "id": "e-ml-6",
-        "title": "Odds Instead of Prob", "concept": "Wrong denominator",
+        "title": "Long Odds", "concept": "Wrong denominator",
         "lines": [
             "def error_rate(wrong, right):",
             "    total = wrong + right",
