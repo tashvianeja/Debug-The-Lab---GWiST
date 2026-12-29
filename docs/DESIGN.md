@@ -1,8 +1,9 @@
 # Design notes
 
-The screen is a piece of lab equipment with a fault in it. Fixing the code cleans up the signal.
+The screen is a bomb wired to a piece of lab equipment. Fixing the code cleans up the signal. Failing flattens it.
 
-- **Show it, don't write it.** The home screen has a playable puzzle in place of instructions. Explanations stay behind "Why?". Before adding text, check whether colour, motion or sound already says it.
+- **Show it, don't write it.** The home screen has a playable puzzle in place of instructions. Before adding text, check whether colour, motion or sound already says it.
+- **Never leak a bluff.** Until the round ends, the scope, header, received value and Rubber Duck count look the same whether or not there is a bug.
 - **Colour:** dark blue-grey background. Yellow is for the main action and rewards, green for fixed, red for broken. Each lab has its own colour in `js/config.js`.
 - **State never relies on colour alone.** Lines also get "OK", "Bug" or "Fix", and the scope changes shape.
 - **Type:** Orbitron for titles and scores, Chakra Petch for the interface, JetBrains Mono for code.

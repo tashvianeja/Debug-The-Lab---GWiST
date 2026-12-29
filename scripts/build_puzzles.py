@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ["verified_puzzles", "verified_set_b", "verified_set_c", "verified_set_d", "verified_set_e", "verified_clean"]
 LABS = ["basics", "conditions", "loops", "strings", "algorithms", "ml", "boss"]
 NAMES = ["Basics", "Conditions", "Loops", "Strings and data", "Algorithms", "Numbers and ML", "Boss lab"]
-KEYS = ["id", "title", "concept", "lines", "bugLines", "input", "expected", "actual", "hint", "explanation", "nearMiss"]
+KEYS = ["id", "title", "concept", "lines", "bugLines", "input", "expected", "actual", "explanation", "nearMiss"]
 
 
 class Stop(Exception):

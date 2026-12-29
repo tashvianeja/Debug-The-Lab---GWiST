@@ -6,34 +6,47 @@
   const LABS = CONFIG.labs;
   const labById = (id) => LABS.find((l) => l.id === id);
   const byId = new Map();
-  for (const lab of LABS) for (const p of PUZZLES[lab.id]) byId.set(p.id, { ...p, lab });
+  for (const lab of LABS) for (const p of [...PUZZLES[lab.id], ...CLEAN[lab.id]]) byId.set(p.id, { ...p, lab });
 
   /* ---------- Saved progress ---------- */
 
-  const fresh = () => ({ labs: {}, bestQuick: 0, solved: [], seen: [], run: null, muted: false, calm: null });
+  // daily: today's finished sprint. parked: a daily sprint left half done to play something else.
+  const fresh = () => ({
+    labs: {}, solved: [], seen: [], run: null, parked: null, daily: null,
+    survival: { rounds: 0, score: 0 }, muted: false, calm: null,
+  });
   let save = fresh();
+  const count = (n) => (Number.isSafeInteger(n) && n > 0 ? n : 0);
+  const KINDS = ["clean", "ok", "miss"];
+  const goodResults = (a) => Array.isArray(a) && a.every((r) => r && byId.has(r.id) && KINDS.includes(r.kind));
+
+  function validRun(r) {
+    return Boolean(r) && ["daily", "survival", "lab", "retry"].includes(r.mode)
+      && Array.isArray(r.ids) && r.ids.length > 0 && r.ids.every((id) => byId.has(id))
+      && goodResults(r.results) && Number.isInteger(r.i) && r.i >= 0 && r.i < r.ids.length
+      && r.cur && Array.isArray(r.cur.found) && Array.isArray(r.cur.wrong) && Array.isArray(r.cur.cleared)
+      && Array.isArray(r.cur.used) && Number.isFinite(r.cur.ms) && Number.isFinite(r.ms) && Boolean(r.charges)
+      && (r.mode !== "lab" || Boolean(labById(r.lab))) && (r.mode !== "survival" || r.hearts >= 0);
+  }
 
   function load() {
     try {
       const d = JSON.parse(localStorage.getItem(SAVE_KEY));
       if (!d || typeof d !== "object") return;
       const ids = (a) => (Array.isArray(a) ? a.filter((id) => byId.has(id)) : []);
-      const count = (n) => (Number.isSafeInteger(n) && n > 0 ? n : 0);
       save.solved = [...new Set(ids(d.solved))];
       save.seen = ids(d.seen);
-      save.bestQuick = count(d.bestQuick);
+      save.survival = { rounds: count(d.survival?.rounds), score: count(d.survival?.score) };
       save.muted = d.muted === true;
       save.calm = typeof d.calm === "boolean" ? d.calm : null;
       for (const lab of LABS) {
         const s = d.labs?.[lab.id];
         if (s) save.labs[lab.id] = { stars: Math.min(3, count(s.stars)), best: count(s.best) };
       }
-      const r = d.run;
-      if (r && Array.isArray(r.ids) && r.ids.length && r.ids.every((id) => byId.has(id))
-        && Array.isArray(r.results) && Number.isInteger(r.i) && r.i >= 0 && r.i < r.ids.length
-        && r.cur && Array.isArray(r.cur.found) && Array.isArray(r.cur.wrong) && Array.isArray(r.cur.cleared)
-        && ["quick", "lab", "retry"].includes(r.mode) && (r.mode !== "lab" || labById(r.lab))) {
-        save.run = r;
+      if (validRun(d.run)) save.run = d.run;
+      if (validRun(d.parked)) save.parked = d.parked;
+      if (typeof d.daily?.date === "string" && goodResults(d.daily.results)) {
+        save.daily = { mode: "daily", date: d.daily.date, results: d.daily.results, ms: count(d.daily.ms), score: count(d.daily.score) };
       }
     } catch (_) { save = fresh(); }
   }
@@ -59,7 +72,7 @@
 
   function makeScope(canvas) {
     const ctx = canvas.getContext("2d");
-    const scope = { faults: 1, color: "#70C6FF", kick: 0, t: 0 };
+    const scope = { faults: 1, flat: false, color: "#70C6FF", kick: 0, t: 0 };
     let frame = 0;
     let last = 0;
 
@@ -83,14 +96,14 @@
         const u = x / w;
         const near = Math.max(0, ...centres.map((c) => 1 - Math.abs(u - c) / reach));
         const jitter = Math.sin(x * 12.9898 + tick * 78.233) * 43758.5453;
-        const noise = (jitter - Math.floor(jitter) - 0.5) * (near ? 0.35 + near * 0.55 : 0);
-        const wave = Math.sin(u * Math.PI * 4 - scope.t * 3) * 0.26 * (1 + scope.kick);
+        const noise = scope.flat ? 0 : (jitter - Math.floor(jitter) - 0.5) * (near ? 0.35 + near * 0.55 : 0);
+        const wave = scope.flat ? 0 : Math.sin(u * Math.PI * 4 - scope.t * 3) * 0.26 * (1 + scope.kick);
         const y = h * Math.min(0.96, Math.max(0.04, 0.5 + wave * (near ? 0.4 : 1) + noise));
         const isBad = near > 0;
         if (isBad !== bad) {
           if (prev) ctx.stroke();
           ctx.beginPath();
-          ctx.strokeStyle = isBad ? "#FF7C8B" : scope.faults ? scope.color : "#4ADE94";
+          ctx.strokeStyle = isBad || scope.flat ? "#FF7C8B" : scope.faults ? scope.color : "#4ADE94";
           if (prev) ctx.moveTo(...prev);
           bad = isBad;
         }
@@ -109,7 +122,8 @@
       frame = requestAnimationFrame(loop);
     }
 
-    scope.set = (faults, color) => {
+    scope.set = (faults, color, flat = false) => {
+      scope.flat = flat;
       if (faults < scope.faults) scope.kick = 0.8;
       scope.faults = faults;
       if (color) scope.color = color;
@@ -156,8 +170,12 @@
         note(300, 0, 0.1, "square", 0.05, 120);
         note(587, 0.08, 0.12);
       } else if (kind === "wrong") note(170, 0, 0.18, "sawtooth", 0.035, 90);
-      else if (kind === "hint") note(660, 0, 0.12, "triangle", 0.06);
-      else if (kind === "scan") note(300, 0, 0.35, "triangle", 0.06, 1200);
+      else if (kind === "tool") note(300, 0, 0.3, "triangle", 0.06, 1200);
+      else if (kind === "ship") note(200, 0, 0.45, "sawtooth", 0.03, 900);
+      else if (kind === "boom") {
+        note(140, 0, 0.7, "sawtooth", 0.09, 30);
+        note(90, 0.05, 0.9, "square", 0.07, 25);
+      }
       else if (kind === "tick") note(900, 0, 0.04, "square", 0.015);
       else if (kind === "finish") [523, 659, 784, 1047].forEach((f, i) => note(f, i * 0.1, 0.2));
     } catch (_) { /* no audio on this device */ }
@@ -169,17 +187,17 @@
     node.classList.add(cls);
   }
 
-  function burst(node, color) {
+  function burst(node, color, bits = 16) {
     if (isCalm()) return;
     const box = node.getBoundingClientRect();
-    for (let i = 0; i < 16; i += 1) {
+    for (let i = 0; i < bits; i += 1) {
       const bit = document.createElement("i");
       bit.className = "bit";
       bit.style.background = i % 4 ? color : "#fff";
       bit.style.left = `${box.left + box.width / 2}px`;
       bit.style.top = `${box.top + box.height / 2}px`;
       document.body.appendChild(bit);
-      const angle = (i / 16) * Math.PI * 2;
+      const angle = (i / bits) * Math.PI * 2;
       const reach = 40 + Math.random() * 60;
       bit.animate([
         { transform: "translate(-50%, -50%)", opacity: 1 },
@@ -217,6 +235,13 @@
 
   let justLit = null; // lab that just earned its first star
 
+  const clockText = (ms) => {
+    const s = Math.max(0, Math.ceil(ms / 1000));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  };
+  const tiles = (results, plain) => results.map((r) => `<i class="${plain && r.kind === "ok" ? "clean" : r.kind}"></i>`).join("");
+  const heart = (on) => `<svg class="heart${on ? " on" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.5 12.3a5.5 5.5 0 0 1 7.800-7.800l.7.8.7-.8a5.5 5.5 0 0 1 7.800 7.800z"/></svg>`;
+
   function goHome(focus = true) {
     pauseTimer();
     store();
@@ -226,11 +251,14 @@
     const to = CONFIG.ranks[at + 1]?.[0];
     $("rankName").textContent = rank;
     $("rankFill").style.transform = `scaleX(${to ? (n - from) / (to - from) : 1})`;
-    $("bestQuick").hidden = !save.bestQuick;
-    $("bestQuick").textContent = `Best ${save.bestQuick}`;
 
-    const run = save.run;
-    $("btnResume").hidden = !run;
+    const done = save.daily?.date === today() ? save.daily.results : dailyInProgress()?.results || [];
+    $("dailyTiles").innerHTML = tiles(done, true) + "<i></i>".repeat(Math.max(0, CONFIG.dailyRounds - done.length));
+    $("survivalHearts").innerHTML = heart(true).repeat(CONFIG.hearts);
+    $("survivalBest").hidden = !save.survival.rounds;
+    $("survivalBest").textContent = `Best ${save.survival.rounds}`;
+    const paused = save.run && save.run.mode !== "daily";
+    $("btnResume").hidden = !paused;
 
     $("labMap").replaceChildren(...LABS.map((lab) => {
       const rec = save.labs[lab.id];
@@ -243,51 +271,111 @@
       return b;
     }));
     justLit = null;
-    show("home", focus ? (run ? $("btnResume") : $("btnQuick")) : null);
+    show("home", focus ? (paused ? $("btnResume") : $("btnDaily")) : null);
   }
 
   /* ---------- Runs ---------- */
 
-  function draw(labId, n) {
-    const pool = PUZZLES[labId].map((p) => p.id);
-    let left = pool.filter((id) => !save.seen.includes(id));
+  // Pick puzzles you haven't seen lately, from the buggy pool or the bluffs.
+  function draw(labId, n, source = PUZZLES) {
+    const pool = source[labId].map((p) => p.id);
+    let left = shuffle(pool.filter((id) => !save.seen.includes(id)));
     if (left.length < n) {
-      // Everything has come up: use the leftovers first, then start this lab's pool again.
       save.seen = save.seen.filter((id) => !pool.includes(id));
-      const rest = pool.filter((id) => !left.includes(id));
-      left = [...shuffle(left), ...shuffle(rest)];
-    } else left = shuffle(left);
+      left = [...left, ...shuffle(pool.filter((id) => !left.includes(id)))];
+    }
     const picked = left.slice(0, n);
     save.seen.push(...picked);
     return picked;
   }
 
-  function shuffle(list) {
+  function shuffle(list, random = Math.random) {
     const a = [...list];
     for (let i = a.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(random() * (i + 1));
       [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
   }
 
-  const blank = () => ({ found: [], wrong: [], cleared: [], hint: false, scan: false, ms: 0 });
+  const blank = () => ({ found: [], wrong: [], cleared: [], used: [], ms: 0 });
 
-  function begin(mode, ids, lab = null) {
-    save.run = { mode, lab, ids, i: 0, score: 0, streak: 0, results: [], cur: blank(), before: save.solved.length };
+  function begin(mode, ids, extra = {}) {
+    if (save.run?.mode === "daily" && mode !== "daily") save.parked = save.run;
+    const n = mode === "lab" ? CONFIG.lifelinesPerLab : 1;
+    save.run = {
+      mode, ids, i: 0, score: 0, streak: 0, results: [], ms: 0, cur: blank(),
+      before: save.solved.length, charges: { log: n, test: n, duck: n }, ...extra,
+    };
     renderPuzzle();
   }
-  const startQuick = () => begin("quick", LABS.flatMap((l) => draw(l.id, 1)));
-  const startLab = (id) => begin("lab", draw(id, CONFIG.puzzlesPerLab), id);
 
-  /* ---------- Timer: it only drives the speed bonus ---------- */
+  function startLab(id) {
+    const bluffs = Math.random() < 0.5 ? 1 : 2;
+    begin("lab", shuffle([...draw(id, CONFIG.puzzlesPerLab - bluffs), ...draw(id, bluffs, CLEAN)]), { lab: id });
+  }
+
+  // Daily sprint: the date seeds the draw, so everyone gets the same five on the same day.
+  function today() {
+    const d = new Date();
+    return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+  }
+  function seeded(text) {
+    let h = 2166136261;
+    for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    return () => {
+      h = (h + 0x6D2B79F5) | 0;
+      let t = Math.imul(h ^ (h >>> 15), 1 | h);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function dailyIds(date) {
+    const random = seeded(`debug-the-lab ${date}`);
+    const n = CONFIG.dailyRounds;
+    const bluffs = random() < 0.5 ? 1 : 2;
+    const isBluff = shuffle(Array.from({ length: n }, (_, i) => i < bluffs), random);
+    return shuffle(LABS, random).slice(0, n).map((lab, i) => {
+      const pool = (isBluff[i] ? CLEAN : PUZZLES)[lab.id];
+      return pool[Math.floor(random() * pool.length)].id;
+    });
+  }
+  const dailyInProgress = () => [save.run, save.parked].find((r) => r?.mode === "daily" && r.date === today());
+
+  function openDaily() {
+    const date = today();
+    if (save.daily?.date === date) return showResult(save.daily, false);
+    const run = dailyInProgress();
+    if (!run) return begin("daily", dailyIds(date), { date });
+    if (save.run !== run) { save.run = run; save.parked = null; }
+    resume();
+  }
+  function resume() {
+    if (answered()) advance(); else renderPuzzle();
+  }
+
+  // Survival: endless, with a boss every fifth round and harder labs as you go.
+  function survivalPick(round) {
+    const lab = round % 5 === 4 ? LABS[6] : LABS[Math.floor(Math.random() * Math.min(6, 2 + Math.floor(round / 2)))];
+    return draw(lab.id, 1, Math.random() < CONFIG.bluffChance ? CLEAN : PUZZLES)[0];
+  }
+  const startSurvival = () => begin("survival", [survivalPick(0)], { hearts: CONFIG.hearts });
+
+  /* ---------- Bomb timer ---------- */
 
   let ticker = 0;
   let startedAt = 0;
   let lastSecond = -1;
   const puzzle = () => byId.get(save.run.ids[save.run.i]);
+  const isBoss = () => puzzle().lab.id === "boss";
   const answered = () => save.run.results.length > save.run.i;
-  const limitMs = () => 1000 * (puzzle().lab.id === "boss" ? CONFIG.scoring.bossSeconds : CONFIG.scoring.seconds);
+  function limitMs() {
+    const t = CONFIG.timer;
+    const full = isBoss() ? t.bossSeconds : t.seconds;
+    // Survival fuses get shorter every round, down to a floor.
+    const cutBy = save.run.mode === "survival" ? save.run.i * t.survivalCut : 0;
+    return 1000 * Math.max(full * t.survivalFloor, full - cutBy);
+  }
   const spentMs = () => save.run.cur.ms + (startedAt ? Date.now() - startedAt : 0);
   const timeLeft = () => Math.max(0, 1 - spentMs() / limitMs());
   const speedBonus = () => Math.ceil(timeLeft() * CONFIG.scoring.speedBonus);
@@ -302,20 +390,21 @@
     clearInterval(ticker);
     startedAt = Date.now();
     lastSecond = -1;
-    ticker = setInterval(renderTimer, 200);
+    ticker = setInterval(renderTimer, 100);
     renderTimer();
   }
 
   function renderTimer() {
     const left = timeLeft();
     const second = Math.ceil((left * limitMs()) / 1000);
-    $("timeFill").style.transform = `scaleX(${left})`;
-    $("time").classList.toggle("urgent", second <= 5);
-    if (second === lastSecond) return;
-    $("timeLabel").textContent = `+${speedBonus()}`;
-    if (startedAt && second > 0 && second <= 5 && lastSecond > 0) sound("tick");
-    lastSecond = second;
-    if (!second) clearInterval(ticker);
+    $("fuse").style.setProperty("--left", left);
+    $("game").classList.toggle("urgent", second <= 10 && !answered());
+    if (second !== lastSecond) {
+      $("clock").textContent = clockText(second * 1000);
+      if (startedAt && second > 0 && second <= 10 && lastSecond > 0) sound("tick");
+      lastSecond = second;
+    }
+    if (startedAt && !left) explode("time");
   }
 
   document.addEventListener("visibilitychange", () => {
@@ -346,24 +435,30 @@
     });
   }
 
+  const TOOLS = ["log", "test", "duck"];
+
   function renderPuzzle() {
     const run = save.run;
     const p = puzzle();
-    const boss = p.bugLines.length === 2;
+    const boss = isBoss();
+    $("game").className = boss ? "boss" : "";
     $("game").style.setProperty("--hue", p.lab.color);
-    $("runSteps").innerHTML = run.ids.map((_, i) => `<i class="${run.results[i]?.kind || (i === run.i ? "now" : "")}"></i>`).join("");
-    $("runSteps").setAttribute("aria-label", `Puzzle ${run.i + 1} of ${run.ids.length}`);
+    $("runSteps").hidden = run.mode === "survival";
+    $("health").hidden = run.mode !== "survival";
+    if (run.mode !== "survival") {
+      $("runSteps").innerHTML = run.ids.map((_, i) => `<i class="${run.results[i]?.kind || (i === run.i ? "now" : "")}"></i>`).join("");
+      $("runSteps").setAttribute("aria-label", `Round ${run.i + 1} of ${run.ids.length}`);
+    }
     $("puzzleTitle").textContent = p.title;
     $("puzzleLab").innerHTML = `${icon(p.lab.id)}<span class="sr-only">${p.lab.name}</span>`;
     $("scopeBox").className = "scope-box";
     $("ioCall").innerHTML = highlight(p.input);
     $("ioWant").textContent = p.expected;
-    $("ioGot").textContent = p.actual;
-    $("io").classList.remove("fixed");
-    $("task").textContent = boss ? "Tap the 2 broken lines" : "Tap the broken line";
-    $("btnWhy").hidden = true;
-    $("game").classList.toggle("boss", boss);
+    $("ioGot").textContent = "?";
+    $("io").className = "io";
+    $("task").textContent = boss ? "Find 2 bugs, or ship it" : "Find the bug, or ship it";
 
+    $("code").className = "code";
     $("code").replaceChildren(...p.lines.map((line, i) => {
       const n = i + 1;
       const b = document.createElement("button");
@@ -375,19 +470,20 @@
       b.onclick = () => tapLine(n);
       if (run.cur.found.includes(n)) markLine(b, "hit", "Bug");
       if (run.cur.wrong.includes(n)) markLine(b, "fine", "OK");
-      if (run.cur.cleared.includes(n)) markLine(b, "fine", "OK");
+      if (run.cur.cleared.includes(n)) markLine(b, "duck", "");
       return b;
     }));
+    if (run.cur.used.includes("log")) showLog(p);
+    if (run.cur.used.includes("test")) showTest(p);
 
     renderHud();
     renderScore();
     renderStatus();
+    renderTools();
     $("say").hidden = true;
     $("tools").hidden = false;
     $("btnContinue").hidden = true;
-    $("btnHint").disabled = run.cur.hint;
-    $("btnScan").disabled = run.cur.scan;
-    if (run.cur.hint) speak(p.hint);
+    $("report").hidden = true;
     show("game");
     $("puzzleTitle").focus({ preventScroll: true });
     runTimer();
@@ -407,10 +503,17 @@
     b.querySelector(".mark").textContent = text;
   }
 
+  function renderHealth() {
+    const { hearts } = save.run;
+    $("hearts").innerHTML = Array.from({ length: CONFIG.hearts }, (_, i) => heart(i < hearts)).join("");
+    $("hearts").setAttribute("aria-label", `${hearts} of ${CONFIG.hearts} hearts left`);
+  }
+
   const power = () => (save.run.streak >= 5 ? 3 : save.run.streak >= 3 ? 2 : 1);
 
   function renderHud() {
     const { streak } = save.run;
+    if (save.run.mode === "survival") renderHealth();
     $("charge").innerHTML = [1, 2, 3, 4, 5].map((i) => `<i class="${i <= streak ? "on" : ""}"></i>`).join("");
     $("charge").setAttribute("aria-label", `Streak ${streak}, score times ${power()}`);
     $("power").textContent = `×${power()}`;
@@ -433,10 +536,12 @@
     shownScore = save.run.score;
   }
 
+  // The scope stays equally noisy for bugs and bluffs, so it never gives the answer away.
   function renderStatus() {
-    const left = puzzle().bugLines.length - save.run.cur.found.length;
-    $("status").innerHTML = Array.from({ length: puzzle().bugLines.length }, (_, i) => `<i class="${i < left ? "" : "ok"}"></i>`).join("");
-    $("status").setAttribute("aria-label", `${left} bugs left`);
+    const total = isBoss() ? 2 : 1;
+    const left = total - save.run.cur.found.length;
+    $("status").hidden = !isBoss();
+    $("status").innerHTML = Array.from({ length: total }, (_, i) => `<i class="${i < left ? "" : "ok"}"></i>`).join("");
     gameScope.set(left, puzzle().lab.color);
   }
 
@@ -461,17 +566,21 @@
     const row = $("code").querySelector(`[data-line="${n}"]`);
 
     if (!p.bugLines.includes(n)) {
+      const cost = CONFIG.timer.wrongTapSeconds;
       cur.wrong.push(n);
+      cur.ms += cost * 1000;
       run.streak = 0;
       markLine(row, "fine", "OK");
       replay(row, "shake");
       replay($("scopeBox"), "shake");
-      $("live").textContent = `Line ${n} is fine`;
+      pop(`−${cost}s`, true);
+      $("live").textContent = `Line ${n} is fine. ${cost} seconds lost`;
       if (p.nearMiss?.[n]) speak(p.nearMiss[n]);
       buzz(60);
       renderHud();
       sound("wrong");
       store();
+      renderTimer();
       return;
     }
 
@@ -488,49 +597,94 @@
       return;
     }
 
+    defuse();
+  }
+
+  function pop(text, bad = false) {
+    $("pop").textContent = text;
+    $("pop").classList.toggle("bad", bad);
+    replay($("pop"), "go");
+  }
+
+  function ship() {
+    if (answered()) return;
+    if (puzzle().bugLines.length) explode("ship");
+    else { sound("ship"); defuse(); }
+  }
+
+  function defuse() {
+    const { run } = save;
+    const p = puzzle();
     pauseTimer();
     const s = CONFIG.scoring;
-    const clean = !cur.wrong.length && !cur.hint && !cur.scan;
     run.streak += 1;
-    const points = (s.base + (p.bugLines.length === 2 ? s.bossBonus : 0) + speedBonus()) * power()
-      - (cur.hint ? s.toolCost : 0) - (cur.scan ? s.toolCost : 0);
+    const points = (s.base + (isBoss() ? s.bossBonus : 0) + speedBonus()) * power();
     run.score += points;
     if (!save.solved.includes(p.id)) save.solved.push(p.id);
-    finishPuzzle(clean ? "clean" : "ok");
-
+    gameScope.set(0);
     burst($("scopeBox"), p.lab.color);
-    $("pop").textContent = `+${points}`;
-    replay($("pop"), "go");
+    pop(`+${points}`);
     replay($("chargeBox"), "bump");
-    if (run.streak === 3 || run.streak === 5) {
-      $("overText").textContent = `×${power()}`;
-      replay($("overText"), "go");
-    }
-    $("live").textContent = `Fixed. ${bugType(p)}. ${points} points`;
+    if (run.streak === 3 || run.streak === 5) slam(`×${power()}`);
     buzz([20, 40, 20]);
     sound("solve", run.streak - 1);
+    endRound(run.cur.wrong.length || run.cur.used.length ? "ok" : "clean", true);
+
+    // Survival restocks the lifelines every few saves.
+    if (run.mode === "survival" && run.results.filter((r) => r.kind !== "miss").length % CONFIG.restockEvery === 0) {
+      for (const t of TOOLS) run.charges[t] = Math.min(3, run.charges[t] + 1);
+      toast("Lifelines restocked");
+      store();
+    }
   }
 
-  function skip() {
+  function explode(cause) {
     if (answered()) return;
+    const { run } = save;
     pauseTimer();
-    save.run.streak = 0;
-    finishPuzzle("skip");
-    $("live").textContent = `Skipped. ${bugType(puzzle())}`;
+    run.streak = 0;
+    if (run.mode === "survival") run.hearts -= 1;
+    gameScope.set(0, null, true);
+    slam("BOOM", true);
+    replay(document.body, "boom");
+    burst($("scopeBox"), "#FF7C8B", 36);
+    buzz([80, 40, 160]);
+    sound("boom");
+    endRound("miss", false, cause);
   }
 
-  function finishPuzzle(kind) {
-    const run = save.run;
-    run.results.push({ id: puzzle().id, kind });
-    $("runSteps").children[run.i].className = kind;
+  function slam(text, bad = false) {
+    $("overText").textContent = text;
+    $("overText").classList.toggle("bad", bad);
+    replay($("overText"), "go");
+  }
+
+  function endRound(kind, saved, cause) {
+    const { run } = save;
+    const p = puzzle();
+    const buggy = p.bugLines.length > 0;
+    run.ms += run.cur.ms;
+    run.results.push({ id: p.id, kind });
+    if (run.mode !== "survival") $("runSteps").children[run.i].className = kind;
     syncGlitch();
     renderHud();
     renderScore();
-    showPatch(puzzle());
+    showPatch(p);
+    $("game").classList.remove("urgent");
+    $("game").classList.add("answered", saved ? "saved" : "lost");
+    $("task").textContent = buggy ? bugType(p) : "No bug in this one";
     $("tools").hidden = true;
     $("say").hidden = true;
+
+    $("report").hidden = false;
+    $("reportWhy").textContent = p.explanation;
+    $("reportTitle").textContent = `Incident ${saved ? "prevented" : "caused"}`;
+    $("reportText").textContent = p.incident;
+    $("live").textContent = saved ? "Defused" : cause === "ship" ? "Boom. You shipped a bug" : "Boom. Out of time";
+
+    const over = run.mode === "survival" ? run.hearts <= 0 : run.i + 1 >= run.ids.length;
     $("btnContinue").hidden = false;
-    $("btnContinue").textContent = run.i + 1 < run.ids.length ? "Next" : "Finish";
+    $("btnContinue").textContent = over ? "Finish" : "Next";
     $("btnContinue").focus({ preventScroll: true });
     store();
   }
@@ -548,52 +702,70 @@
     $("code").innerHTML = rows.map(([cls, n, line]) =>
       `<div class="line ${cls}"><span class="num">${n}</span><code>${highlight(line)}</code>${
         cls ? `<span class="mark">${cls === "cut" ? "Bug" : "Fix"}</span>` : ""}</div>`).join("");
-    $("task").textContent = bugType(p);
-    $("btnWhy").hidden = false;
-    $("btnWhy").setAttribute("aria-expanded", "false");
     // Keep the fix above the sticky button on phones.
-    $("code").querySelector(".cut, .add")?.scrollIntoView({ block: "center", behavior: isCalm() ? "auto" : "smooth" });
-    $("io").classList.add("fixed");
-    $("ioGot").textContent = p.expected;
+    $("code").querySelector(".cut, .add")?.scrollIntoView({ block: "nearest", behavior: isCalm() ? "auto" : "smooth" });
+    $("ioGot").textContent = p.bugLines.length ? p.actual : p.expected;
+    $("io").classList.add(p.bugLines.length ? "fail" : "pass");
   }
 
-  function hint() {
-    if (answered() || save.run.cur.hint) return;
-    save.run.cur.hint = true;
-    $("btnHint").disabled = true;
-    speak(puzzle().hint);
-    sound("hint");
-    store();
+  /* ---------- Lifelines ---------- */
+
+  function renderTools() {
+    const { charges, cur } = save.run;
+    for (const t of TOOLS) {
+      const b = $(`tool-${t}`);
+      b.disabled = !charges[t] || cur.used.includes(t);
+      b.querySelector("b").textContent = charges[t];
+    }
   }
 
-  // Sweep the code and rule out half of the lines that are fine.
-  function scan() {
-    const { cur } = save.run;
-    if (answered() || cur.scan) return;
+  function useTool(tool) {
+    const { run } = save;
     const p = puzzle();
-    const safe = shuffle(p.lines.map((_, i) => i + 1)
-      .filter((n) => !p.bugLines.includes(n) && !cur.wrong.includes(n)));
-    cur.scan = true;
-    cur.cleared = safe.slice(0, Math.ceil(safe.length / 2));
-    $("btnScan").disabled = true;
-    replay($("console"), "scanning");
-    for (const n of cur.cleared) markLine($("code").querySelector(`[data-line="${n}"]`), "fine", "OK");
-    $("live").textContent = `Lines ${cur.cleared.join(", ")} are fine`;
-    sound("scan");
+    if (answered() || !run.charges[tool] || run.cur.used.includes(tool)) return;
+    run.charges[tool] -= 1;
+    run.cur.used.push(tool);
+    renderTools();
+    sound("tool");
+    if (tool === "log") {
+      showLog(p);
+      $("live").textContent = Object.entries(p.log).map(([n, text]) => `Line ${n}: ${text}`).join(". ");
+    } else if (tool === "test") {
+      showTest(p);
+      replay($("io"), "bump");
+      $("live").textContent = `Expected ${p.expected}, received ${p.actual}`;
+    } else {
+      // Dim half of the snippet. The count depends only on its length, so it can't expose a bluff.
+      const safe = shuffle(p.lines.map((_, i) => i + 1).filter((n) => !p.bugLines.includes(n) && !run.cur.wrong.includes(n)));
+      run.cur.cleared = safe.slice(0, Math.max(0, Math.floor(p.lines.length / 2) - run.cur.wrong.length));
+      replay($("console"), "scanning");
+      for (const n of run.cur.cleared) markLine($("code").querySelector(`[data-line="${n}"]`), "duck", "");
+      $("live").textContent = `Safe lines: ${run.cur.cleared.join(", ")}`;
+    }
     store();
   }
 
-  function toggleWhy() {
-    const open = $("btnWhy").getAttribute("aria-expanded") !== "true";
-    $("btnWhy").setAttribute("aria-expanded", String(open));
-    if (open) speak(puzzle().explanation); else $("say").hidden = true;
+  function showLog(p) {
+    for (const row of $("code").children) {
+      const text = p.log[row.dataset.line];
+      if (!text) continue;
+      const out = document.createElement("span");
+      out.className = "log";
+      out.textContent = text;
+      row.appendChild(out);
+    }
   }
 
-  // Boss code flickers now and then until both bugs are fixed.
+  function showTest(p) {
+    $("ioGot").textContent = p.actual;
+    $("io").classList.add(p.actual === p.expected ? "pass" : "fail");
+  }
+
+  // Boss code flickers now and then until the round ends.
   let glitchTimer = 0;
   function syncGlitch() {
     clearInterval(glitchTimer);
-    if (screen !== "game" || answered() || puzzle().bugLines.length < 2 || isCalm()) return;
+    if (screen !== "game" || answered() || !isBoss() || isCalm()) return;
     glitchTimer = setInterval(() => {
       const rows = [...$("code").querySelectorAll("button:not(:disabled) code")];
       const row = rows[Math.floor(Math.random() * rows.length)];
@@ -611,8 +783,9 @@
 
   function advance() {
     if (!answered()) return;
-    const run = save.run;
-    if (run.i + 1 >= run.ids.length) return showResult();
+    const { run } = save;
+    if (run.mode === "survival" && run.hearts > 0) run.ids.push(survivalPick(run.results.length));
+    if (run.i + 1 >= run.ids.length) return finishRun();
     run.i += 1;
     run.cur = blank();
     renderPuzzle();
@@ -620,40 +793,59 @@
 
   /* ---------- Results ---------- */
 
-  function showResult() {
-    const run = save.run;
-    save.run = null;
-    const total = run.ids.length;
-    const clean = run.results.filter((r) => r.kind === "clean").length;
-    const solved = run.results.filter((r) => r.kind !== "skip").length;
-    const earned = clean === total ? 3 : solved >= total - 1 && clean >= Math.ceil(total / 2) ? 2 : solved >= Math.ceil(total / 2) ? 1 : 0;
+  const tally = (run) => ({
+    total: run.results.length,
+    clean: run.results.filter((r) => r.kind === "clean").length,
+    solved: run.results.filter((r) => r.kind !== "miss").length,
+  });
+  function starsFor({ total, clean, solved }) {
+    const half = Math.ceil(total / 2);
+    return clean === total ? 3 : solved >= total - 1 && clean >= half ? 2 : solved >= half ? 1 : 0;
+  }
 
+  function finishRun() {
+    const { run } = save;
+    const t = tally(run);
     let record = false;
-    if (run.mode === "quick") {
-      record = run.score > save.bestQuick;
-      save.bestQuick = Math.max(save.bestQuick, run.score);
+    if (run.mode === "daily") {
+      save.daily = { mode: "daily", date: run.date, results: run.results, ms: Math.round(run.ms), score: run.score };
+    } else if (run.mode === "survival") {
+      record = t.solved > save.survival.rounds;
+      save.survival = { rounds: Math.max(save.survival.rounds, t.solved), score: Math.max(save.survival.score, run.score) };
     } else if (run.mode === "lab") {
       const old = save.labs[run.lab] || { stars: 0, best: 0 };
+      const earned = starsFor(t);
       record = run.score > old.best;
       if (!old.stars && earned) justLit = run.lab;
       save.labs[run.lab] = { stars: Math.max(old.stars, earned), best: Math.max(old.best, run.score) };
     }
+    save.run = null;
     store();
+    showResult(run, true, record);
+  }
 
-    $("result").style.setProperty("--hue", run.lab ? labById(run.lab).color : "#FFD24A");
-    $("resultTitle").textContent = solved === 0 ? "Not this time"
-      : clean === total ? "Every bug, first try" : solved === total ? "All bugs fixed" : `${solved} of ${total} bugs fixed`;
-    $("resultStars").innerHTML = stars(earned);
-    $("resultStars").hidden = run.mode === "retry";
-    countTo($("resultScore"), 0, run.score);
+  function showResult(run, justPlayed, record = false) {
+    const t = tally(run);
+    const lab = run.mode === "lab";
+    const daily = run.mode === "daily";
+    const earned = lab ? starsFor(t) : 0;
+    $("result").style.setProperty("--hue", lab ? labById(run.lab).color : "#FFD24A");
+    $("resultStars").hidden = !lab;
+    $("resultStars").innerHTML = lab ? stars(earned) : "";
+    $("resultTitle").textContent = run.mode === "survival" ? `Survived ${t.solved} ${t.solved === 1 ? "round" : "rounds"}`
+      : t.solved === t.total ? "Prod is safe" : t.solved ? `${t.solved} of ${t.total} defused` : "Prod is down";
+    $("resultRow").innerHTML = tiles(run.results.slice(-30), !lab);
+    $("resultRow").setAttribute("aria-label", `${t.solved} of ${t.total} defused`);
+    $("resultTime").hidden = !daily;
+    $("resultTime").textContent = clockText(run.ms);
+    if (justPlayed) countTo($("resultScore"), 0, run.score); else $("resultScore").textContent = run.score;
     $("resultRecord").hidden = !record || !run.score;
-    $("resultRow").innerHTML = run.results.map((r) => `<i class="${r.kind}"></i>`).join("");
-    $("resultRow").setAttribute("aria-label", `${clean} of ${total} solved first try`);
     const rankAt = (n) => CONFIG.ranks.findLast(([min]) => n >= min)[1];
-    $("rankUp").hidden = rankAt(run.before) === rankAt(save.solved.length);
+    const before = justPlayed ? rankAt(run.before) : rankAt(save.solved.length);
+    $("rankUp").hidden = before === rankAt(save.solved.length);
     $("rankUp").textContent = `Rank up: ${rankAt(save.solved.length)}`;
 
-    const review = run.results.filter((r) => r.kind !== "clean");
+    const review = run.results.filter((r) => r.kind === "miss").slice(-6);
     $("review").hidden = !review.length;
     $("reviewList").replaceChildren(...review.map((r) => {
       const p = byId.get(r.id);
@@ -666,25 +858,35 @@
       return b;
     }));
 
-    const nextLab = run.mode === "lab" ? LABS[LABS.findIndex((l) => l.id === run.lab) + 1] : null;
+    const nextLab = lab ? LABS[LABS.findIndex((l) => l.id === run.lab) + 1] : null;
     $("btnNextLab").hidden = !nextLab;
     if (nextLab) {
       $("btnNextLab").textContent = `Next: ${nextLab.name}`;
       $("btnNextLab").onclick = () => startLab(nextLab.id);
     }
+    $("btnAgain").hidden = daily; // one sprint a day
     $("btnAgain").className = nextLab ? "btn" : "btn btn-go";
-    $("btnAgain").onclick = () => (run.mode === "lab" ? startLab(run.lab) : startQuick());
-    $("btnCopy").onclick = () => copyScore(run, solved);
+    $("btnAgain").onclick = () => (lab ? startLab(run.lab) : run.mode === "survival" ? startSurvival() : begin("retry", run.results.map((r) => r.id)));
+    $("btnCopy").className = daily ? "btn btn-go" : "btn";
+    $("btnCopy").onclick = () => share(run, t);
     document.body.classList.remove("overdrive");
-    show("result", nextLab ? $("btnNextLab") : $("btnAgain"));
-    if (solved) sound("finish");
-    if (earned === 3) burst($("resultStars"), "#FFD24A");
+    show("result", nextLab ? $("btnNextLab") : daily ? $("btnCopy") : $("btnAgain"));
+    if (justPlayed && t.solved) sound("finish");
+    if (justPlayed && t.clean === t.total) burst($("resultRow"), "#FFD24A", 28);
   }
 
-  async function copyScore(run, solved) {
-    const squares = run.results.map((r) => ({ clean: "🟩", ok: "🟨", skip: "⬛" }[r.kind])).join("");
-    const name = run.mode === "lab" ? labById(run.lab).name : run.mode === "quick" ? "Quick play" : "Retry";
-    const text = `Debug the Lab: ${name}\n${squares} ${solved}/${run.ids.length}\n${run.score} points`;
+  function shareText(run, t) {
+    const squares = run.results.map((r) => (r.kind === "miss" ? "🟥" : "🟩"));
+    const rows = [];
+    while (squares.length) rows.push(squares.splice(0, 10).join(""));
+    const name = { daily: `Daily ${run.date}`, survival: "Survival", retry: "Retry" }[run.mode] || labById(run.lab).name;
+    const score = run.mode === "survival" ? `Survived ${t.solved}` : `${t.solved}/${t.total}`;
+    const link = location.protocol.startsWith("http") ? `\n${location.origin}${location.pathname}` : "";
+    return `Debug the Lab · ${name}\n${rows.join("\n")}\n${score} in ${clockText(run.ms)}${link}`;
+  }
+
+  async function share(run, t) {
+    const text = shareText(run, t);
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
       try { await navigator.share({ text }); return; } catch (err) { if (err.name === "AbortError") return; }
     }
@@ -701,7 +903,7 @@
       field.remove();
       $("btnCopy").focus();
     }
-    toast(ok ? "Score copied" : "Could not copy the score on this device");
+    toast(ok ? "Copied. Paste it anywhere" : "Could not copy on this device");
   }
 
   /* ---------- Home screen demo: one puzzle to try before playing ---------- */
@@ -729,7 +931,7 @@
         $("demoOut").className = "good";
         demoScope.set(0);
         burst($("demoScope"), "#4ADE94");
-        replay($("btnQuick"), "bump");
+        replay($("btnDaily"), "bump");
         sound("solve");
       };
       return b;
@@ -776,19 +978,16 @@
   /* ---------- Controls ---------- */
 
   $("btnHome").onclick = () => goHome();
-  $("btnQuick").onclick = startQuick;
-  $("btnResume").onclick = () => {
-    if (answered()) advance(); else renderPuzzle();
-  };
-  $("btnHint").onclick = hint;
-  $("btnScan").onclick = scan;
-  $("btnWhy").onclick = toggleWhy;
-  $("btnSkip").onclick = skip;
+  $("btnDaily").onclick = openDaily;
+  $("btnSurvival").onclick = startSurvival;
+  $("btnResume").onclick = resume;
+  for (const t of TOOLS) $(`tool-${t}`).onclick = () => useTool(t);
+  $("btnShip").onclick = ship;
   $("btnContinue").onclick = advance;
   $("btnMap").onclick = () => goHome();
   $("btnReset").onclick = reset;
   $("btnMotion").onclick = () => { save.calm = !isCalm(); syncSettings(); store(); };
-  $("btnSound").onclick = () => { save.muted = !save.muted; syncSettings(); store(); sound("hint"); };
+  $("btnSound").onclick = () => { save.muted = !save.muted; syncSettings(); store(); sound("tool"); };
   osCalm.addEventListener?.("change", syncSettings);
 
   document.addEventListener("keydown", (e) => {
@@ -796,8 +995,8 @@
     if (e.key === "Escape") return goHome();
     if (screen !== "game" || answered()) return;
     if (/^[1-9]$/.test(e.key)) $("code").querySelector(`[data-line="${e.key}"]`)?.click();
-    else if (e.key.toLowerCase() === "h") hint();
-    else if (e.key.toLowerCase() === "s") scan();
+    else if (e.key.toLowerCase() === "s") ship();
+    else if ("ctd".includes(e.key.toLowerCase())) useTool({ c: "log", t: "test", d: "duck" }[e.key.toLowerCase()]);
     else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       const rows = [...$("code").querySelectorAll("button:not(:disabled)")];
       if (!rows.length) return;

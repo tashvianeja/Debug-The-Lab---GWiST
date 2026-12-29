@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1118">
-<meta name="description" content="Find the broken line in short Python snippets. A game by GWiST, Plaksha University.">
+<meta name="description" content="Find the bug before the timer runs out, or ship the code if it has none. A game by GWiST, Plaksha University.">
 <title>Debug the Lab | GWiST, Plaksha University</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
@@ -41,11 +41,11 @@
   <section class="hero">
     <div class="hero-text">
       <h1>DEBUG <span>THE LAB</span></h1>
-      <div class="actions">
+      <div class="modes">
+        <button type="button" class="btn btn-go mode" id="btnDaily"><strong>Daily sprint</strong><span class="steps" id="dailyTiles" aria-hidden="true"></span></button>
+        <button type="button" class="btn mode" id="btnSurvival"><strong>Survival</strong><span class="hearts" id="survivalHearts" aria-hidden="true"></span><small id="survivalBest" hidden></small></button>
         <button type="button" class="btn" id="btnResume" hidden>Resume</button>
-        <button type="button" class="btn btn-go" id="btnQuick">Play</button>
       </div>
-      <p class="best" id="bestQuick" hidden></p>
     </div>
     <div class="console demo">
       <h3>Tap the broken line</h3>
@@ -72,6 +72,7 @@
 <main id="game" hidden>
   <div class="hud">
     <div class="steps" id="runSteps" role="img"></div>
+    <div class="health" id="health" hidden><span>Server health</span><span class="hearts" id="hearts" role="img"></span></div>
     <span class="charge-box" id="chargeBox"><span class="charge" id="charge" role="img"></span><b id="power"></b></span>
     <b class="score" id="score">0</b>
   </div>
@@ -85,32 +86,35 @@
       <div class="arena">
         <div class="scope-box" id="scopeBox">
           <canvas id="scope" aria-hidden="true"></canvas>
-          <span class="status" id="status" role="img"></span>
+          <b class="clock" id="clock" role="timer"></b>
+          <span class="status" id="status" aria-hidden="true"></span>
           <b class="pop" id="pop" aria-hidden="true"></b>
         </div>
         <dl class="io" id="io">
           <div class="io-call"><dt>Input</dt><dd id="ioCall"></dd></div>
           <div class="io-want"><dt>Expected</dt><dd id="ioWant"></dd></div>
-          <div class="io-got"><dt>Actual</dt><dd id="ioGot"></dd></div>
+          <div class="io-got"><dt>Received</dt><dd id="ioGot"></dd></div>
         </dl>
       </div>
-      <div class="time" id="time">
-        <div class="bar"><i id="timeFill"></i></div>
-        <span id="timeLabel"></span>
+      <div class="fuse" id="fuse" aria-hidden="true"><i></i><b></b></div>
+      <div class="report" id="report" hidden>
+        <p id="reportWhy"></p>
+        <div class="incident"><strong id="reportTitle"></strong><p id="reportText"></p></div>
       </div>
     </section>
 
     <section class="console" id="console">
-      <div class="console-head"><h3 id="task"></h3><button type="button" id="btnWhy" aria-expanded="false" aria-controls="say" hidden>Why?</button></div>
+      <h3 id="task"></h3>
       <div class="code" id="code" role="group" aria-labelledby="task"></div>
     </section>
 
     <div class="dock">
       <p class="say" id="say" aria-live="polite" hidden></p>
       <div class="tools" id="tools">
-        <button type="button" class="btn" id="btnHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11z"/></svg>Hint <small>&minus;30</small></button>
-        <button type="button" class="btn" id="btnScan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16"/></svg>Scan <small>&minus;30</small></button>
-        <button type="button" class="btn" id="btnSkip">Skip</button>
+        <button type="button" class="btn tool" id="tool-log" title="Show what each variable holds as the code runs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 18h8"/></svg><span>console.log()</span><b></b></button>
+        <button type="button" class="btn tool" id="tool-test" title="Run the example and show what came back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.4 2h12.2a1.5 1.5 0 0 0 1.4-2L14 9V3M7.5 15h9"/></svg><span>Unit Test</span><b></b></button>
+        <button type="button" class="btn tool" id="tool-duck" title="Dim half of the safe lines"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 11a4.5 4.5 0 1 0-4-4.5H5l2 3.5h2.5c0 2-1.5 2-3.5 2H3c0 5 3 8 8 8h2c5 0 8-3 8-8-2.5 1.5-5 1-8-1zM12.5 6.5h.01"/></svg><span>Rubber Duck</span><b></b></button>
+        <button type="button" class="btn btn-ship" id="btnShip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 3 5 7 4 12H8C7 10 8 6 12 3zM8 11l-4 4v3l4-2M16 11l4 4v3l-4-2M10 18l2 3 2-3M12 9h.01"/></svg><span>Ship to Prod</span></button>
       </div>
       <button type="button" class="btn btn-go" id="btnContinue" hidden></button>
     </div>
@@ -122,6 +126,7 @@
     <div id="resultStars"></div>
     <h2 id="resultTitle"></h2>
     <div class="steps" id="resultRow" role="img"></div>
+    <p class="result-time" id="resultTime"></p>
     <p class="big-score"><b id="resultScore"></b> <span id="resultRecord">New best</span></p>
     <p class="rank-up" id="rankUp" hidden></p>
     <div class="actions">
@@ -143,6 +148,7 @@
   <button type="button" id="btnReset">Reset progress</button>
 </footer>
 
+<div class="blast" aria-hidden="true"></div>
 <b class="over-text" id="overText" aria-hidden="true"></b>
 <p class="sr-only" id="live" aria-live="polite"></p>
 <div class="toast" id="toast" role="status"></div>

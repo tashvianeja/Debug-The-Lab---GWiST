@@ -3,15 +3,25 @@ const CONFIG = {
   // Paste the GWiST website address here. The footer link stays hidden while this is empty.
   websiteUrl: "",
 
-  puzzlesPerLab: 6,
+  puzzlesPerLab: 6,      // one or two of these are bluffs with no bug
+  dailyRounds: 5,
+  hearts: 3,
+  bluffChance: 0.25,     // in Survival
+  restockEvery: 5,       // Survival adds one of each lifeline after this many saves
+  lifelinesPerLab: 2,    // uses of each lifeline in a lab run. Daily and Survival start with 1
+
+  timer: {
+    seconds: 45,
+    bossSeconds: 75,
+    wrongTapSeconds: 10,
+    survivalCut: 1.5,    // seconds taken off the fuse each Survival round
+    survivalFloor: 0.45, // but never below this share of the full time
+  },
 
   scoring: {
     base: 100,
     bossBonus: 60,
-    speedBonus: 50,      // shrinks to 0 as the time bar empties
-    toolCost: 30,        // Hint and Scan
-    seconds: 30,
-    bossSeconds: 45,
+    speedBonus: 50,      // shrinks to 0 as the fuse burns
   },
 
   labs: [
@@ -27,6 +37,6 @@ const CONFIG = {
   // Rank by how many different puzzles you have solved.
   ranks: [
     [0, "Intern"], [10, "Junior debugger"], [30, "Debugger"],
-    [75, "Senior debugger"], [140, "Lead debugger"], [210, "Lab legend"],
+    [75, "Senior debugger"], [140, "Lead debugger"], [245, "Lab legend"],
   ],
 };
