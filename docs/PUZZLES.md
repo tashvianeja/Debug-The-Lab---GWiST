@@ -1,6 +1,6 @@
 # Puzzle list
 
-Spoilers: this lists the answer to all 210 puzzles. `scripts/build_puzzles.py` generates it.
+Spoilers: this lists the answer to all 245 puzzles. `scripts/build_puzzles.py` generates it.
 
 ## Basics
 
@@ -36,6 +36,11 @@ Spoilers: this lists the answer to all 210 puzzles. `scripts/build_puzzles.py` g
 | `e-basics-4` | Tip Jar | Swapped variables | 4 | `800.0` | `12.5` |
 | `e-basics-5` | Heat Check | Operator precedence | 4 | `57.6` | `32.0` |
 | `e-basics-6` | Last One Wins | Wrong assignment | 5 | `4` | `7` |
+| `ok-basics-1` | Even Steven | None, bluff: range() stop value | Ship it | `[0, 2, 4]` | `[0, 2, 4]` |
+| `ok-basics-2` | Last Digit | None, bluff: % instead of // | Ship it | `2` | `2` |
+| `ok-basics-3` | Box Office | None, bluff: // in a money function | Ship it | `(3, 2)` | `(3, 2)` |
+| `ok-basics-4` | Cold Start | None, bluff: Starts from nums[0] | Ship it | `-9` | `-9` |
+| `ok-basics-5` | Clock Math | None, bluff: Precedence of * and + | Ship it | `135` | `135` |
 
 ## Conditions
 
@@ -71,6 +76,11 @@ Spoilers: this lists the answer to all 210 puzzles. `scripts/build_puzzles.py` g
 | `e-cond-4` | Adult Cutoff | Missing edge case | 2 | `False` | `True` |
 | `e-cond-5` | Always Rejected | De Morgan's trap | 2 | `True` | `False` |
 | `e-cond-6` | Lost Tier | if vs elif | 5 | `'mid'` | `'pro'` |
+| `ok-conditions-1` | Night Shift | None, bluff: or with a time range | Ship it | `True` | `True` |
+| `ok-conditions-2` | Entry Pass | None, bluff: not on both sides | Ship it | `False` | `False` |
+| `ok-conditions-3` | Grade Ladder | None, bluff: Order of the branches | Ship it | `'A'` | `'A'` |
+| `ok-conditions-4` | Leap of Faith | None, bluff: Mixed and / or | Ship it | `False` | `False` |
+| `ok-conditions-5` | Free Ride | None, bluff: Two separate ifs | Ship it | `20` | `20` |
 
 ## Loops
 
@@ -106,6 +116,11 @@ Spoilers: this lists the answer to all 210 puzzles. `scripts/build_puzzles.py` g
 | `e-loops-4` | Missed Short Words | Mutating while looping | 4 | `['hi', 'lab']` | `['lab']` |
 | `e-loops-5` | Stopped at First Hit | Premature break | 6 | `2` | `8` |
 | `e-loops-6` | Growing Max | Stale outer variable | 3 | `[9, 9]` | `[9, 4]` |
+| `ok-loops-1` | First Responder | None, bluff: return inside the loop | Ship it | `-2` | `-2` |
+| `ok-loops-2` | Fresh Page | None, bluff: Reset inside the loop | Ship it | `[3, 5]` | `[3, 5]` |
+| `ok-loops-3` | Half Life | None, bluff: while loop that shrinks | Ship it | `3` | `3` |
+| `ok-loops-4` | Copycat | None, bluff: Removing while looping | Ship it | `[1]` | `[1]` |
+| `ok-loops-5` | Pair Up | None, bluff: len(nums) - 1 | Ship it | `2` | `2` |
 
 ## Strings and data
 
@@ -141,6 +156,11 @@ Spoilers: this lists the answer to all 210 puzzles. `scripts/build_puzzles.py` g
 | `e-str-4` | Exploded String | extend vs append | 3 | `['bag', 'c', 'a', 'p']` | `['bag', 'cap']` |
 | `e-str-5` | Sticky Hashtag | String immutability | 2 | `'#stem'` | `'stem'` |
 | `e-str-6` | Paper Chain | join separator | 2 | `'lab-set-e'` | `'lab/set-e'` |
+| `ok-strings-1` | Tail End | None, bluff: Negative slice | Ship it | `'ics'` | `'ics'` |
+| `ok-strings-2` | Head Count | None, bluff: get() with a default | Ship it | `{'hi': 2, 'yo': 1}` | `{'hi': 2, 'yo': 1}` |
+| `ok-strings-3` | Tidy Tag | None, bluff: Chained string calls | Ship it | `'#lab-day'` | `'#lab-day'` |
+| `ok-strings-4` | Mirror Mirror | None, bluff: Step of -1 | Ship it | `True` | `True` |
+| `ok-strings-5` | Full Basket | None, bluff: += with a list | Ship it | `['pen', 'ink', 'pad']` | `['pen', 'ink', 'pad']` |
 
 ## Algorithms
 
@@ -176,6 +196,11 @@ Spoilers: this lists the answer to all 210 puzzles. `scripts/build_puzzles.py` g
 | `e-algo-4` | Twin Dictionaries | Copy vs reference | 2 | `(21, 21)` | `(20, 21)` |
 | `e-algo-5` | Odd Couple | Two-pointer check | 3 | `True` | `False` |
 | `e-algo-6` | Unupdated Best | Comparison direction | 4 | `8` | `2` |
+| `ok-algorithms-1` | Phone Book | None, bluff: hi = len(nums) - 1 | Ship it | `3` | `3` |
+| `ok-algorithms-2` | Podium | None, bluff: Index 1 after sorting | Ship it | `70` | `70` |
+| `ok-algorithms-3` | Nesting Instinct | None, bluff: Recursion ending at 0 | Ship it | `10` | `10` |
+| `ok-algorithms-4` | Trading Places | None, bluff: Swap on one line | Ship it | `[1, 4, 5]` | `[1, 4, 5]` |
+| `ok-algorithms-5` | Close Encounter | None, bluff: lo < hi | Ship it | `False` | `False` |
 
 ## Numbers and ML
 
@@ -211,6 +236,11 @@ Spoilers: this lists the answer to all 210 puzzles. `scripts/build_puzzles.py` g
 | `e-ml-4` | Full-Dataset Mean | Data leakage | 3 | `48.0` | `3.0` |
 | `e-ml-5` | Zero Loss Club | SSE missing square | 3 | `0` | `8` |
 | `e-ml-6` | Long Odds | Wrong denominator | 3 | `0.25` | `0.2` |
+| `ok-ml-1` | Average Joe | None, bluff: sum / len | Ship it | `1.67` | `1.67` |
+| `ok-ml-2` | Downhill Run | None, bluff: Minus in the update | Ship it | `2.0` | `2.0` |
+| `ok-ml-3` | Level Field | None, bluff: hi - lo below | Ship it | `0.25` | `0.25` |
+| `ok-ml-4` | Train Only | None, bluff: Uses only part of the data | Ship it | `[-1.0, 1.0, 6.0]` | `[-1.0, 1.0, 6.0]` |
+| `ok-ml-5` | Hit Rate | None, bluff: tp + fn below | Ship it | `0.75` | `0.75` |
 
 ## Boss lab
 
@@ -246,3 +276,8 @@ Spoilers: this lists the answer to all 210 puzzles. `scripts/build_puzzles.py` g
 | `e-boss-4` | Split Case Tally | 2 bugs: case + overwrite | 4, 5 | `{'B': 1, 'b': 1}` | `{'b': 3}` |
 | `e-boss-5` | Inflated Weight | 2 bugs: sign + unscaled grad | 2, 3 | `2.8` | `1.6` |
 | `e-boss-6` | Bad Power Loop | 2 bugs: init + op | 2, 4 | `6` | `8` |
+| `ok-boss-1` | Clean Sweep | None, bluff: Two filters in a row | Ship it | `60.0` | `60.0` |
+| `ok-boss-2` | Diagonal Alley | None, bluff: Grid built with a loop | Ship it | `[[1, 0], [0, 1]]` | `[[1, 0], [0, 1]]` |
+| `ok-boss-3` | Golden Spiral | None, bluff: Two base cases | Ship it | `8` | `8` |
+| `ok-boss-4` | Coupon Season | None, bluff: >= with a discount | Ship it | `80.0` | `80.0` |
+| `ok-boss-5` | Case Closed | None, bluff: lower() and get() | Ship it | `{'a': 2, 'b': 1}` | `{'a': 2, 'b': 1}` |

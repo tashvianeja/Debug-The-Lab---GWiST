@@ -1,0 +1,211 @@
+# One incident report per buggy puzzle: the disaster you prevented or caused. Format: id | sentence
+basics-1 | Payroll skipped the last employee on every list, and Zoya now owns the office coffee machine as compensation.
+basics-2 | Every invoice multiplied out to zero and the shop briefly became a charity.
+basics-3 | The odd-even parking rule flipped and the whole city got towed, including the tow trucks.
+basics-4 | A student scored 125% and the university had to invent a grade above A+.
+basics-5 | The thermostat averaged 20 and 20 into 30, and the server room became a sauna.
+basics-6 | The high score table crowned the worst player, who has already printed business cards.
+cond-1 | The VIP rope let in everyone with a pulse, plus one very confident pigeon.
+cond-2 | The library lent books only to people who never returned them.
+cond-3 | Every top student got a C, and their parents formed a union.
+cond-4 | Twelve-year-olds paid adult prices and one demanded to see the manager's manager.
+cond-5 | The office alarm rang at 7 a.m. every Saturday until someone put it in the fridge.
+cond-6 | Gold medallists were handed silver and the national anthem had to be stopped halfway.
+loops-1 | The counter forgot everything it had seen, and so did the audit.
+loops-2 | One good apple passed the whole truck, and the fruit salad fought back.
+loops-3 | The rocket counted up forever and mission control went home for the weekend.
+loops-4 | The spam filter deleted every second scam, so the other prince still emailed.
+loops-5 | GPS stopped at the first Main Street it found, which was in another country.
+loops-6 | Each table paid for all the tables before it, and table 40 had to sell a car.
+str-1 | Airport codes lost a letter and 200 bags flew to somewhere called DE.
+str-2 | Everyone named in capitals vanished from the guest list, so the CEO ate outside.
+str-3 | The stock counter never got past 1 and the shop reordered 9,000 rubber chickens.
+str-4 | A shopping cart ended up inside a shopping cart and checkout asked for a forklift.
+str-5 | Usernames kept their invisible spaces and 4,000 people were told they don't exist.
+str-6 | Each group chat kept only its last member, who has been talking alone since Tuesday.
+algo-1 | The search never looked in the last drawer, which is where the passport was.
+algo-2 | The priority queue served the least urgent patient first: a man with a mild yawn.
+algo-3 | The forecast multiplied everything by zero and the board cancelled next year.
+algo-4 | Editing the draft also edited the signed contract, and the lawyers brought sleeping bags.
+algo-5 | The merge dropped the last passenger, who was the pilot.
+algo-6 | The app offered two cheapest flights and they were the same flight, twice the price.
+ml-1 | The model averaged in people who weren't there, like any good survey.
+ml-2 | Every rating rounded to zero stars and a five-star hotel now sells itself as rustic.
+ml-3 | Training went uphill and the model got a certificate in being worse.
+ml-4 | The model saw the exam beforehand, aced it, then failed at identifying a cat.
+ml-5 | Two huge errors cancelled out and the self-driving car parked perfectly, on average.
+ml-6 | The fraud detector graded its own homework and flagged the bank.
+boss-1 | The judges' trim cut the wrong scores and the gold went to a dog walking past.
+boss-2 | The leaderboard showed one player, the one in last place, with fireworks.
+boss-3 | The recommendation engine learned backwards and now sells umbrellas to fish.
+boss-4 | One light switch controlled every flat in the building except the one with the switch.
+boss-5 | A 20% discount became 80% and the sofas were gone in eleven seconds.
+boss-6 | The rabbit forecast was off by one generation, and the office now has rabbits.
+b-basics-1 | New Year's countdown stopped at 2 and the crowd is still waiting.
+b-basics-2 | The cheapest flight showed as free and 60,000 people packed for Iceland.
+b-basics-3 | A 5 by 5 room was billed as 10 tiles and the bathroom is now abstract art.
+b-basics-4 | The vending machine asked customers for change and some of them paid.
+b-basics-5 | The oven turned 68°F into 50°C and the wedding cake left the venue as soup.
+b-basics-6 | The till remembered only the last item, so a trolley of groceries cost one lime.
+b-cond-1 | Free coffee needed two miracles at once and the engineering floor went silent.
+b-cond-2 | The shop opened only at night and is now extremely popular with raccoons.
+b-cond-3 | The interview question failed in production and the interviewer had to apply for the job.
+b-cond-4 | The road sign said water at zero degrees and twelve cars performed ballet.
+b-cond-5 | Every score was invalid, so the talent show was won by the host.
+b-cond-6 | Big orders paid for shipping they were promised free, and a fridge was returned by catapult.
+b-loops-1 | The name tag printer sized everything for the last guest, and Bo's tag fits Bo alone.
+b-loops-2 | The safety check stopped at the first bolt, which was, to be fair, excellent.
+b-loops-3 | The lift chose floor zero forever and the tenants now know each other well.
+b-loops-4 | Half of the empty orders shipped anyway, as beautifully wrapped nothing.
+b-loops-5 | The donation total stopped at the first donor, who has asked for a statue.
+b-loops-6 | Every kitchen got every other kitchen's order and the city had soup for days.
+b-str-1 | Card receipts showed one digit instead of two and four million people share the number 4.
+b-str-2 | Customers who answered YES were counted as no, and 3,000 weddings are on hold.
+b-str-3 | Loyalty points reset with every purchase, so loyalty did too.
+b-str-4 | One cap was added to the cart as C, A and P, and all three were out of stock.
+b-str-5 | A space in the link broke the launch page and the only visitor was a web crawler.
+b-str-6 | A box of 500 identical pens was counted as one pen, and priced accordingly.
+b-algo-1 | The search always turned left, and has now been in the car park for three days.
+b-algo-2 | Asking for second place reshuffled the race, and the runners are furious.
+b-algo-3 | Every total gained a mystery rupee and the auditor has started seeing it in dreams.
+b-algo-4 | The backup changed with the original, which makes it more of a mirror.
+b-algo-5 | The check ran off the edge of the word and took the login page with it.
+b-algo-6 | Two passengers swapped seats and both ended up in 8B.
+b-ml-1 | Accuracy reached 400% and the model asked for equity.
+b-ml-2 | Every chance rounded to zero and the weather app stopped believing in rain.
+b-ml-3 | The model took one giant step and landed in a different dataset.
+b-ml-4 | One test question was in the study guide and the model has been smug ever since.
+b-ml-5 | Too high and too low averaged to perfect, and a bridge opened 3 metres on either side.
+b-ml-6 | The virus scanner bragged about its precision while the viruses held a party.
+b-boss-1 | The student who scored exactly 50 failed, and so did everyone's average.
+b-boss-2 | A trolley of three items was billed for the middle one, and shoppers now queue in threes.
+b-boss-3 | The autopilot corrected left by steering hard right, with enthusiasm.
+b-boss-4 | One outlier squashed every score to zero and the maths prize went to a billionaire's boat.
+b-boss-5 | The greeter bot ignored anyone who shouted hello, then ignored everyone.
+b-boss-6 | Storage was sized by adding instead of multiplying and ran out during the ribbon cutting.
+c-basics-1 | The lottery drew from zero and the winning ticket was one that nobody can buy.
+c-basics-2 | The turnstile counted a ghost, and security has given it a badge.
+c-basics-3 | Half of a seven-person team was three, and nobody will say who was left out.
+c-basics-4 | The train was reported at 0.02 km/h and passengers got out to walk.
+c-basics-5 | The fence covered three sides and the sheep have opened a café.
+c-basics-6 | Tax was subtracted, and the finance minister rang to ask how.
+c-cond-1 | Being 19 was enough to drive, and a go-kart is now on the motorway.
+c-cond-2 | The full warehouse was reported empty and received a second warehouse.
+c-cond-3 | The biggest buyers got the smallest discount and answered in capital letters.
+c-cond-4 | Everyone on exactly 40 had to resit, and the invigilator resigned.
+c-cond-5 | The calendar invented a day in 1900 and historians are asking what happened on it.
+c-cond-6 | A 38 degree day was labelled mild and the marathon went ahead in wool.
+c-loops-1 | The odds calculator thought four horses can finish only four ways, and the bookmaker moved abroad.
+c-loops-2 | The smoke detector counted to one and called it a day.
+c-loops-3 | The resize job doubled the photo each time and it is now visible from orbit.
+c-loops-4 | One negative balance slipped through and a customer now owes the bank a bank.
+c-loops-5 | The last item always scanned free, so everyone started buying the TV last.
+c-loops-6 | Every review was scored with the previous review's anger, and a bakery got one star for being near a gym.
+c-str-1 | Undo did nothing at all, and the CEO's draft resignation went out at 4 p.m.
+c-str-2 | Files in capitals were rejected, along with the entire legal department.
+c-str-3 | Each shelf kept only the last book, and the library is now very tidy.
+c-str-4 | The spaces vanished and the sign now reads NOWHERETOPARK.
+c-str-5 | The evacuation alert was sent in lowercase and 600 people thought it was a suggestion.
+c-str-6 | The till added up the product codes, and a banana cost 4,011.
+c-algo-1 | The lookup asked the same question forever, like a toddler with server access.
+c-algo-2 | The trophy went to last place, who gave a surprisingly good speech.
+c-algo-3 | An extra rupee crept into every total and has now bought a small yacht.
+c-algo-4 | Booking one seat booked the whole column, and someone has a very private cinema.
+c-algo-5 | The duplicate detector flagged everyone, including the only employee.
+c-algo-6 | The app looked for person number 9 in a group of 3 and fell over.
+c-ml-1 | The study sounded more certain than it was, so it went viral.
+c-ml-2 | The model's score rounded to zero and it was let go without notice.
+c-ml-3 | The loss climbed all night and the GPU bill climbed with it.
+c-ml-4 | The model predicted the price using the price, and the investors loved it.
+c-ml-5 | The volume slider reached halfway at a quarter and a yoga class got heavy metal.
+c-ml-6 | The chances added up to 133% and the weather app forecast extra weather.
+c-boss-1 | The record board accepted only scores below 100 and then kept the lowest.
+c-boss-2 | The odd-numbered houses got everyone's post, but only the last letter.
+c-boss-3 | The errors cancelled out so well that the model won an award for doing nothing.
+c-boss-4 | The survey counted Anna and ANNA as rivals and gave them one vote each.
+c-boss-5 | The bonus was subtracted, and the top salesperson now sells against us.
+c-boss-6 | One rich outlier flattened the chart and everyone else was reported as furniture.
+d-basics-1 | The top three finalists were two, and the bronze medal is still in a drawer.
+d-basics-2 | A mystery 10 was added to every bill and the café called it ambience.
+d-basics-3 | Fifteen was declared not a multiple of five, and a maths teacher drove to the office.
+d-basics-4 | The ship was calculated to be lighter than air and was filed under aircraft.
+d-basics-5 | Three friends split the bill and one paid for everyone, plus a third.
+d-basics-6 | A small bonus was multiplied and one intern outearned the CFO.
+d-cond-1 | Weekends were cancelled because no day is both Saturday and Sunday.
+d-cond-2 | Only locked files could be edited, so the interns rewrote the constitution.
+d-cond-3 | Yearly customers got the starter plan, and starter-level patience to match.
+d-cond-4 | Five-year-olds were charged entry and one paid in stickers.
+d-cond-5 | An empty bank account was reported as positive, which was kind of it.
+d-cond-6 | The battery said OK at 95% and the owner stayed on the charger for a week.
+d-loops-1 | The word counter forgot every word but the last, and so the novel qualified as a tweet.
+d-loops-2 | The search gave up after one drawer, and the keys were in the second.
+d-loops-3 | The progress bar went backwards until it arrived in 1970.
+d-loops-4 | Half the expired yoghurt stayed on the shelf and developed opinions.
+d-loops-5 | Only the first emergency got through, and the second one was the building.
+d-loops-6 | Each team inherited the last team's budget, and design now owns a helicopter.
+d-str-1 | Every seat was sold on a flight meant to be half empty, and the armrest war began.
+d-str-2 | Plaksha was not found under P, so the open day was held at an unrelated pizzeria.
+d-str-3 | The petition counted 40,000 signatures as one very motivated person.
+d-str-4 | The tags were filed inside a tag, inside a drawer labelled misc.
+d-str-5 | One person signed up four times with four spacings of the same email and won the raffle.
+d-str-6 | The spreadsheet arrived as one enormous cell, and finance printed it.
+d-algo-1 | The first name on every list couldn't log in, and Aarav has had enough.
+d-algo-2 | The median house price was whichever house replied first.
+d-algo-3 | The guest count included one extra guest, who ate everything.
+d-algo-4 | Deleting a photo from the copy deleted the wedding.
+d-algo-5 | The first complaint of the day was never counted, so the complainer now arrives second.
+d-algo-6 | The poster was sized for the shortest name and the headliner is billed as Rob.
+d-ml-1 | Sleeping sensors were counted as freezing, and the zoo sent coats to the lizards.
+d-ml-2 | The learning rate hit zero and the model stopped trying, like the rest of us in December.
+d-ml-3 | The weights only went up and the model now needs its own building.
+d-ml-4 | One test value moved the average by 100 and the smart scale called everyone a feather.
+d-ml-5 | The delivery app added up all the delays and promised pizza next spring.
+d-ml-6 | A good model scored half and the bad one got the job.
+d-boss-1 | The zeroes were counted twice as nothing and the bonus pool dried up.
+d-boss-2 | The secret code came out as one letter, and it was not a hard one to guess.
+d-boss-3 | The coupon raised the price, and customers paid extra to stop using it.
+d-boss-4 | Misses on both sides cancelled out and the archery robot was declared safe.
+d-boss-5 | Python and python were filed as different snakes, and the zoo has questions.
+d-boss-6 | The step size rounded to nothing and training ran for nine days in one spot.
+e-basics-1 | The advent calendar shipped without the 24th and children have retained counsel.
+e-basics-2 | Interest multiplied from zero and the savings app went viral for the wrong reasons.
+e-basics-3 | Nine people could not be split into threes, and the escape room is still locked.
+e-basics-4 | A 25 rupee tip became 800% and the waiter has retired.
+e-basics-5 | Freezing was reported as 57°F and people went swimming in January.
+e-basics-6 | The fundraiser total showed only the last coin in the tin.
+e-cond-1 | The alarm rang only if it was too hot and too cold at once, and it never rang.
+e-cond-2 | Phones begged for a charger at 90% and died politely at 3%.
+e-cond-3 | First place got bronze and walked off with the podium.
+e-cond-4 | Everyone turning 18 on election day was told to come back older.
+e-cond-5 | The admin was told they weren't the admin, by the system they administer.
+e-cond-6 | Pro players were placed with beginners and a nine-year-old cried, then the pro did.
+e-loops-1 | The password checker saw one digit at most, so everyone's password is now password1.
+e-loops-2 | Quality control approved the first cookie, and the second was a coaster.
+e-loops-3 | The zip tool made the file bigger until the cloud asked it to stop.
+e-loops-4 | The profanity filter skipped every second word, which made it sound worse.
+e-loops-5 | The app showed the first message as the latest, and a couple broke up twice.
+e-loops-6 | Every city reported the record high of the city before, and Oslo sold out of sunscreen.
+e-str-1 | Initials came out as one letter and all 90 Priyas share a locker.
+e-str-2 | The search missed anything in capitals, which is how the DANGER sign was lost.
+e-str-3 | Every candidate got exactly one vote and the election was called very fair.
+e-str-4 | One item was packed as three letters, and customs opened all of them.
+e-str-5 | Nothing trended for a week because every tag was a hashtag hashtag.
+e-str-6 | The file path used a dash and the quarterly report was saved to nowhere.
+e-algo-1 | The last house on every street got no post, and has started a blog about it.
+e-algo-2 | The runner-up prize went to second-to-last, who framed it.
+e-algo-3 | The countdown went past one to zero and the oven door opened early.
+e-algo-4 | Aging the copy aged the customer, and her passport has questions.
+e-algo-5 | One sock was matched with itself and sold as a pair.
+e-algo-6 | The price tracker found the highest price every time and called it a deal.
+e-ml-1 | Precision came out at 400% and marketing had it on a billboard by noon.
+e-ml-2 | The decimals fell off and so did the wheels of the bike-share budget.
+e-ml-3 | The model walked away from the answer with great confidence and a head start.
+e-ml-4 | The forecast included tomorrow, and the hedge fund would like a word.
+e-ml-5 | Big mistakes added up to zero, and the drone delivered to the pond.
+e-ml-6 | The error rate looked worse than it was and a working lift was replaced with stairs.
+e-boss-1 | The top two songs were one song, and it was the hold music.
+e-boss-2 | The fuel gauge read zero all day and the airline bought a petrol station.
+e-boss-3 | Only one day of the week got billed, and customers moved in on the others.
+e-boss-4 | B and b fought for the same shelf, and the librarian took a long lunch.
+e-boss-5 | The batch pulled four times too hard in the wrong direction and the crane is now a sculpture.
+e-boss-6 | Two to the power of three came out as six, and the last two chessboards are missing rice.

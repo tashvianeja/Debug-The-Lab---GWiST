@@ -23,10 +23,15 @@ for used in sorted(set(re.findall(r'\$\("([A-Za-z]+)"\)', game))):
         issues.append(f"game.js uses #{used}, which is not in index.html")
 
 # js/puzzles.js matches the verified sources.
-pool = json.loads(re.search(r"const PUZZLES = (\{.*\});", read("js/puzzles.js"), re.S).group(1))
+data = read("js/puzzles.js")
+pool = json.loads(re.search(r"const PUZZLES = (\{.*?\n\});", data, re.S).group(1))
+for lab, items in json.loads(re.search(r"const CLEAN = (\{.*?\n\});", data, re.S).group(1)).items():
+    if any(p["bugLines"] or p["actual"] != p["expected"] for p in items):
+        issues.append(f"{lab}: a bluff round has a bug")
+    pool[lab] = pool[lab] + items
 built = {p["id"]: p for items in pool.values() for p in items}
 source = {}
-for name in ["verified_puzzles", "verified_set_b", "verified_set_c", "verified_set_d", "verified_set_e"]:
+for name in ["verified_puzzles", "verified_set_b", "verified_set_c", "verified_set_d", "verified_set_e", "verified_clean"]:
     for p in json.loads(read(f"scripts/{name}.json")):
         source[p["id"]] = p
 if sum(map(len, pool.values())) != len(built):
@@ -36,9 +41,11 @@ if set(built) != set(source):
 for lab, items in pool.items():
     for p in items:
         src = source.get(p["id"], {})
-        if any(p[k] != src.get(k) for k in ("title", "lines", "bugLines", "input", "expected", "actual", "hint", "explanation")):
+        if any(p[k] != src.get(k) for k in ("title", "lines", "bugLines", "input", "expected", "actual", "explanation")):
             issues.append(f"{p['id']} is out of date. Run build_puzzles.py")
-        if len(p["bugLines"]) != (2 if lab == "boss" else 1):
+        if not p["incident"] or not p["log"]:
+            issues.append(f"{p['id']}: no incident report or no console.log values")
+        if p["bugLines"] and len(p["bugLines"]) != (2 if lab == "boss" else 1):
             issues.append(f"{p['id']}: wrong number of bug lines")
 
 node = shutil.which("node")
