@@ -1,0 +1,1074 @@
+[
+  {
+    "level": 0,
+    "id": "d-basics-1",
+    "title": "Off by One Slice",
+    "concept": "Off-by-one",
+    "lines": [
+      "def first_k(nums, k):",
+      "    return nums[:k - 1]"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    return nums[:k]"
+    },
+    "call": "first_k([10, 20, 30, 40], 3)",
+    "input": "first_k([10, 20, 30, 40], k=3)",
+    "expected": "[10, 20, 30]",
+    "actual": "[10, 20]",
+    "hint": "Remember that Python slices exclude the stop index.",
+    "explanation": "nums[:k - 1] returns only k - 1 items. Use nums[:k] to take exactly k items.",
+    "fix": "return nums[:k]"
+  },
+  {
+    "level": 0,
+    "id": "d-basics-2",
+    "title": "Extra Dollar Start",
+    "concept": "Wrong initialisation",
+    "lines": [
+      "def total_bill(items):",
+      "    bill = 10",
+      "    for price in items:",
+      "        bill += price",
+      "    return bill"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    bill = 0"
+    },
+    "call": "total_bill([15, 25])",
+    "input": "total_bill([15, 25])",
+    "expected": "40",
+    "actual": "50",
+    "hint": "Check the starting balance before any items are added.",
+    "explanation": "bill starts at 10 instead of 0, adding an extra 10 to every order. Initialize bill = 0.",
+    "fix": "bill = 0"
+  },
+  {
+    "level": 0,
+    "id": "d-basics-3",
+    "title": "Remainder Mix-up",
+    "concept": "Wrong operator",
+    "lines": [
+      "def is_multiple_of_5(n):",
+      "    return (n // 5) == 0"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    return (n % 5) == 0"
+    },
+    "call": "is_multiple_of_5(15)",
+    "input": "is_multiple_of_5(15)",
+    "expected": "True",
+    "actual": "False",
+    "hint": "Which operator checks what is left over after dividing?",
+    "explanation": "n // 5 is 3 (the quotient), not 0. Use modulo % to check n % 5 == 0.",
+    "fix": "return (n % 5) == 0"
+  },
+  {
+    "level": 0,
+    "id": "d-basics-4",
+    "title": "Inverted Ratio",
+    "concept": "Swapped variables",
+    "lines": [
+      "def density(mass, volume):",
+      "    return round(volume / mass, 2)"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    return round(mass / volume, 2)"
+    },
+    "call": "density(20, 4)",
+    "input": "density(mass=20, volume=4)",
+    "expected": "5.0",
+    "actual": "0.2",
+    "hint": "Density is mass divided by volume.",
+    "explanation": "The numerator and denominator are swapped. Compute mass / volume.",
+    "fix": "return round(mass / volume, 2)"
+  },
+  {
+    "level": 0,
+    "id": "d-basics-5",
+    "title": "Unbracketed Mean",
+    "concept": "Operator precedence",
+    "lines": [
+      "def mean_three(a, b, c):",
+      "    return round(a + b + c / 3, 2)"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    return round((a + b + c) / 3, 2)"
+    },
+    "call": "mean_three(3, 6, 9)",
+    "input": "mean_three(3, 6, 9)",
+    "expected": "6.0",
+    "actual": "12.0",
+    "hint": "Only one variable is currently being divided by 3.",
+    "explanation": "Division runs before addition, so only c is divided by 3. Wrap (a + b + c) in parentheses.",
+    "fix": "return round((a + b + c) / 3, 2)"
+  },
+  {
+    "level": 0,
+    "id": "d-basics-6",
+    "title": "Losing Score",
+    "concept": "Wrong operator",
+    "lines": [
+      "def bonus_points(base, extra):",
+      "    return base * extra"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    return base + extra"
+    },
+    "call": "bonus_points(10, 5)",
+    "input": "bonus_points(base=10, extra=5)",
+    "expected": "15",
+    "actual": "50",
+    "hint": "Should bonus points be added or multiplied?",
+    "explanation": "base * extra multiplies instead of adding. Use base + extra.",
+    "fix": "return base + extra"
+  },
+  {
+    "level": 1,
+    "id": "d-cond-1",
+    "title": "Weekend Check",
+    "concept": "and / or mix-up",
+    "lines": [
+      "def is_weekend(day):",
+      "    if day == 'Sat' and day == 'Sun':",
+      "        return True",
+      "    return False"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    if day == 'Sat' or day == 'Sun':"
+    },
+    "call": "is_weekend('Sun')",
+    "input": "is_weekend('Sun')",
+    "expected": "True",
+    "actual": "False",
+    "hint": "Can a single day string equal two different values at once?",
+    "explanation": "A day cannot be both 'Sat' and 'Sun' simultaneously. Use 'or'.",
+    "fix": "if day == 'Sat' or day == 'Sun':"
+  },
+  {
+    "level": 1,
+    "id": "d-cond-2",
+    "title": "Reversed Lock",
+    "concept": "Inverted condition",
+    "lines": [
+      "def can_edit(is_locked):",
+      "    if is_locked:",
+      "        return True",
+      "    return False"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    if not is_locked:"
+    },
+    "call": "can_edit(True)",
+    "input": "can_edit(is_locked=True)",
+    "expected": "False",
+    "actual": "True",
+    "hint": "Should editing be allowed when the file is locked?",
+    "explanation": "The condition allows editing when locked. Check 'if not is_locked:'.",
+    "fix": "if not is_locked:"
+  },
+  {
+    "level": 1,
+    "id": "d-cond-3",
+    "title": "Hidden Premium",
+    "concept": "Branch ordering",
+    "lines": [
+      "def plan_name(months):",
+      "    if months >= 1:",
+      "        return 'starter'",
+      "    elif months >= 12:",
+      "        return 'annual'",
+      "    return 'trial'"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    if months >= 12:",
+      "3": "        return 'annual'",
+      "4": "    elif months >= 1:",
+      "5": "        return 'starter'"
+    },
+    "call": "plan_name(12)",
+    "input": "plan_name(12)",
+    "expected": "'annual'",
+    "actual": "'starter'",
+    "hint": "Which branch intercepts 12 before the annual check?",
+    "explanation": "12 >= 1 matches first and returns 'starter'. Put the higher threshold (>= 12) before >= 1.",
+    "fix": "if months >= 12: return 'annual'  # check before >= 1"
+  },
+  {
+    "level": 1,
+    "id": "d-cond-4",
+    "title": "Free Age Limit",
+    "concept": "Missing edge case",
+    "lines": [
+      "def museum_fee(age):",
+      "    if age < 5:",
+      "        return 0",
+      "    return 150"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    if age <= 5:"
+    },
+    "call": "museum_fee(5)",
+    "input": "museum_fee(5)  # ages 5 and under are free",
+    "expected": "0",
+    "actual": "150",
+    "hint": "Check the exact boundary at age 5.",
+    "explanation": "age < 5 excludes 5-year-olds. Use age <= 5 to include the boundary.",
+    "fix": "if age <= 5:"
+  },
+  {
+    "level": 1,
+    "id": "d-cond-5",
+    "title": "Always Positive",
+    "concept": "Zero edge case",
+    "lines": [
+      "def sign_label(n):",
+      "    if n >= 0:",
+      "        return 'positive'",
+      "    return 'negative'"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    if n > 0:\n        return 'positive'\n    elif n == 0:\n        return 'zero'"
+    },
+    "call": "sign_label(0)",
+    "input": "sign_label(0)",
+    "expected": "'zero'",
+    "actual": "'positive'",
+    "hint": "What happens when n is neither positive nor negative?",
+    "explanation": "n >= 0 lumps 0 in with positive numbers. Check n > 0 and add an explicit branch for n == 0.",
+    "fix": "if n > 0: return 'positive'\nelif n == 0: return 'zero'"
+  },
+  {
+    "level": 1,
+    "id": "d-cond-6",
+    "title": "Clobbered Status",
+    "concept": "if vs elif",
+    "lines": [
+      "def battery_status(pct):",
+      "    msg = 'low'",
+      "    if pct >= 80:",
+      "        msg = 'full'",
+      "    if pct >= 20:",
+      "        msg = 'ok'",
+      "    return msg"
+    ],
+    "bugLines": [
+      5
+    ],
+    "fixed": {
+      "5": "    elif pct >= 20:"
+    },
+    "call": "battery_status(95)",
+    "input": "battery_status(95)",
+    "expected": "'full'",
+    "actual": "'ok'",
+    "hint": "Watch whether line 5 overwrites line 4.",
+    "explanation": "Because line 5 is a separate 'if', 95 >= 20 overwrites 'full' with 'ok'. Use 'elif'.",
+    "fix": "elif pct >= 20:"
+  },
+  {
+    "level": 2,
+    "id": "d-loops-1",
+    "title": "Wiped Tally",
+    "concept": "Accumulator reset",
+    "lines": [
+      "def count_spaces(text):",
+      "    for ch in text:",
+      "        spaces = 0",
+      "        if ch == ' ':",
+      "            spaces += 1",
+      "    return spaces"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "2": "    spaces = 0\n    for ch in text:",
+      "3": ""
+    },
+    "call": "count_spaces('a b c ')",
+    "input": "count_spaces('a b c ')",
+    "expected": "3",
+    "actual": "1",
+    "hint": "Check whether spaces keeps its count between letters.",
+    "explanation": "spaces = 0 resets every iteration, so only the trailing space is counted. Move spaces = 0 above the loop.",
+    "fix": "spaces = 0  # before the loop"
+  },
+  {
+    "level": 2,
+    "id": "d-loops-2",
+    "title": "First Item Only",
+    "concept": "Early return",
+    "lines": [
+      "def any_even(nums):",
+      "    for x in nums:",
+      "        if x % 2 == 0:",
+      "            return True",
+      "        return False"
+    ],
+    "bugLines": [
+      5
+    ],
+    "fixed": {
+      "5": "    return False"
+    },
+    "call": "any_even([3, 8, 5])",
+    "input": "any_even([3, 8, 5])",
+    "expected": "True",
+    "actual": "False",
+    "hint": "Check the indentation of return False.",
+    "explanation": "return False is inside the loop, stopping after checking 3 before ever reaching 8. Unindent it.",
+    "fix": "    return False  # after the loop"
+  },
+  {
+    "level": 2,
+    "id": "d-loops-3",
+    "title": "Frozen Counter",
+    "concept": "Infinite loop",
+    "lines": [
+      "def count_up(limit):",
+      "    i = 0",
+      "    while i < limit:",
+      "        i -= 1",
+      "    return i"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "        i += 1"
+    },
+    "call": "count_up(4)",
+    "input": "count_up(4)",
+    "expected": "4",
+    "actual": "Infinite loop (i goes negative)",
+    "hint": "Is i moving toward limit or away from it?",
+    "explanation": "i -= 1 moves downward forever so i < limit stays True. Use i += 1.",
+    "fix": "i += 1",
+    "infiniteGuard": true
+  },
+  {
+    "level": 2,
+    "id": "d-loops-4",
+    "title": "Skipped Odds",
+    "concept": "Mutating while looping",
+    "lines": [
+      "def remove_odds(nums):",
+      "    for x in nums:",
+      "        if x % 2 == 1:",
+      "            nums.remove(x)",
+      "    return nums"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "2": "    return [x for x in nums if x % 2 == 0]",
+      "3": "",
+      "4": "",
+      "5": ""
+    },
+    "call": "remove_odds([1, 3, 2])",
+    "input": "remove_odds([1, 3, 2])",
+    "expected": "[2]",
+    "actual": "[3, 2]",
+    "hint": "Deleting an element shifts the remaining elements left during iteration.",
+    "explanation": "Removing 1 shifts 3 into index 0, so the loop skips straight to 2. Filter into a new list instead.",
+    "fix": "return [x for x in nums if x % 2 == 0]"
+  },
+  {
+    "level": 2,
+    "id": "d-loops-5",
+    "title": "Stopped Too Soon",
+    "concept": "Premature break",
+    "lines": [
+      "def collect_big(nums):",
+      "    out = []",
+      "    for x in nums:",
+      "        if x >= 10:",
+      "            out.append(x)",
+      "            break",
+      "    return out"
+    ],
+    "bugLines": [
+      6
+    ],
+    "fixed": {
+      "6": ""
+    },
+    "call": "collect_big([5, 12, 20])",
+    "input": "collect_big([5, 12, 20])",
+    "expected": "[12, 20]",
+    "actual": "[12]",
+    "hint": "Should the loop exit after the first match?",
+    "explanation": "break halts after appending 12, missing 20. Remove break.",
+    "fix": "# remove break"
+  },
+  {
+    "level": 2,
+    "id": "d-loops-6",
+    "title": "Running Group Sum",
+    "concept": "Stale outer accumulator",
+    "lines": [
+      "def group_totals(groups):",
+      "    totals = []",
+      "    s = 0",
+      "    for g in groups:",
+      "        for x in g:",
+      "            s += x",
+      "        totals.append(s)",
+      "    return totals"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "",
+      "4": "    for g in groups:\n        s = 0"
+    },
+    "call": "group_totals([[2, 3], [4]])",
+    "input": "group_totals([[2, 3], [4]])",
+    "expected": "[5, 4]",
+    "actual": "[5, 9]",
+    "hint": "Should s reset at the start of every group?",
+    "explanation": "s = 0 is outside the outer loop, so the second group keeps adding onto 5. Reset s = 0 inside 'for g in groups:'.",
+    "fix": "for g in groups:\n    s = 0"
+  },
+  {
+    "level": 3,
+    "id": "d-str-1",
+    "title": "Every Other Missed",
+    "concept": "Slice step",
+    "lines": [
+      "def every_second(word):",
+      "    return word[::1]"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    return word[::2]"
+    },
+    "call": "every_second('abcdef')",
+    "input": "every_second('abcdef')",
+    "expected": "'ace'",
+    "actual": "'abcdef'",
+    "hint": "Check the step size in the slice.",
+    "explanation": "A step of 1 takes every character. Use word[::2] to skip every other character.",
+    "fix": "return word[::2]"
+  },
+  {
+    "level": 3,
+    "id": "d-str-2",
+    "title": "Capitalized Check",
+    "concept": "Case sensitivity",
+    "lines": [
+      "def starts_with_p(name):",
+      "    return name.startswith('p')"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    return name.lower().startswith('p')"
+    },
+    "call": "starts_with_p('Plaksha')",
+    "input": "starts_with_p('Plaksha')  # case-insensitive",
+    "expected": "True",
+    "actual": "False",
+    "hint": "Compare uppercase 'P' with lowercase 'p'.",
+    "explanation": "startswith('p') fails on 'Plaksha' because of casing. Lowercase first: name.lower().startswith('p').",
+    "fix": "return name.lower().startswith('p')"
+  },
+  {
+    "level": 3,
+    "id": "d-str-3",
+    "title": "Overwritten Count",
+    "concept": "Dict overwrite",
+    "lines": [
+      "def word_freq(words):",
+      "    freq = {}",
+      "    for w in words:",
+      "        freq[w] = 1",
+      "    return freq"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "        freq[w] = freq.get(w, 0) + 1"
+    },
+    "call": "word_freq(['lab', 'lab', 'bug'])",
+    "input": "word_freq(['lab', 'lab', 'bug'])",
+    "expected": "{'lab': 2, 'bug': 1}",
+    "actual": "{'lab': 1, 'bug': 1}",
+    "hint": "What happens the second time 'lab' appears?",
+    "explanation": "freq[w] = 1 resets the count every time. Increment with freq.get(w, 0) + 1.",
+    "fix": "freq[w] = freq.get(w, 0) + 1"
+  },
+  {
+    "level": 3,
+    "id": "d-str-4",
+    "title": "Nested Tag List",
+    "concept": "append vs extend",
+    "lines": [
+      "def add_tags(tags, extra):",
+      "    out = list(tags)",
+      "    out.append(extra)",
+      "    return out"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    out.extend(extra)"
+    },
+    "call": "add_tags(['py'], ['ml', 'ai'])",
+    "input": "add_tags(['py'], ['ml', 'ai'])",
+    "expected": "['py', 'ml', 'ai']",
+    "actual": "['py', ['ml', 'ai']]",
+    "hint": "Compare adding a list as one element vs adding its items.",
+    "explanation": "append() inserts the list itself as a nested element. Use extend(extra) to flatten its elements in.",
+    "fix": "out.extend(extra)"
+  },
+  {
+    "level": 3,
+    "id": "d-str-5",
+    "title": "Untrimmed Email",
+    "concept": "String immutability",
+    "lines": [
+      "def norm_email(addr):",
+      "    addr.strip().lower()",
+      "    return addr"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    addr = addr.strip().lower()"
+    },
+    "call": "norm_email('  A@B.EDU  ')",
+    "input": "norm_email('  A@B.EDU  ')",
+    "expected": "'a@b.edu'",
+    "actual": "'  A@B.EDU  '",
+    "hint": "Strings never mutate in place in Python.",
+    "explanation": "The cleaned string returned by strip().lower() was discarded. Assign it back to addr.",
+    "fix": "addr = addr.strip().lower()"
+  },
+  {
+    "level": 3,
+    "id": "d-str-6",
+    "title": "Split on Wrong Char",
+    "concept": "Wrong delimiter",
+    "lines": [
+      "def csv_parts(line):",
+      "    return line.split(' ')"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    return line.split(',')"
+    },
+    "call": "csv_parts('a,b,c')",
+    "input": "csv_parts('a,b,c')",
+    "expected": "['a', 'b', 'c']",
+    "actual": "['a,b,c']",
+    "hint": "What character separates values in 'a,b,c'?",
+    "explanation": "Splitting on space finds no spaces and returns the whole string. Split on ','.",
+    "fix": "return line.split(',')"
+  },
+  {
+    "level": 4,
+    "id": "d-algo-1",
+    "title": "Skipped Index Zero",
+    "concept": "Binary search bound",
+    "lines": [
+      "def bsearch(nums, target):",
+      "    lo, hi = 1, len(nums) - 1",
+      "    while lo <= hi:",
+      "        mid = (lo + hi) // 2",
+      "        if nums[mid] == target:",
+      "            return mid",
+      "        elif nums[mid] < target:",
+      "            lo = mid + 1",
+      "        else:",
+      "            hi = mid - 1",
+      "    return -1"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    lo, hi = 0, len(nums) - 1"
+    },
+    "call": "bsearch([2, 5, 8], 2)",
+    "input": "bsearch([2, 5, 8], 2)",
+    "expected": "0",
+    "actual": "-1",
+    "hint": "Check the initial search range.",
+    "explanation": "lo starts at 1, completely ignoring index 0 where 2 lives. Initialize lo = 0.",
+    "fix": "lo, hi = 0, len(nums) - 1"
+  },
+  {
+    "level": 4,
+    "id": "d-algo-2",
+    "title": "Reversed Median",
+    "concept": "Sorting missing",
+    "lines": [
+      "def median_three(nums):",
+      "    return nums[1]"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    return sorted(nums)[1]"
+    },
+    "call": "median_three([9, 1, 5])",
+    "input": "median_three([9, 1, 5])",
+    "expected": "5",
+    "actual": "1",
+    "hint": "Is the middle position guaranteed to be the median?",
+    "explanation": "The input is unsorted, so nums[1] is 1 instead of the median 5. Sort first with sorted(nums)[1].",
+    "fix": "return sorted(nums)[1]"
+  },
+  {
+    "level": 4,
+    "id": "d-algo-3",
+    "title": "Bad List Sum Base",
+    "concept": "Recursion base case",
+    "lines": [
+      "def rec_len(items):",
+      "    if not items:",
+      "        return 1",
+      "    return 1 + rec_len(items[1:])"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "        return 0"
+    },
+    "call": "rec_len(['a', 'b'])",
+    "input": "rec_len(['a', 'b'])",
+    "expected": "2",
+    "actual": "3",
+    "hint": "What is the length of an empty list?",
+    "explanation": "An empty list has length 0, not 1. Returning 1 inflates every answer by 1.",
+    "fix": "return 0"
+  },
+  {
+    "level": 4,
+    "id": "d-algo-4",
+    "title": "Leaked Backup",
+    "concept": "Copy vs reference",
+    "lines": [
+      "def edit_copy(data):",
+      "    backup = data",
+      "    backup.pop()",
+      "    return data, backup"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    backup = data.copy()"
+    },
+    "call": "edit_copy([1, 2, 3])",
+    "input": "edit_copy([1, 2, 3])",
+    "expected": "([1, 2, 3], [1, 2])",
+    "actual": "([1, 2], [1, 2])",
+    "hint": "Are data and backup two separate lists?",
+    "explanation": "backup = data creates an alias to the same list, so pop() alters both. Use data.copy().",
+    "fix": "backup = data.copy()"
+  },
+  {
+    "level": 4,
+    "id": "d-algo-5",
+    "title": "Missing First Check",
+    "concept": "Scan range",
+    "lines": [
+      "def count_target(nums, target):",
+      "    c = 0",
+      "    for i in range(1, len(nums)):",
+      "        if nums[i] == target:",
+      "            c += 1",
+      "    return c"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    for i in range(len(nums)):"
+    },
+    "call": "count_target([7, 1, 7], 7)",
+    "input": "count_target([7, 1, 7], 7)",
+    "expected": "2",
+    "actual": "1",
+    "hint": "Which index does range(1, len(nums)) skip?",
+    "explanation": "Starting at index 1 skips the first 7 at index 0. Use range(len(nums)).",
+    "fix": "for i in range(len(nums)):"
+  },
+  {
+    "level": 4,
+    "id": "d-algo-6",
+    "title": "Lost Max Key",
+    "concept": "Comparison direction",
+    "lines": [
+      "def longest_word(words):",
+      "    best = words[0]",
+      "    for w in words[1:]:",
+      "        if len(w) < len(best):",
+      "            best = w",
+      "    return best"
+    ],
+    "bugLines": [
+      4
+    ],
+    "fixed": {
+      "4": "        if len(w) > len(best):"
+    },
+    "call": "longest_word(['ai', 'robotics', 'lab'])",
+    "input": "longest_word(['ai', 'robotics', 'lab'])",
+    "expected": "'robotics'",
+    "actual": "'ai'",
+    "hint": "Check whether the comparison keeps longer or shorter words.",
+    "explanation": "len(w) < len(best) keeps the shortest word. Flip it to len(w) > len(best).",
+    "fix": "if len(w) > len(best):"
+  },
+  {
+    "level": 5,
+    "id": "d-ml-1",
+    "title": "Wrong Class Mean",
+    "concept": "Wrong denominator",
+    "lines": [
+      "def mean_nonzero(xs):",
+      "    nz = [x for x in xs if x != 0]",
+      "    return round(sum(nz) / len(xs), 2)"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    return round(sum(nz) / len(nz), 2)"
+    },
+    "call": "mean_nonzero([0, 0, 6, 4])",
+    "input": "mean_nonzero([0, 0, 6, 4])",
+    "expected": "5.0",
+    "actual": "2.5",
+    "hint": "Should the zeros count in the denominator?",
+    "explanation": "It divides the sum of 2 non-zero values by all 4 elements. Divide by len(nz).",
+    "fix": "return round(sum(nz) / len(nz), 2)"
+  },
+  {
+    "level": 5,
+    "id": "d-ml-2",
+    "title": "Zeroed Learning Rate",
+    "concept": "Integer division",
+    "lines": [
+      "def decay_lr(lr, epoch):",
+      "    return lr // (epoch + 1)"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    return round(lr / (epoch + 1), 3)"
+    },
+    "call": "decay_lr(0.5, 1)",
+    "input": "decay_lr(lr=0.5, epoch=1)",
+    "expected": "0.25",
+    "actual": "0.0",
+    "hint": "Check the division operator used for scaling.",
+    "explanation": "Floor division // collapses 0.5 / 2 down to 0.0, freezing training. Use /.",
+    "fix": "return round(lr / (epoch + 1), 3)"
+  },
+  {
+    "level": 5,
+    "id": "d-ml-3",
+    "title": "Overshot Weight",
+    "concept": "Wrong sign",
+    "lines": [
+      "def l2_step(w, grad, lr):",
+      "    w = w + lr * grad",
+      "    return round(w, 2)"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    w = w - lr * grad"
+    },
+    "call": "l2_step(3.0, 2.0, 0.25)",
+    "input": "l2_step(w=3.0, grad=2.0, lr=0.25)",
+    "expected": "2.5",
+    "actual": "3.5",
+    "hint": "Should gradient descent add or subtract the gradient step?",
+    "explanation": "Adding lr * grad climbs uphill. Subtract it: w = w - lr * grad.",
+    "fix": "w = w - lr * grad"
+  },
+  {
+    "level": 5,
+    "id": "d-ml-4",
+    "title": "Test Outlier Leak",
+    "concept": "Data leakage",
+    "lines": [
+      "def center_train(vals, cut):",
+      "    mu = max(vals)",
+      "    return [v - mu for v in vals[:cut]]"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    mu = max(vals[:cut])"
+    },
+    "call": "center_train([2, 4, 100], 2)",
+    "input": "center_train([2, 4, 100], cut=2)",
+    "expected": "[-2, 0]",
+    "actual": "[-98, -96]",
+    "hint": "Check which slice is used to compute mu.",
+    "explanation": "max(vals) leaks the test outlier 100 into the training transform. Use max(vals[:cut]).",
+    "fix": "mu = max(vals[:cut])"
+  },
+  {
+    "level": 5,
+    "id": "d-ml-5",
+    "title": "Unnormalized Dot",
+    "concept": "Missing divisor",
+    "lines": [
+      "def avg_error(preds, targets):",
+      "    errs = [abs(p - t) for p, t in zip(preds, targets)]",
+      "    return sum(errs)"
+    ],
+    "bugLines": [
+      3
+    ],
+    "fixed": {
+      "3": "    return sum(errs) / len(errs)"
+    },
+    "call": "avg_error([4, 6], [2, 2])",
+    "input": "avg_error([4, 6], [2, 2])",
+    "expected": "3.0",
+    "actual": "6",
+    "hint": "Is this returning the total error or the average error?",
+    "explanation": "sum(errs) returns the total instead of the mean. Divide by len(errs).",
+    "fix": "return sum(errs) / len(errs)"
+  },
+  {
+    "level": 5,
+    "id": "d-ml-6",
+    "title": "Flipped F1 Weight",
+    "concept": "Formula factor",
+    "lines": [
+      "def f1(prec, rec):",
+      "    return round((prec * rec) / (prec + rec), 2)"
+    ],
+    "bugLines": [
+      2
+    ],
+    "fixed": {
+      "2": "    return round(2 * (prec * rec) / (prec + rec), 2)"
+    },
+    "call": "f1(0.8, 0.8)",
+    "input": "f1(prec=0.8, rec=0.8)",
+    "expected": "0.8",
+    "actual": "0.4",
+    "hint": "When precision and recall are both 0.8, F1 should also be 0.8.",
+    "explanation": "The harmonic mean F1 score requires multiplying by 2: 2 * prec * rec / (prec + rec).",
+    "fix": "return round(2 * (prec * rec) / (prec + rec), 2)"
+  },
+  {
+    "level": 6,
+    "id": "d-boss-1",
+    "title": "Offset Positive Mean",
+    "concept": "2 bugs: filter + denom",
+    "lines": [
+      "def mean_strict_pos(nums):",
+      "    pos = [x for x in nums if x >= 0]",
+      "    return round(sum(pos) / len(nums), 2)"
+    ],
+    "bugLines": [
+      2,
+      3
+    ],
+    "fixed": {
+      "2": "    pos = [x for x in nums if x > 0]",
+      "3": "    return round(sum(pos) / len(pos), 2)"
+    },
+    "call": "mean_strict_pos([-2, 0, 4, 6])",
+    "input": "mean_strict_pos([-2, 0, 4, 6])  # strictly > 0",
+    "expected": "5.0",
+    "actual": "2.5",
+    "hint": "Zero snuck into pos, and the denominator includes negatives too.",
+    "explanation": "Bug 1 (line 2): x >= 0 includes 0 instead of x > 0. Bug 2 (line 3): divides by len(nums) instead of len(pos).",
+    "fix": "pos = [x for x in nums if x > 0]\nreturn round(sum(pos) / len(pos), 2)"
+  },
+  {
+    "level": 6,
+    "id": "d-boss-2",
+    "title": "Broken Reverse Slice",
+    "concept": "2 bugs: step + bound",
+    "lines": [
+      "def rev_first_two(word):",
+      "    chunk = word[:1]",
+      "    return chunk[::1]"
+    ],
+    "bugLines": [
+      2,
+      3
+    ],
+    "fixed": {
+      "2": "    chunk = word[:2]",
+      "3": "    return chunk[::-1]"
+    },
+    "call": "rev_first_two('lab')",
+    "input": "rev_first_two('lab')",
+    "expected": "'al'",
+    "actual": "'l'",
+    "hint": "Check both how many letters are sliced and the slice direction.",
+    "explanation": "Bug 1 (line 2): word[:1] grabs only 1 character instead of 2. Bug 2 (line 3): step 1 does not reverse (use -1).",
+    "fix": "chunk = word[:2]\nreturn chunk[::-1]"
+  },
+  {
+    "level": 6,
+    "id": "d-boss-3",
+    "title": "Reversed Discount",
+    "concept": "2 bugs: op + boundary",
+    "lines": [
+      "def apply_coupon(amt):",
+      "    if amt > 50:",
+      "        amt = amt + amt * 0.1",
+      "    return round(amt, 2)"
+    ],
+    "bugLines": [
+      2,
+      3
+    ],
+    "fixed": {
+      "2": "    if amt >= 50:",
+      "3": "        amt = amt - amt * 0.1"
+    },
+    "call": "apply_coupon(50)",
+    "input": "apply_coupon(50)  # 10% off orders >= 50",
+    "expected": "45.0",
+    "actual": "50",
+    "hint": "Check the cutoff at 50 and whether the coupon subtracts or adds.",
+    "explanation": "Bug 1 (line 2): amt > 50 misses exactly 50 (use >=). Bug 2 (line 3): + adds 10% instead of subtracting it.",
+    "fix": "if amt >= 50:\n    amt = amt - amt * 0.1"
+  },
+  {
+    "level": 6,
+    "id": "d-boss-4",
+    "title": "Double-Skewed MAE",
+    "concept": "2 bugs: missing abs + denom",
+    "lines": [
+      "def mae_scaled(preds, ys):",
+      "    diffs = [p - y for p, y in zip(preds, ys)]",
+      "    return round(sum(diffs) / (len(diffs) + 1), 2)"
+    ],
+    "bugLines": [
+      2,
+      3
+    ],
+    "fixed": {
+      "2": "    diffs = [abs(p - y) for p, y in zip(preds, ys)]",
+      "3": "    return round(sum(diffs) / len(diffs), 2)"
+    },
+    "call": "mae_scaled([8, 4], [6, 6])",
+    "input": "mae_scaled([8, 4], [6, 6])",
+    "expected": "2.0",
+    "actual": "0.0",
+    "hint": "Check how signed errors behave and what the sum is divided by.",
+    "explanation": "Bug 1 (line 2): without abs(), +2 and -2 cancel out. Bug 2 (line 3): divides by len(diffs) + 1 instead of len(diffs).",
+    "fix": "diffs = [abs(p - y) for p, y in zip(preds, ys)]\nreturn round(sum(diffs) / len(diffs), 2)"
+  },
+  {
+    "level": 6,
+    "id": "d-boss-5",
+    "title": "Corrupt Word Tally",
+    "concept": "2 bugs: immutability + overwrite",
+    "lines": [
+      "def tally_words(words):",
+      "    out = {}",
+      "    for w in words:",
+      "        w.lower()",
+      "        out[w] = 1",
+      "    return out"
+    ],
+    "bugLines": [
+      4,
+      5
+    ],
+    "fixed": {
+      "4": "        w = w.lower()",
+      "5": "        out[w] = out.get(w, 0) + 1"
+    },
+    "call": "tally_words(['Py', 'py'])",
+    "input": "tally_words(['Py', 'py'])  # case-insensitive",
+    "expected": "{'py': 2}",
+    "actual": "{'Py': 1, 'py': 1}",
+    "hint": "Check both the unsaved lowercase call and the dict assignment.",
+    "explanation": "Bug 1 (line 4): w.lower() is not assigned back to w. Bug 2 (line 5): out[w] = 1 resets instead of incrementing.",
+    "fix": "w = w.lower()\nout[w] = out.get(w, 0) + 1"
+  },
+  {
+    "level": 6,
+    "id": "d-boss-6",
+    "title": "Runaway Step",
+    "concept": "2 bugs: int div + sign",
+    "lines": [
+      "def step_norm(w, grad, denom):",
+      "    lr = 1 // denom",
+      "    return round(w + lr * grad, 2)"
+    ],
+    "bugLines": [
+      2,
+      3
+    ],
+    "fixed": {
+      "2": "    lr = 1 / denom",
+      "3": "    return round(w - lr * grad, 2)"
+    },
+    "call": "step_norm(2.0, 2.0, 4)",
+    "input": "step_norm(w=2.0, grad=2.0, denom=4)",
+    "expected": "1.5",
+    "actual": "2.0",
+    "hint": "One bug truncates the learning rate to 0; the other adds instead of subtracting.",
+    "explanation": "Bug 1 (line 2): 1 // 4 evaluates to 0 instead of 0.25. Bug 2 (line 3): + performs ascent instead of descent (-).",
+    "fix": "lr = 1 / denom\nreturn round(w - lr * grad, 2)"
+  }
+]
