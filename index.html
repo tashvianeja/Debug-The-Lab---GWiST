@@ -8212,21 +8212,42 @@ const BRAND_LOGOS = {
   .cover-sheet > :not(.cover-sheet-decoration) { position: relative; z-index: 1; }
 
   .cover-title {
-    max-width: none;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 0.18em;
+    max-width: 100%;
     color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: clamp(2rem, 4.6vw, 2.8rem);
-    font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 1.04;
+    font-family: var(--font-mono);
+    font-size: clamp(1.8rem, 3.7vw, 2.5rem);
+    font-weight: 750;
+    letter-spacing: -0.075em;
+    line-height: 1.12;
     text-transform: none;
   }
+  .cover-title-prompt { color: var(--lab-blue); }
+  .cover-title-divider {
+    color: rgba(139, 167, 255, 0.65);
+    font-size: 0.78em;
+    letter-spacing: -0.12em;
+  }
+  .cover-title-cursor { color: var(--lab-lime); font-weight: 600; }
   .cover-top-row {
     color: #C2CAD6;
     font-family: var(--font-mono);
     font-weight: 800;
   }
   .cover-sub { color: #C2CAD6; font-weight: 600; }
+  .cover-sheet-decoration {
+    position: absolute;
+    z-index: 0;
+    top: 24px;
+    right: 12px;
+    width: min(42%, 430px);
+    height: auto;
+    opacity: 0.18;
+    pointer-events: none;
+  }
 
   .sample-card {
     position: relative;
@@ -8474,13 +8495,14 @@ const BRAND_LOGOS = {
 
   @media (max-width: 759px) {
     .cover-sheet::before { width: 52%; opacity: 0.18; }
+    .cover-sheet-decoration { top: 12px; right: -14px; width: 58%; opacity: 0.13; }
     .code-well::before { min-height: 36px; padding: 0 10px; font-size: 0.6rem; }
     .level-list { gap: 6px; }
   }
 
   @media (max-width: 560px) {
     .cover-sheet { padding: 22px 18px; }
-    .cover-title { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+    .cover-title { font-size: clamp(1.45rem, 6.8vw, 1.8rem); }
     .sample-head { min-height: 38px; padding: 8px 9px; }
     .sample-line { padding-right: 8px; padding-left: 8px; font-size: 0.72rem; }
     .sample-results { padding-right: 7px; padding-left: 7px; }
@@ -8521,6 +8543,17 @@ const BRAND_LOGOS = {
   <!-- SCREEN 1: COVER -->
   <main class="screen active" id="screenStart">
     <section class="sheet cover-sheet">
+      <svg class="cover-sheet-decoration" viewBox="0 0 430 260" fill="none" aria-hidden="true">
+        <g stroke="#70C6FF" stroke-width="1.5">
+          <path d="M430 28h-84v42h-54v34h-62M430 62h-44v78h-91v34h-72M430 218h-74v-38h-64m-81-75h-54V70h-53m53 104h-49v34H0" />
+          <path d="M178 70v35m-6-35h12m-12 35h12M291 104v36m-6-36h12m-12 36h12M292 174v44m-6-44h12m-12 44h12" />
+        </g>
+        <g fill="#B7A7FF">
+          <circle cx="430" cy="28" r="3" /><circle cx="430" cy="62" r="3" />
+          <circle cx="430" cy="218" r="3" /><circle cx="178" cy="70" r="3" />
+          <circle cx="116" cy="70" r="3" /><circle cx="118" cy="208" r="3" />
+        </g>
+      </svg>
       <div class="cover-top-row">
         <span id="coverEdition">Python 3 field edition</span>
         <span class="tag tag-teal" id="coverBestStamp" hidden>Best 0</span>
@@ -8528,7 +8561,13 @@ const BRAND_LOGOS = {
 
       <div class="cover-grid">
         <div>
-          <h1 class="cover-title">Debug the Lab</h1>
+          <h1 class="cover-title" aria-label="Debug the Lab">
+            <span class="cover-title-prompt" aria-hidden="true">&gt;</span>
+            <span>DEBUG</span>
+            <span class="cover-title-divider" aria-hidden="true">//</span>
+            <span>THE LAB</span>
+            <span class="cover-title-cursor" aria-hidden="true">_</span>
+          </h1>
           <p class="cover-sub" id="coverSubtitle"></p>
         </div>
 
